@@ -17,7 +17,7 @@ const PortfolioGrid = ({ onContactClick }: PortfolioGridProps) => (
           Work We're Proud Of
         </h2>
         <p className="text-base sm:text-lg text-slate-500 max-w-xl mx-auto">
-          A glimpse into our digital playground.
+          Live products, MVPs, prototypes, and the proposals and mockups where every build starts.
         </p>
       </AnimatedWrapper>
 
@@ -25,34 +25,54 @@ const PortfolioGrid = ({ onContactClick }: PortfolioGridProps) => (
         {projects.map((project, index) => {
           const isLastOdd = projects.length % 2 === 1 && index === projects.length - 1;
           return (
-          <AnimatedWrapper key={project.title} animation="fade-up" delay={`${index * 100}ms`} className={isLastOdd ? "md:col-span-2" : undefined}>
-            <Link to={`/projects/${project.id}`} className="block h-full group">
+          <AnimatedWrapper key={project.id} animation="fade-up" delay={`${(index % 2) * 100}ms`} className={isLastOdd ? "md:col-span-2" : undefined}>
+            <Link to={`/projects/${project.id}`} className="block h-full group rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2">
               <article
                 role="listitem"
                 aria-label={`Project: ${project.title}`}
-                className="group rounded-2xl overflow-hidden transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/5 hover:border-blue-200 h-full flex flex-col border border-slate-200 bg-white"
+                className={`rounded-2xl overflow-hidden h-full flex flex-col border border-slate-200 bg-white transition-all duration-300 group-hover:-translate-y-0.5 group-hover:shadow-lg group-hover:shadow-blue-500/5 group-hover:border-blue-200 ${isLastOdd ? "md:flex-row" : ""}`}
               >
-                <div className={`p-8 sm:p-10 flex flex-col flex-grow ${isLastOdd ? "md:max-w-2xl" : ""}`}>
-                  <div className="flex items-start justify-between mb-8">
-                    <div className="p-3 rounded-xl bg-blue-50 group-hover:bg-blue-100 transition-colors duration-300">
-                      <project.icon className="h-6 w-6 text-blue-600" />
+                <div className={`relative aspect-[16/10] overflow-hidden bg-slate-100 border-b border-slate-200 ${isLastOdd ? "md:w-1/2 md:border-b-0 md:border-r md:aspect-auto md:min-h-[320px]" : ""}`}>
+                  {project.cover ? (
+                    <img
+                      src={project.cover}
+                      alt={`${project.title} ${project.stage ? project.stage.toLowerCase() : "project"} screenshot`}
+                      width={1200}
+                      height={750}
+                      loading="lazy"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center bg-blue-50">
+                      <project.icon className="h-14 w-14 text-blue-600/40 transition-transform duration-500 ease-out group-hover:scale-[1.06]" aria-hidden="true" />
                     </div>
-                    <span className="text-xs font-semibold uppercase tracking-widest text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+                  )}
+                  {project.stage && (
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-900 shadow-sm ring-1 ring-slate-900/5">
+                      <span className={`h-1.5 w-1.5 rounded-full ${project.stage === "Live" ? "bg-emerald-500" : "bg-blue-600"}`} aria-hidden="true" />
+                      {project.stage}
+                    </span>
+                  )}
+                </div>
+
+                <div className={`p-7 sm:p-8 flex flex-col flex-grow ${isLastOdd ? "md:w-1/2 md:justify-center" : ""}`}>
+                  <div className="flex items-center justify-between gap-4 mb-3">
+                    <p className="font-semibold text-xs text-slate-400 uppercase tracking-[0.15em]">{project.category}</p>
+                    <span className="hidden sm:inline text-[11px] font-semibold uppercase tracking-widest text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full whitespace-nowrap">
                       {project.tag}
                     </span>
                   </div>
-
-                  <p className="font-semibold text-xs text-slate-400 uppercase tracking-[0.15em] mb-2">{project.category}</p>
-                  <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-4 group-hover:text-blue-600 transition-colors duration-300 leading-tight tracking-tight">
+                  <h3 className="text-2xl font-bold text-slate-900 mb-3 group-hover:text-blue-600 transition-colors duration-300 leading-tight tracking-tight">
                     {project.title}
                   </h3>
                   <p className="text-slate-500 text-base leading-relaxed flex-grow">
                     {project.description}
                   </p>
 
-                  <div className="mt-8 flex items-center text-blue-600 font-semibold text-sm">
-                    <span className="border-b-2 border-blue-600/30 group-hover:border-blue-600 transition-all">Explore Project Details</span>
-                    <ArrowUpRight className="ml-2 h-4 w-4" />
+                  <div className="mt-6 flex items-center text-blue-600 font-semibold text-sm">
+                    <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_2px] bg-left-bottom bg-no-repeat pb-0.5 transition-[background-size] duration-300 group-hover:bg-[length:100%_2px]">Read the case study</span>
+                    <ArrowUpRight className="ml-1.5 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
               </article>

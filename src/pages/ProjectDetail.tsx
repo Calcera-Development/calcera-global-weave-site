@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { projects } from "@/data/projects";
-import { ArrowLeft, ChevronRight, CheckCircle2, Rocket, Globe, GithubIcon } from "lucide-react";
+import { ArrowLeft, ChevronRight, CheckCircle2, Rocket, Globe } from "lucide-react";
 import AnimatedWrapper from "@/components/sections/AnimatedWrapper";
 import { Button } from "@/components/ui/button";
 import { useEffect } from "react";
@@ -71,9 +71,17 @@ const ProjectDetail = () => {
                     </nav>
 
                     <AnimatedWrapper animation="fade-up" className="max-w-4xl">
-                        <span className="inline-block px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold uppercase tracking-widest mb-6">
-                            {project.category}
-                        </span>
+                        <div className="flex flex-wrap items-center gap-2 mb-6">
+                            <span className="inline-block px-3 py-1.5 rounded-full bg-blue-50 text-blue-600 text-xs font-semibold uppercase tracking-widest">
+                                {project.category}
+                            </span>
+                            {project.stage && (
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-200 bg-white text-slate-700 text-xs font-semibold uppercase tracking-widest">
+                                    <span className={`h-1.5 w-1.5 rounded-full ${project.stage === "Live" ? "bg-emerald-500" : "bg-blue-600"}`} aria-hidden="true" />
+                                    {project.stage}
+                                </span>
+                            )}
+                        </div>
                         <h1 className="text-4xl sm:text-6xl font-bold text-slate-900 mb-6 tracking-tight leading-[1.1]">
                             {project.title}
                         </h1>
@@ -98,11 +106,24 @@ const ProjectDetail = () => {
 
                     {/* Featured Visual */}
                     <AnimatedWrapper animation="fade-up" delay="150ms">
-                        <div className={`relative aspect-[16/9] lg:aspect-[21/9] rounded-2xl sm:rounded-[2.5rem] overflow-hidden bg-gradient-to-br ${project.gradient} shadow-xl`}>
-                            <div className="absolute inset-0 flex items-center justify-center">
-                                <project.icon className="w-1/5 h-1/5 text-white/25" />
+                        {project.cover ? (
+                            <div className="relative aspect-[16/10] rounded-2xl sm:rounded-3xl overflow-hidden border border-slate-200 bg-slate-100 shadow-xl shadow-slate-900/5">
+                                <img
+                                    src={project.cover}
+                                    alt={`${project.title} ${project.stage ? project.stage.toLowerCase() : "project"} screenshot`}
+                                    width={1200}
+                                    height={750}
+                                    decoding="async"
+                                    className="absolute inset-0 h-full w-full object-cover object-top"
+                                />
                             </div>
-                        </div>
+                        ) : (
+                            <div className={`relative aspect-[16/9] lg:aspect-[21/9] rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br ${project.gradient} shadow-xl`}>
+                                <div className="absolute inset-0 flex items-center justify-center">
+                                    <project.icon className="w-1/5 h-1/5 text-white/25" />
+                                </div>
+                            </div>
+                        )}
                     </AnimatedWrapper>
                 </div>
             </section>
@@ -182,14 +203,14 @@ const ProjectDetail = () => {
                                     Book a Consultation
                                 </Button>
                             </Link>
-                            <div className="flex items-center gap-3">
-                                <Button variant="outline" size="icon" className="w-12 h-12 rounded-full border-slate-200">
-                                    <Globe className="h-5 w-5 text-slate-600" />
-                                </Button>
-                                <Button variant="outline" size="icon" className="w-12 h-12 rounded-full border-slate-200">
-                                    <GithubIcon className="h-5 w-5 text-slate-600" />
-                                </Button>
-                            </div>
+                            {project.liveUrl && (
+                                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="w-full sm:w-auto">
+                                    <Button size="xl" variant="outline" className="w-full sm:w-auto border-slate-200">
+                                        <Globe className="mr-2 h-5 w-5 text-slate-600" />
+                                        Visit the live site
+                                    </Button>
+                                </a>
+                            )}
                         </div>
                     </AnimatedWrapper>
                 </div>
