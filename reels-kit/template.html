@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calcera reel</title>
+<!-- Starter: header + hook scene (on screen at frame 0) + end card. Full worked example: examples/nine-pm/index.html -->
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+:root{--blue:#1560BD;--deep:#0B2F68;--ink:#1A2640;--slate:#5A6782;--tint:#EEF4FC;--amber:#FFB648}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--blue)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:#fff}
+#ground{position:absolute;inset:0;background:var(--blue)}
+#flood{position:absolute;inset:0;background:var(--deep);opacity:0}
+#grid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2.2px);background-size:34px 34px}
+.scene{position:absolute;inset:0;visibility:hidden}
+/* Headlines: 104-120px, max 5 words a line, width <= 768 (x 120..888). Below y 840 the right edge is x 780. */
+.h1{position:absolute;left:120px;width:768px;font-family:"Bricolage";font-weight:800;font-size:112px;line-height:.98;letter-spacing:-.03em}
+.hl{color:var(--amber)}
+#logo{position:absolute;left:120px;top:300px;width:230px}
+#label{position:absolute;right:192px;top:306px;font-size:30px;font-weight:600;color:rgba(255,255,255,.88)}
+/* Ghost numeral: big outlined word in the lower (UI-covered) area for depth. Decoration only. */
+.ghost{position:absolute;left:60px;top:1290px;font-family:"Bricolage";font-weight:800;font-size:460px;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.2);white-space:nowrap}
+.card{position:absolute;left:120px;width:660px;background:#fff;border-radius:36px;padding:30px 32px 32px;color:var(--ink)}
+.fground{position:absolute;inset:0;background:var(--deep)}
+.fgrid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.2px);background-size:34px 34px}
+#endLogo{position:absolute;left:120px;top:420px;width:330px}
+#pill{position:absolute;left:120px;top:900px;display:flex;align-items:center;gap:16px;background:#fff;color:var(--blue);font-size:42px;font-weight:800;border-radius:999px;padding:24px 40px}
+#url{position:absolute;left:124px;top:1050px;font-size:36px;font-weight:700;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="ground"></div><div id="flood" data-deco="1"></div><div id="grid" data-deco="1"></div>
+  <img id="logo" src="assets/logo-white.svg" alt="Calcera">
+  <div id="label">AI agents</div>
+
+  <div class="scene" id="A">
+    <div class="ghost" id="gA" data-deco="1">24/7</div>
+    <h1 class="h1" id="hA" style="top:420px">Your hook<br>goes <span class="hl">here.</span></h1>
+  </div>
+
+  <div class="scene" id="F">
+    <div class="fground" data-deco="1"></div><div class="fgrid" data-deco="1"></div>
+    <img id="endLogo" src="assets/logo-white.svg" alt="Calcera">
+    <h1 class="h1" id="hF" style="top:600px;font-size:104px">Let’s build<br>what’s <span class="hl">next.</span></h1>
+    <div id="pill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send us a DM</div>
+    <div id="url">calcera.global</div>
+  </div>
+</div>
+<script src="engine.js"></script>
+<script>
+// Trial versions: render with --query "?hook=2" etc. Only the first scene changes.
+const HOOKS = { "1": 'Your hook<br>goes <span class="hl">here.</span>' };
+document.getElementById('hA').innerHTML = HOOKS[E.q.get('hook') || '1'] || HOOKS['1'];
+['#hA', '#hF'].forEach(s => E.splitWords(s));
+
+window.REEL = { duration: 6, fps: 30 };
+const SC = [['A', 0, 3.6], ['F', 3.2, 6.01]];     // scenes may overlap during a transition
+const { p, set, spring, lerp } = E;
+
+window.render = function (t) {
+  E.scenes(t, SC);
+  const hdr = 1 - p(t, 3.45, 0.15, 'in3'); set('#logo', { o: hdr }); set('#label', { o: hdr });
+
+  // A: headline is LANDED at t=0 (frame 0 = thumbnail). Motion comes from what follows.
+  if (t < 3.6) {
+    const kg = p(t, -0.5, 0.5, 'out3'); set('#gA', { o: kg, x: -30 * (t / 3.6) });
+    const out = p(t, 3.0, 0.22, 'in3'); set('#hA', { o: 1 - out, blur: out * 8 });
+  }
+  // F: iris onto the end card, then logo, words, pill. Hold still >= 2 s.
+  if (t >= 3.2) {
+    set('#F', { clip: `circle(${(2400 * p(t, 3.2, 0.4, 'in3')).toFixed(1)}px at 540px 900px)` });
+    const k = p(t, 3.62, 0.3, 'outExpo'); set('#endLogo', { o: k, blur: (1 - k) * 8 });
+    E.wordsIn('#hF', t, 3.78, { gap: 0.08, dur: 0.16 });
+    const kp = spring(t - 4.2, 0.8, 14); set('#pill', { o: Math.min(1, Math.max(0, (t - 4.2) / 0.1)), s: lerp(0.9, 1, kp) });
+    set('#url', { o: p(t, 4.4, 0.3, 'out3') });
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
