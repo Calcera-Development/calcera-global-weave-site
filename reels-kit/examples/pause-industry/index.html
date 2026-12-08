@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calcera reel: Pause on your industry</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+:root{--blue:#1560BD;--deep:#0B2F68;--ink:#1A2640;--slate:#5A6782;--tint:#EEF4FC;--amber:#FFB648}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--blue)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:#fff}
+#ground{position:absolute;inset:0;background:var(--blue)}
+#grid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2.2px);background-size:34px 34px}
+.scene{position:absolute;inset:0;visibility:hidden}
+.h1{position:absolute;left:120px;width:768px;font-family:"Bricolage";font-weight:800;font-size:124px;line-height:.98;letter-spacing:-.03em}
+.hl{color:var(--amber)}
+#logo{position:absolute;left:120px;top:300px;width:230px}
+#label{position:absolute;right:192px;top:306px;font-size:30px;font-weight:600;color:rgba(255,255,255,.88)}
+.ghost{position:absolute;left:60px;top:1290px;font-family:"Bricolage";font-weight:800;font-size:460px;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.2);white-space:nowrap}
+
+/* hook */
+#hSub{position:absolute;left:120px;top:690px;width:700px;text-wrap:balance;font-size:42px;font-weight:600;line-height:1.25;color:rgba(255,255,255,.9)}
+#ring{position:absolute;left:120px;top:870px;width:300px;height:300px;transform-origin:150px 150px}
+#ring .disc{position:absolute;inset:0;border-radius:50%;background:#fff}
+#ring svg{position:absolute;inset:-14px;width:328px;height:328px}
+#numWrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+#num{display:inline-block;font-family:"Bricolage";font-weight:800;font-size:170px;line-height:1;letter-spacing:-.04em;color:var(--blue)}
+#side{position:absolute;left:470px;top:950px;width:310px;font-size:36px;font-weight:700;line-height:1.25}
+#zoom{position:absolute;left:120px;top:870px;width:300px;height:300px;border-radius:50%;background:#fff;opacity:0;transform-origin:150px 150px}
+
+/* game */
+#gBg{position:absolute;inset:0;background:var(--blue)}
+#gGrid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.15) 1.6px,transparent 2.2px);background-size:34px 34px}
+#cnt{position:absolute;left:120px;top:412px;font-size:34px;font-weight:800;letter-spacing:.02em;color:rgba(255,255,255,.9)}
+#ticks{position:absolute;left:120px;top:470px;width:768px;display:flex;gap:6px}
+#ticks i{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,.28);display:block}
+#ticks i.on{background:#fff}
+#ind{position:absolute;left:120px;top:530px;max-width:none;display:inline-block;font-family:"Bricolage";font-weight:800;font-size:150px;line-height:1;letter-spacing:-.035em;white-space:nowrap;transform-origin:0 50%}
+#auto{position:absolute;left:120px;top:740px;width:660px;background:#fff;border-radius:36px;padding:30px 32px 36px;color:var(--ink)}
+#auto .k{display:flex;align-items:center;gap:12px;font-size:28px;font-weight:800;color:var(--slate);padding-bottom:18px;border-bottom:2px solid #E3EAF5;margin-bottom:20px}
+#autoT{text-wrap:balance;font-family:"Bricolage";font-weight:800;font-size:60px;line-height:1.06;letter-spacing:-.02em;color:var(--deep)}
+#autoT b{background:var(--amber);color:var(--deep);border-radius:12px;padding:0 10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;font-weight:800}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+
+/* missed */
+#mSub{position:absolute;left:120px;top:700px;width:700px;font-size:50px;font-weight:800;line-height:1.2}
+#box{position:absolute;left:120px;top:830px;width:660px;height:120px;background:#fff;border-radius:999px;display:flex;align-items:center;gap:22px;padding:0 20px 0 24px;color:var(--ink)}
+#box .av{width:72px;height:72px;border-radius:50%;background:var(--tint);border:3px solid #D3DFF1;flex:none}
+#typed{flex:1;font-size:40px;font-weight:700;color:var(--deep);white-space:nowrap;overflow:hidden}
+#typed.ph{color:#8A96AE;font-weight:600}
+#caret{display:inline-block;width:4px;height:44px;background:var(--blue);vertical-align:-8px;margin-left:3px}
+#send{width:80px;height:80px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;flex:none;transform-origin:50% 50%}
+#mNote{position:absolute;left:120px;top:1000px;width:660px;text-wrap:balance;font-size:36px;font-weight:600;line-height:1.3;color:rgba(255,255,255,.88)}
+
+/* end card (same as the 9 pm reel) */
+.fground{position:absolute;inset:0;background:var(--deep)}
+.fgrid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.2px);background-size:34px 34px}
+#endLogo{position:absolute;left:120px;top:420px;width:330px}
+#pill{position:absolute;left:120px;top:900px;display:flex;align-items:center;gap:16px;background:#fff;color:var(--blue);font-size:42px;font-weight:800;border-radius:999px;padding:24px 40px}
+#url{position:absolute;left:124px;top:1050px;font-size:36px;font-weight:700;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="ground"></div>
+  <div id="grid" data-deco="1"></div>
+
+  <!-- H: hook, landed at frame 0 -->
+  <div class="scene" id="H">
+    <div class="ghost" id="gH" data-deco="1">16</div>
+    <h1 class="h1" id="hH" style="top:420px">Pause on<br>your <span class="hl">industry.</span></h1>
+    <div id="hSub">We’ll show you what we’d automate first.</div>
+    <div id="ring">
+      <div class="disc" data-deco="1"></div>
+      <svg viewBox="0 0 328 328" data-deco="1" aria-hidden="true"><circle id="arc" cx="164" cy="164" r="158" fill="none" stroke="#FFB648" stroke-width="10" stroke-linecap="round" transform="rotate(-90 164 164)" stroke-dasharray="992.7" stroke-dashoffset="992.7"/></svg>
+      <div id="numWrap"><div id="num">3</div></div>
+    </div>
+    <div id="side">16 industries.<br>One beat each.</div>
+    <div id="zoom" data-deco="1"></div>
+  </div>
+
+  <!-- G: the game, one industry per beat -->
+  <div class="scene" id="G">
+    <div id="gBg" data-deco="1"></div><div id="gGrid" data-deco="1"></div>
+    <div class="ghost" id="gG" data-deco="1">01</div>
+    <div id="cnt">01 / 16</div>
+    <div id="ticks" data-deco="1"></div>
+    <div id="ind">Clinics</div>
+    <div id="auto">
+      <div class="k"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg><span>We’d automate first</span></div>
+      <div id="autoT"></div>
+    </div>
+    <div id="flash" data-deco="1"></div>
+  </div>
+
+  <!-- M: missed yours? -->
+  <div class="scene" id="M">
+    <div class="ghost" id="gM" data-deco="1">?</div>
+    <h1 class="h1" id="hM" style="top:420px;font-size:132px">Missed<br><span class="hl">yours?</span></h1>
+    <div id="mSub">Comment your industry.</div>
+    <div id="box">
+      <div class="av" data-deco="1"></div>
+      <div id="typed" class="ph">Add a comment…</div>
+      <div id="send" data-deco="1"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg></div>
+    </div>
+    <div id="mNote">We’ll reply with what we’d automate first.</div>
+  </div>
+
+  <!-- F: end card -->
+  <div class="scene" id="F">
+    <div class="fground" data-deco="1"></div><div class="fgrid" data-deco="1"></div>
+    <div class="ghost" id="gF" data-deco="1">DM</div>
+    <img id="endLogo" src="assets/logo-white.svg" alt="Calcera">
+    <h1 class="h1" id="hF" style="top:600px;font-size:110px">Want yours<br><span class="hl">mapped?</span></h1>
+    <div id="pill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send us a DM</div>
+    <div id="url">calcera.global</div>
+  </div>
+
+  <img id="logo" src="assets/logo-white.svg" alt="Calcera">
+  <div id="label">We’d automate this</div>
+</div>
+
+<script src="engine.js"></script>
+<script>
+/* Music grid: 126 BPM. Song clip starts at 1:05.0; the first chorus line lands at 0.28 s. */
+const BPM = 126, OFF = 0.28, B = i => E.beat(i, BPM, OFF);
+const GAME0 = B(4), GAME1 = B(20), MISS1 = B(24), END = 15.0;
+window.REEL = { duration: END, fps: 30 };
+
+const IND = [
+  ['Clinics', 'Appointment reminders that cut <b>no-shows</b>'],
+  ['E-commerce', 'Order updates sent on <b>WhatsApp</b>'],
+  ['Law firms', 'Client intake that fills the <b>case file</b>'],
+  ['Restaurants', 'Bookings and reviews on <b>autopilot</b>'],
+  ['Recruitment', 'CVs screened and ranked <b>overnight</b>'],
+  ['Real estate', 'Every enquiry answered in <b>seconds</b>'],
+  ['Accounting', 'Client documents chased <b>for you</b>'],
+  ['Hotels', 'Guest questions answered <b>before arrival</b>'],
+  ['Logistics', 'Delivery updates sent <b>automatically</b>'],
+  ['Salons', 'Cancelled slots refilled <b>instantly</b>'],
+  ['Agencies', 'Client reports built every <b>Monday</b>'],
+  ['Construction', 'Quotes built from a <b>site form</b>'],
+  ['Education', 'Admission enquiries answered <b>24/7</b>'],
+  ['Gyms', 'Lapsed members <b>won back</b>'],
+  ['Printing', 'Quotes in minutes, <b>not days</b>'],
+  ['Consultants', 'Discovery calls booked and <b>briefed</b>'],
+];
+document.getElementById('ticks').innerHTML = IND.map(() => '<i></i>').join('');
+['#hH', '#hM', '#hF'].forEach(s => E.splitWords(s));
+
+const SC = [['H', 0, GAME0], ['G', GAME0, GAME1], ['M', GAME1, MISS1 + 0.42], ['F', MISS1, END + 0.1]];
+const { p, set, spring, lerp } = E;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+let shown = -1;
+
+function showCard(i) {
+  if (i === shown) return;
+  shown = i;
+  const [name, auto] = IND[i];
+  $('ind').textContent = name;
+  $('autoT').innerHTML = auto;
+  $('cnt').textContent = `${pad(i + 1)} / 16`;
+  $('gG').textContent = pad(i + 1);
+  $('gBg').style.background = i % 2 ? 'var(--deep)' : 'var(--blue)';
+  [...$('ticks').children].forEach((t, k) => t.classList.toggle('on', k <= i));
+  // fit the industry name on one line inside the safe width
+  const el = $('ind'); el.style.fontSize = '150px';
+  const w = el.scrollWidth; el.style.fontSize = Math.min(150, 150 * 768 / w).toFixed(1) + 'px';
+}
+
+window.render = function (t) {
+  E.scenes(t, SC);
+  const hdr = 1 - p(t, MISS1 + 0.1, 0.15, 'in3');
+  set('#logo', { o: hdr }); set('#label', { o: hdr });
+
+  // ---- H: hook. Headline, sub and the countdown are on screen at t=0 (thumbnail).
+  if (t < GAME0) {
+    const digits = ['3', '2', '1', 'Go'];
+    const di = Math.max(0, Math.min(3, t < B(1) ? 0 : t < B(2) ? 1 : t < B(3) ? 2 : 3));
+    const n = $('num'); if (n.textContent !== digits[di]) n.textContent = digits[di];
+    n.style.fontSize = di === 3 ? '120px' : '170px';
+    const since = di === 0 ? 1 : t - B(di);
+    const kp = spring(since, 0.72, 22);
+    set('#num', { s: lerp(1.25, 1, kp) });
+    $('arc').setAttribute('stroke-dashoffset', (992.7 * (1 - Math.min(1, Math.max(0, (t - 0) / (B(4) - 0.15))))).toFixed(1));
+    // exit: text blurs out, the button zooms to fill the screen on the downbeat
+    const out = p(t, B(4) - 0.22, 0.18, 'in3');
+    ['#hH', '#hSub', '#side', '#gH'].forEach(s => set(s, { o: 1 - out, blur: out * 10 }));
+    const z = p(t, B(4) - 0.2, 0.2, 'in3');
+    set('#zoom', { o: z > 0 ? 1 : 0, s: lerp(1, 13, z) });
+    set('#ring', { o: 1 - (z > 0.02 ? 1 : 0) });
+  }
+
+  // ---- G: one card per beat. Hard cut on the beat, a 4-frame punch, then dead still (pause-friendly).
+  if (t >= GAME0 && t < GAME1) {
+    const i = Math.min(15, Math.floor((t - GAME0) / (60 / BPM) + 1e-6));
+    showCard(i);
+    const s = t - E.beat(4 + i, BPM, OFF);
+    const k = p(s, 0, 0.14, 'outExpo');
+    set('#ind', { s: lerp(0.94, 1, k) });
+    set('#auto', { y: lerp(26, 0, k), s: lerp(0.97, 1, k) });
+    set('#gG', { x: lerp(-40, 0, k), o: 1 });
+    set('#flash', { o: i === 0 ? 0.9 * (1 - p(s, 0, 0.12, 'out3')) : 0 });
+  }
+
+  // ---- M: missed yours? Comment box types an industry, send is pressed, iris opens from send.
+  if (t >= GAME1 && t < MISS1 + 0.42) {
+    E.wordsIn('#hM', t, GAME1, { gap: 0.08, dur: 0.15 });
+    set('#mSub', { o: p(t, B(21) - 0.05, 0.22, 'out3'), blur: (1 - p(t, B(21) - 0.05, 0.22, 'out3')) * 6 });
+    const kb = spring(t - (B(21) + 0.1), 0.8, 15);
+    set('#box', { o: Math.min(1, Math.max(0, (t - (B(21) + 0.1)) / 0.1)), y: lerp(30, 0, kb), s: lerp(0.95, 1, kb) });
+    const word = 'Logistics', t0 = B(22);
+    const nType = Math.max(0, Math.min(word.length, Math.floor((t - t0) / 0.055)));
+    const ty = $('typed');
+    if (nType === 0) { if (!ty.classList.contains('ph')) { ty.classList.add('ph'); ty.textContent = 'Add a comment…'; } }
+    else { ty.classList.remove('ph'); const html = word.slice(0, nType) + '<span id="caret"></span>'; if (ty.innerHTML !== html) ty.innerHTML = html; }
+    set('#mNote', { o: p(t, B(22), 0.3, 'out3') });
+    const press = t >= B(23) - 0.05 ? spring(t - (B(23) - 0.05), 0.6, 26) : 0;
+    set('#send', { s: t >= B(23) - 0.05 && t < B(23) + 0.12 ? 0.84 : lerp(0.84, 1, press) });
+  }
+
+  // ---- F: end card. Iris from the send button, then a still 3 s hold.
+  if (t >= MISS1) {
+    const rad = 2400 * p(t, MISS1 - 0.0, 0.42, 'in3');
+    set('#F', { clip: `circle(${rad.toFixed(1)}px at 700px 890px)` });
+    const k = p(t, MISS1 + 0.3, 0.3, 'outExpo');
+    set('#endLogo', { o: k, blur: (1 - k) * 8 });
+    E.wordsIn('#hF', t, MISS1 + 0.45, { gap: 0.08, dur: 0.16 });
+    const kp = spring(t - (MISS1 + 0.9), 0.8, 14);
+    set('#pill', { o: Math.min(1, Math.max(0, (t - (MISS1 + 0.9)) / 0.1)), s: lerp(0.9, 1, kp) });
+    set('#url', { o: p(t, MISS1 + 1.1, 0.3, 'out3') });
+    const kg = p(t, MISS1 + 0.35, 0.6, 'out3'); set('#gF', { o: kg, x: lerp(-60, 0, kg), blur: (1 - kg) * 10 });
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
