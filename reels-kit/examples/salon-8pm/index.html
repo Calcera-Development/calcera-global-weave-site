@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calcera reel 7: Your salon's phone at 8 pm</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+:root{--blue:#1560BD;--deep:#0B2F68;--ink:#1A2640;--slate:#5A6782;--tint:#EEF4FC;--amber:#FFB648;--red:#D93A40;--green:#1E7A4C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--blue)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:#fff}
+#ground{position:absolute;inset:0;background:var(--blue)}
+#navy{position:absolute;inset:0;background:var(--deep);opacity:0}
+#grid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2.2px);background-size:34px 34px}
+.scene{position:absolute;inset:0;visibility:hidden;z-index:0}
+.h1{position:absolute;left:120px;top:410px;width:768px;font-family:"Bricolage";font-weight:800;font-size:104px;line-height:.98;letter-spacing:-.03em}
+.hl{color:var(--amber)}
+#logo{position:absolute;left:120px;top:300px;width:230px;z-index:2}
+#label{position:absolute;right:192px;top:306px;font-size:30px;font-weight:600;color:rgba(255,255,255,.88);z-index:2}
+.ghost{position:absolute;left:60px;top:1310px;font-family:"Bricolage";font-weight:800;font-size:420px;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.2);white-space:nowrap;opacity:0}
+.card{position:absolute;left:120px;top:690px;width:660px;background:#fff;border-radius:36px;color:var(--deep);box-shadow:0 30px 80px rgba(5,20,60,.35);opacity:0}
+/* lock screen */
+#lock{padding:30px 30px 22px}
+.lhead{display:flex;align-items:center;justify-content:space-between;padding:0 6px 14px}
+#clock{font-family:"Bricolage";font-weight:800;font-size:64px;letter-spacing:-.03em;line-height:1}
+#unread{background:var(--red);color:#fff;font-size:30px;font-weight:800;border-radius:999px;padding:10px 22px;opacity:0}
+.note{display:flex;gap:18px;align-items:flex-start;background:var(--tint);border-radius:24px;padding:18px 20px;margin-top:12px;opacity:0}
+.nic{width:56px;height:56px;border-radius:16px;flex:none;display:flex;align-items:center;justify-content:center}
+.nt{font-size:28px;font-weight:700;color:var(--slate);line-height:1.2}
+.nb{font-size:30px;font-weight:800;color:var(--ink);line-height:1.22}
+/* lost stat */
+#lost{padding:40px 44px}
+#lostN{font-family:"Bricolage";font-weight:800;font-size:200px;line-height:.85;letter-spacing:-.04em;color:var(--red)}
+.lt{font-family:"Bricolage";font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.02em;margin-top:18px}
+.ls{font-size:30px;font-weight:600;color:var(--slate);margin-top:14px;line-height:1.25}
+/* chat */
+#chat{padding:26px 26px 28px}
+.chead{display:flex;justify-content:space-between;align-items:center;font-size:28px;font-weight:700;color:var(--slate);padding:0 8px 6px}
+.chead b{color:var(--green);font-weight:800}
+.b{max-width:500px;font-size:30px;font-weight:600;line-height:1.24;border-radius:28px;padding:16px 22px;margin-top:12px;opacity:0;width:fit-content}
+.in{background:var(--tint);color:var(--ink);border-bottom-left-radius:8px}
+.out{background:var(--blue);color:#fff;margin-left:auto;border-bottom-right-radius:8px}
+#booked{display:flex;align-items:center;gap:14px;background:var(--green);color:#fff;border-radius:24px;padding:18px 22px;margin-top:14px;font-size:30px;font-weight:800;line-height:1.2;opacity:0}
+/* end card */
+.fground{position:absolute;inset:0;background:var(--deep)}
+.fgrid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.2px);background-size:34px 34px}
+#endLogo{position:absolute;left:120px;top:420px;width:330px}
+#pill{position:absolute;left:120px;top:900px;display:flex;align-items:center;gap:16px;background:#fff;color:var(--blue);font-size:42px;font-weight:800;border-radius:999px;padding:24px 40px}
+#url{position:absolute;left:124px;top:1050px;font-size:36px;font-weight:700;color:rgba(255,255,255,.9)}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="ground"></div><div id="navy" data-deco="1"></div><div id="grid" data-deco="1"></div>
+  <img id="logo" src="assets/logo-white.svg" alt="Calcera">
+  <div id="label">AI agents</div>
+
+  <div class="scene" id="M">
+    <div class="ghost" id="g1" data-deco="1">8 PM</div>
+    <div class="ghost" id="g2" data-deco="1">11 PM</div>
+    <div class="ghost" id="g3" data-deco="1">LOST</div>
+    <div class="ghost" id="g4" data-deco="1">24/7</div>
+    <h1 class="h1" id="h0"></h1>
+    <h1 class="h1" id="h1">Nobody's there to <span class="hl">reply.</span></h1>
+    <h1 class="h1" id="h2">They booked <span class="hl">elsewhere.</span></h1>
+    <h1 class="h1" id="h3">Now it replies in <span class="hl">seconds.</span></h1>
+
+    <div class="card" id="lock">
+      <div class="lhead"><span id="clock">8:04 pm</span><span id="unread">3 unread</span></div>
+      <div class="note" id="n1"><span class="nic" style="background:#FDECEC"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#D93A40" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></span><div><div class="nt">Front desk</div><div class="nb">Missed calls (3)</div></div></div>
+      <div class="note" id="n2"><span class="nic" style="background:#E7EEFB"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><div class="nt">priya.r</div><div class="nb">Can I book a cut and colour on Saturday?</div></div></div>
+      <div class="note" id="n3"><span class="nic" style="background:#E3F4EA"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#1E7A4C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.4L3 21l2.1-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg></span><div><div class="nt">Daniel M.</div><div class="nb">Are you open tomorrow at 10?</div></div></div>
+    </div>
+
+    <div class="card" id="lost">
+      <div id="lostN">0</div>
+      <div class="lt">bookings lost overnight</div>
+      <div class="ls">They went to the salon that replied first.</div>
+    </div>
+
+    <div class="card" id="chat">
+      <div class="chead"><span>Glam Studio, 8:04 pm</span><b>AI agent on</b></div>
+      <div class="b in" id="b1">Can I book a cut and colour on Saturday?</div>
+      <div class="b out" id="b2">Hi Priya! Saturday has 10:30 or 2:00 with Amara. Which suits you?</div>
+      <div class="b in" id="b3">10:30 please!</div>
+      <div id="booked"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Booked: Sat 10:30 with Amara. Reminder sent Friday.</div>
+    </div>
+  </div>
+
+  <div class="scene" id="F">
+    <div class="fground" data-deco="1"></div><div class="fgrid" data-deco="1"></div>
+    <img id="endLogo" src="assets/logo-white.svg" alt="Calcera">
+    <h1 class="h1" id="hF" style="top:600px">Booked while<br>you're <span class="hl">away.</span></h1>
+    <div id="pill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send us a DM</div>
+    <div id="url">calcera.global</div>
+  </div>
+</div>
+<script src="engine.js"></script>
+<script>
+// "Dance The Night" (Dua Lipa), 110 BPM, clip from 0:40 (chorus line at 0:40.45)
+const BPM = 110, OFF = 0.45, B = i => E.beat(i, BPM, OFF);
+const HOOKS = {1: 'Your salon\'s phone at <span class="hl">8 pm.</span>', 2: 'Who books your 8 pm <span class="hl">messages?</span>', 3: '3 bookings lost before <span class="hl">breakfast.</span>'};
+document.getElementById('h0').innerHTML = HOOKS[E.q.get('hook') || 1] || HOOKS[1];
+const T1 = B(4), T2 = B(9), T3 = B(13), END_IN = B(22), END = 15;
+window.REEL = { duration: END, fps: 30 };
+const { p, set, spring, lerp } = E;
+const $ = id => document.getElementById(id);
+['#h0', '#h1', '#h2', '#h3', '#hF'].forEach(s => E.splitWords(s));
+
+function headline(id, t, tin, tout) {
+  if (t < tin - 0.01 || t >= tout + 0.2) { set('#' + id, { o: 0 }); return; }
+  set('#' + id, { o: 1, blur: 0 });
+  if (tin <= 0) E.wordsIn('#' + id, 1, 0); else E.wordsIn('#' + id, t, tin, { gap: 0.09, dur: 0.16 });
+  if (t >= tout) E.blurOut('#' + id, t, tout, 0.16);
+}
+function cardIO(id, t, tin, tout, from) {
+  if (t < tin || t >= tout + 0.2) { set('#' + id, { o: 0 }); return 0; }
+  const k = tin <= 0 ? 1 : p(t, tin, 0.35, 'outExpo');
+  const out = p(t, tout, 0.18, 'in3');
+  set('#' + id, { o: k * (1 - out), y: lerp(from, 0, k) - 30 * out, blur: out * 10 + (1 - k) * 6 });
+  return k;
+}
+function ghost(id, t, tin, tout) {
+  const k = tin <= 0 ? 1 : p(t, tin, 0.4, 'out3'), out = p(t, tout, 0.2, 'in3');
+  set('#' + id, { o: (t >= tin && t < tout + 0.2) ? k * (1 - out) : 0, x: -20 * (t - tin) });
+}
+function land(id, t, t0, from) {
+  const k = spring(t - t0, 0.8, 15);
+  set('#' + id, { o: t >= t0 ? Math.min(1, (t - t0) / 0.08) : 0, y: lerp(from, 0, k) });
+}
+
+window.render = function (t) {
+  E.scenes(t, [['M', 0, END_IN + 0.45], ['F', END_IN, END + 0.1]]);
+  const hdr = 1 - p(t, END_IN + 0.1, 0.15, 'in3'); set('#logo', { o: hdr }); set('#label', { o: hdr });
+  // navy contrast beat for the bad news
+  set('#navy', { o: t < T2 ? 0 : t < T3 - 0.3 ? p(t, T2, 0.3, 'inOut2') : 1 - p(t, T3 - 0.3, 0.3, 'inOut2') });
+  if (t < END_IN + 0.45) {
+    headline('h0', t, 0, T1 - 0.2);
+    headline('h1', t, T1, T2 - 0.2);
+    headline('h2', t, T2, T3 - 0.2);
+    headline('h3', t, T3, END_IN + 0.4);
+    ghost('g1', t, 0, T1 - 0.2); ghost('g2', t, T1, T2 - 0.2); ghost('g3', t, T2, T3 - 0.2); ghost('g4', t, T3, END_IN + 0.4);
+
+    // 1-2. the lock screen: messages pile up, the clock runs on, nobody answers
+    cardIO('lock', t, 0, T2 - 0.2, 60);
+    set('#n1', { o: 1 });
+    land('n2', t, B(0) + 0.1, 24); land('n3', t, B(1) + 0.1, 24);
+    $('n2').style.display = t >= B(0) + 0.1 ? 'flex' : 'none';
+    $('n3').style.display = t >= B(1) + 0.1 ? 'flex' : 'none';
+    const run = p(t, T1, T2 - T1 - 0.4, 'inOut2');
+    const mins = Math.round(4 + run * (3 * 60 + 52));           // 8:04 pm -> 11:56 pm
+    const hh = 8 + Math.floor(mins / 60), mm = mins % 60;
+    $('clock').textContent = `${hh}:${String(mm).padStart(2, '0')} pm`;
+    const kU = spring(t - T1, 0.75, 16);
+    set('#unread', { o: t >= T1 ? Math.min(1, (t - T1) / 0.08) : 0, s: lerp(0.7, 1, kU) });
+    $('unread').textContent = `${3 + Math.round(6 * run)} unread`;
+    ['n1', 'n2', 'n3'].forEach(n => { if (t >= T1) $(n).style.opacity = String(1 - 0.45 * p(t, T1 + 0.3, 0.6, 'out3')); });
+
+    // 3. the cost, on navy
+    cardIO('lost', t, T2, T3 - 0.2, 60);
+    const kc = p(t, T2 + 0.25, 0.5, 'out3');
+    $('lostN').textContent = Math.round(3 * kc);
+    set('#lostN', { s: t < T2 + 0.75 ? 1 : lerp(1.12, 1, spring(t - T2 - 0.75, 0.6, 22)) });
+
+    // 4. the fix: the agent answers and books, bubbles on the beat
+    cardIO('chat', t, T3, END_IN + 0.4, 80);
+    land('b1', t, B(14), 20); land('b2', t, B(15), 20); land('b3', t, B(17), 20); land('booked', t, B(19), 30);
+  }
+  if (t >= END_IN) {
+    const r = $('booked').getBoundingClientRect();
+    const rad = 2400 * p(t, END_IN, 0.45, 'in3');
+    set('#F', { clip: `circle(${rad.toFixed(1)}px at ${r.left + 60}px ${r.top + r.height / 2}px)` });
+    const k2 = p(t, END_IN + 0.3, 0.3, 'outExpo');
+    set('#endLogo', { o: k2, blur: (1 - k2) * 8 });
+    E.wordsIn('#hF', t, END_IN + 0.45, { gap: 0.09, dur: 0.16 });
+    const kp = spring(t - (END_IN + 0.95), 0.8, 14);
+    set('#pill', { o: Math.min(1, Math.max(0, (t - (END_IN + 0.95)) / 0.1)), s: lerp(0.9, 1, kp) });
+    set('#url', { o: p(t, END_IN + 1.15, 0.3, 'out3') });
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
