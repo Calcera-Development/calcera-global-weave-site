@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Calcera reel: are you on page 1 (SEO)</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+:root{--blue:#1560BD;--deep:#0B2F68;--ink:#1A2640;--slate:#5A6782;--tint:#EEF4FC;--amber:#FFB648;--red:#D93A40;--green:#1E7A4C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--blue)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:#fff}
+#ground{position:absolute;inset:0;background:var(--blue)}
+#navy{position:absolute;inset:0;background:var(--deep);opacity:0}
+#grid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2.2px);background-size:34px 34px}
+.scene{position:absolute;inset:0;visibility:hidden;z-index:0}
+.h1{position:absolute;left:120px;top:410px;width:768px;font-family:"Bricolage";font-weight:800;font-size:104px;line-height:.98;letter-spacing:-.03em}
+.hl{color:var(--amber)}
+#logo{position:absolute;left:120px;top:300px;width:230px;z-index:2}
+#label{position:absolute;right:192px;top:306px;font-size:30px;font-weight:600;color:rgba(255,255,255,.88);z-index:2}
+.ghost{position:absolute;left:60px;top:1310px;font-family:"Bricolage";font-weight:800;font-size:420px;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.2);white-space:nowrap;opacity:0}
+.card{position:absolute;left:120px;top:690px;width:660px;background:#fff;border-radius:36px;color:var(--deep);box-shadow:0 30px 80px rgba(5,20,60,.35);opacity:0}
+.row{display:flex;align-items:center;gap:18px}
+.sub{font-size:28px;font-weight:600;color:var(--slate);line-height:1.2}
+.strong{font-size:30px;font-weight:800;color:var(--ink);line-height:1.2}
+.ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.pillr{background:var(--red);color:#fff;font-size:28px;font-weight:800;border-radius:999px;padding:8px 20px}
+.big{font-family:"Bricolage";font-weight:800;font-size:200px;line-height:.85;letter-spacing:-.04em;color:var(--red)}
+.lt{font-family:"Bricolage";font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.02em;margin-top:18px}
+.ls{font-size:30px;font-weight:600;color:var(--slate);margin-top:14px;line-height:1.25}
+.ctitle{font-family:"Bricolage";font-weight:800;font-size:44px;letter-spacing:-.02em}
+.tick{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+#tap{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(21,96,189,.35);border:4px solid #fff;opacity:0;z-index:5}
+.fground{position:absolute;inset:0;background:var(--deep)}
+.fgrid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.2px);background-size:34px 34px}
+#endLogo{position:absolute;left:120px;top:420px;width:330px}
+#pill{position:absolute;left:120px;top:900px;display:flex;align-items:center;gap:16px;background:#fff;color:var(--blue);font-size:42px;font-weight:800;border-radius:999px;padding:24px 40px}
+#url{position:absolute;left:124px;top:1050px;font-size:36px;font-weight:700;color:rgba(255,255,255,.9)}
+
+.serp{padding:30px 34px;display:flex;flex-direction:column;gap:6px}
+.sbar{display:flex;align-items:center;gap:14px;background:var(--tint);border-radius:999px;padding:14px 24px;font-size:30px;font-weight:700;color:var(--ink);margin-bottom:10px;height:66px}
+.res{display:flex;align-items:center;gap:18px;height:66px;padding:0 4px;border-radius:16px}
+.rank{font-family:"Bricolage";font-weight:800;font-size:30px;color:var(--slate);width:34px}
+.rate{display:flex;align-items:center;gap:6px;font-size:28px;font-weight:700;color:var(--ink)}
+#you{border-top:2px dashed #D3DFF1;border-radius:0;margin-top:6px;opacity:0}
+#booked{padding:36px 40px;display:flex;flex-direction:column;gap:16px}
+#fix{padding:24px 34px}
+.ck{display:flex;align-items:center;gap:20px;padding:20px 0;opacity:0}
+.ck+.ck{border-top:2px solid #E3EAF5}
+#ry{background:#E9F6EE}
+#up{background:var(--green);color:#fff;font-size:28px;font-weight:800;border-radius:999px;padding:6px 16px;opacity:0}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="ground"></div><div id="navy" data-deco="1"></div><div id="grid" data-deco="1"></div>
+  <img id="logo" src="assets/logo-white.svg" alt="Calcera">
+  <div id="label">SEO</div>
+
+  <div class="scene" id="M">
+    <div class="ghost" id="g1" data-deco="1">#1</div>
+    <div class="ghost" id="g2" data-deco="1">P.2</div>
+    <div class="ghost" id="g3" data-deco="1">LOST</div>
+    <div class="ghost" id="g4" data-deco="1">TOP 3</div>
+    <h1 class="h1" id="h0"></h1>
+    <h1 class="h1" id="h1">You’re on page <span class="hl">2.</span></h1>
+    <h1 class="h1" id="h2">So they booked someone <span class="hl">else.</span></h1>
+    <h1 class="h1" id="h3">Fix what<br>Google <span class="hl">reads.</span></h1>
+
+    <div class="card serp" id="serp">
+      <div class="sbar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5A6782" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>hair salon near me</span></div>
+      <div class="res" id="r1"><span class="rank">1</span><span class="strong" style="flex:1">Studio Lumière</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.9</span></div>
+      <div class="res" id="r2"><span class="rank">2</span><span class="strong" style="flex:1">The Cut Club</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.7</span></div>
+      <div class="res" id="r3"><span class="rank">3</span><span class="strong" style="flex:1">Salon Verde</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.8</span></div>
+      <div class="res" id="you"><span class="rank" style="color:var(--red)">?</span><span class="strong" style="flex:1;color:#9AA6BD">Your salon</span><span style="font-size:28px;font-weight:800;color:var(--red)">Page 2</span></div>
+    </div>
+    <div class="card" id="booked">
+      <div class="row"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong" style="color:var(--green)">Booking confirmed</span></div>
+      <div class="ctitle">The Cut Club</div>
+      <div class="sub">Saturday 10:30 · Cut and colour</div>
+      <div class="ls" style="margin-top:4px">That customer was looking for a salon like yours.</div>
+    </div>
+    <div class="card" id="fix">
+      <div class="ck" id="k1"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">Fast on a phone</span></div>
+      <div class="ck" id="k2"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">A page for every service</span></div>
+      <div class="ck" id="k3"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">A complete Google listing</span></div>
+      <div class="ck" id="k4"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">Fresh reviews, all answered</span></div>
+    </div>
+    <div class="card serp" id="serp2">
+      <div class="sbar"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#5A6782" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>hair salon near me</span></div>
+      <div class="res" id="x1"><span class="rank">1</span><span class="strong" style="flex:1">Studio Lumière</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.9</span></div>
+      <div class="res" id="x2"><span class="rank" id="x2n">2</span><span class="strong" style="flex:1">The Cut Club</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.7</span></div>
+      <div class="res" id="x3"><span class="rank" id="x3n">3</span><span class="strong" style="flex:1">Salon Verde</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.8</span></div>
+      <div class="res" id="ry"><span class="rank" id="ryn" style="color:var(--green)">4</span><span class="strong" style="flex:1">Your salon</span><span id="up">Moved up</span><span class="rate"><svg width="24" height="24" viewBox="0 0 24 24" fill="#FFB648" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5-4.8-4.6 6.6-.9z"/></svg>4.8</span></div>
+    </div>
+    <div id="tap" data-deco="1"></div>
+  </div>
+
+  <div class="scene" id="F">
+    <div class="fground" data-deco="1"></div><div class="fgrid" data-deco="1"></div>
+    <img id="endLogo" src="assets/logo-white.svg" alt="Calcera">
+    <h1 class="h1" id="hF" style="top:600px">Be found<br><span class="hl">first.</span></h1>
+    <div id="pill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send us a DM</div>
+    <div id="url">calcera.global</div>
+  </div>
+</div>
+<script src="engine.js"></script>
+<script>
+const { p, set, spring, lerp } = E;
+const $ = id => document.getElementById(id);
+function headline(id, t, tin, tout) {
+  if (t < tin - 0.01 || t >= tout + 0.2) { set('#' + id, { o: 0 }); return; }
+  set('#' + id, { o: 1, blur: 0 });
+  if (tin <= 0) E.wordsIn('#' + id, 1, 0); else E.wordsIn('#' + id, t, tin, { gap: 0.09, dur: 0.16 });
+  if (t >= tout) E.blurOut('#' + id, t, tout, 0.16);
+}
+function cardIO(id, t, tin, tout, from) {
+  if (t < tin || t >= tout + 0.2) { set('#' + id, { o: 0 }); return 0; }
+  const k = tin <= 0 ? 1 : p(t, tin, 0.35, 'outExpo');
+  const out = p(t, tout, 0.18, 'in3');
+  set('#' + id, { o: k * (1 - out), y: lerp(from, 0, k) - 30 * out, blur: out * 10 + (1 - k) * 6 });
+  return k;
+}
+function ghost(id, t, tin, tout) {
+  const k = tin <= 0 ? 1 : p(t, tin, 0.4, 'out3'), out = p(t, tout, 0.2, 'in3');
+  set('#' + id, { o: (t >= tin && t < tout + 0.2) ? k * (1 - out) : 0, x: -20 * (t - tin) });
+}
+function land(id, t, t0, from, disp) {
+  // rows that are not there yet take no space (they arrive like notifications)
+  if (disp) $(id).style.display = t >= t0 ? disp : 'none';
+  const k = spring(t - t0, 0.8, 15);
+  set('#' + id, { o: t >= t0 ? Math.min(1, (t - t0) / 0.08) : 0, y: lerp(from, 0, k) });
+}
+function tapAt(id, t, t0) {
+  const k = t - t0;
+  if (k > -0.12 && k < 0.32) {
+    const r = $(id).getBoundingClientRect();
+    $('tap').style.left = (r.left + r.width / 2) + 'px'; $('tap').style.top = (r.top + r.height / 2) + 'px';
+    set('#tap', { o: k < 0 ? 1 + k / 0.12 : 1 - p(k, 0.08, 0.24, 'in3'), s: k < 0 ? 1.2 : lerp(1.2, 0.85, p(k, 0, 0.1, 'out3')) });
+  }
+}
+
+// "Can't Stop the Feeling!" (Justin Timberlake), 113 BPM, clip from 1:15 (chorus at 1:15.65)
+const BPM = 113, OFF = 0.65, B = i => E.beat(i, BPM, OFF);
+const HOOKS = {1: 'Are you on<br>page <span class="hl">1?</span>', 2: 'They found<br>someone <span class="hl">else.</span>', 3: 'Invisible on<br><span class="hl">Google?</span>'};
+document.getElementById('h0').innerHTML = HOOKS[E.q.get('hook') || 1] || HOOKS[1];
+const T1 = B(4), T2 = B(8), T3 = B(12), END_IN = B(21), END = 15;
+window.REEL = { duration: END, fps: 30 };
+['#h0', '#h1', '#h2', '#h3', '#hF'].forEach(s => E.splitWords(s));
+
+window.render = function (t) {
+  E.scenes(t, [['M', 0, END_IN + 0.45], ['F', END_IN, END + 0.1]]);
+  const hdr = 1 - p(t, END_IN + 0.1, 0.15, 'in3'); set('#logo', { o: hdr }); set('#label', { o: hdr });
+  set('#tap', { o: 0 });
+  set('#navy', { o: t < T2 ? 0 : t < T3 - 0.3 ? p(t, T2, 0.3, 'inOut2') : 1 - p(t, T3 - 0.3, 0.3, 'inOut2') });
+  if (t < END_IN + 0.45) {
+    headline('h0', t, 0, T1 - 0.2); headline('h1', t, T1, T2 - 0.2); headline('h2', t, T2, T3 - 0.2); headline('h3', t, T3, END_IN + 0.4);
+    ghost('g1', t, 0, T1 - 0.2); ghost('g2', t, T1, T2 - 0.2); ghost('g3', t, T2, T3 - 0.2); ghost('g4', t, T3, END_IN + 0.4);
+
+    cardIO('serp', t, 0, T2 - 0.2, 60);
+    set('#r1', { o: 1 }); land('r2', t, B(0) + 0.05, 20, 'flex'); land('r3', t, B(1) + 0.05, 20, 'flex');
+    land('you', t, T1 + 0.1, 30, 'flex');
+    cardIO('booked', t, T2, T3 - 0.2, 60);
+    cardIO('fix', t, T3, B(17) - 0.15, 80);
+    land('k1', t, T3 + 0.1, 20); land('k2', t, B(14) - 0.1, 20); land('k3', t, B(15) - 0.1, 20); land('k4', t, B(16) - 0.1, 20);
+    cardIO('serp2', t, B(17), END_IN + 0.4, 60);
+    // your salon climbs from 4th to 2nd; the two below it step down
+    const km = spring(t - B(18), 0.82, 13), m = t < B(18) ? 0 : km;
+    set('#ry', { y: -144 * m }); set('#x2', { y: 72 * m }); set('#x3', { y: 72 * m });
+    $('ryn').textContent = m > 0.5 ? '2' : '4'; $('x2n').textContent = m > 0.5 ? '3' : '2'; $('x3n').textContent = m > 0.5 ? '4' : '3';
+    const ku = spring(t - B(19), 0.75, 16);
+    set('#up', { o: t >= B(19) ? Math.min(1, (t - B(19)) / 0.08) : 0, s: lerp(0.8, 1, ku) });
+
+  }
+  if (t >= END_IN) {
+    const r = $('ry').getBoundingClientRect();
+    const rad = 2400 * p(t, END_IN, 0.45, 'in3');
+    set('#F', { clip: `circle(${rad.toFixed(1)}px at ${r.left + r.width / 2}px ${r.top + r.height / 2}px)` });
+    const k2 = p(t, END_IN + 0.3, 0.3, 'outExpo');
+    set('#endLogo', { o: k2, blur: (1 - k2) * 8 });
+    E.wordsIn('#hF', t, END_IN + 0.45, { gap: 0.09, dur: 0.16 });
+    const kp = spring(t - (END_IN + 0.95), 0.8, 14);
+    set('#pill', { o: Math.min(1, Math.max(0, (t - (END_IN + 0.95)) / 0.1)), s: lerp(0.9, 1, kp) });
+    set('#url', { o: p(t, END_IN + 1.15, 0.3, 'out3') });
+  }
+};
+window.render(0);
+</script>
+</body>
+</html>
