@@ -153,7 +153,7 @@ window.render(0);
 R = []
 
 # ================= REEL: WEB DEVELOPMENT (customer portal) =================
-R.append(dict(dir="webapp", title="Calcera reel: where's my order (web development)", label="Web development",
+R.append(dict(dir="webapp", title="Calcera reel: where's my order (Web Development)", label="Web Development",
   song='"Dynamite" (BTS), 114 BPM, clip from 0:41 (chorus at 0:41.93)', bpm=114, off=0.93,
   T=["B(4)", "B(8)", "B(12)", "B(21)"],
   hooks={1: "“Where’s my <span class=\"hl\">order?”</span>", 2: "Same call,<br>12 times a <span class=\"hl\">day.</span>", 3: "Still taking<br>order <span class=\"hl\">calls?</span>"},
@@ -287,7 +287,7 @@ R.append(dict(dir="seo", title="Calcera reel: are you on page 1 (SEO)", label="S
 """))
 
 # ================= REEL: E-COMMERCE =================
-R.append(dict(dir="store", title="Calcera reel: price 40 times a day (e-commerce)", label="E-commerce",
+R.append(dict(dir="store", title="Calcera reel: price 40 times a day (E-Commerce)", label="E-Commerce",
   song='"Cupid (Twin Ver.)" (FIFTY FIFTY), 120 BPM, clip from 0:39 (chorus at 0:39.27)', bpm=120, off=0.27,
   T=["B(5)", "B(9)", "B(13)", "B(23)"],
   hooks={1: "“Price?”<br>40 times a <span class=\"hl\">day.</span>", 2: "Still selling<br>by <span class=\"hl\">DM?</span>", 3: "Your DMs are<br>a <span class=\"hl\">queue.</span>"},
@@ -423,6 +423,87 @@ R.append(dict(dir="rnd", title="Calcera reel: great idea, will it work (R&D)", l
     set('#n3', { s: t < T2 + 0.75 ? 1 : lerp(1.12, 1, spring(t - T2 - 0.75, 0.6, 22)) });
     cardIO('sprint', t, T3, END_IN + 0.4, 80);
     land('p1', t, T3 + 0.15, 20, 'flex'); land('p2', t, D(11), 20, 'flex'); land('p3', t, D(12), 20, 'flex'); land('res', t, D(13), 20, 'flex'); land('dec', t, D(14), 24, 'flex');
+"""))
+
+# ================= REEL: UI/UX DESIGN =================
+R.append(dict(dir="ux", title="Calcera reel: beautiful but confusing (UI/UX Design)", label="UI/UX Design",
+  song='"Counting Stars" (OneRepublic), 122 BPM, clip from 1:17 (chorus at 1:17.94)', bpm=122, off=0.94,
+  T=["B(5)", "B(9)", "B(13)", "B(23)"],
+  hooks={1: "Beautiful.<br>But <span class=\"hl\">confusing.</span>", 2: "7 taps to<br>book <span class=\"hl\">once?</span>", 3: "Where’s the<br><span class=\"hl\">button?</span>"},
+  heads=["They quit at<br>step <span class=\"hl\">4.</span>", "Design isn’t<br>just <span class=\"hl\">visuals.</span>", "Now it takes<br>3 <span class=\"hl\">taps.</span>"],
+  ghosts=["WOW", "4/7", "UX", "3"],
+  end="Experiences<br>that <span class=\"hl\">click.</span>", iris="cf",
+  css="""
+#app{padding:22px 24px;display:flex;flex-direction:column;gap:16px}
+.abar{display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+#hero{height:190px;border-radius:24px;background:linear-gradient(135deg,#FFB648,#F07BA8 60%,#8E7CF0);display:flex;align-items:flex-end;padding:22px;font-family:"Bricolage";font-weight:800;font-size:44px;color:#fff;letter-spacing:-.02em}
+.tiles{display:flex;gap:12px}
+.tiles span{flex:1;height:90px;border-radius:20px;background:var(--tint);display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:var(--ink)}
+.tiny{align-self:flex-end;font-size:28px;font-weight:600;color:#B8C2D6;padding-right:6px}
+#form{padding:28px 30px;display:flex;flex-direction:column;gap:12px}
+.fbar{height:16px;border-radius:8px;background:#E8EEF7;position:relative;overflow:hidden;margin-bottom:6px}
+.fbar i{position:absolute;left:0;top:0;bottom:0;width:57%;background:var(--blue);border-radius:8px}
+.fld{height:64px;border-radius:16px;border:3px solid #D3DFF1;display:flex;align-items:center;padding:0 20px;font-size:28px;font-weight:600;color:#9AA6BD}
+#quit{display:flex;align-items:center;justify-content:center;background:#FDECEC;color:var(--red);border-radius:18px;height:64px;font-size:30px;font-weight:800;opacity:0}
+#test{padding:30px 34px;display:flex;flex-direction:column;gap:8px}
+.tr{display:flex;align-items:center;gap:20px;padding:16px 0;opacity:0}
+.tr+.tr{border-top:2px solid #E3EAF5}
+.tn{font-family:"Bricolage";font-weight:800;font-size:56px;color:var(--red);width:150px;flex:none;letter-spacing:-.02em}
+#new{padding:28px 30px;display:flex;flex-direction:column;gap:16px}
+#tc{background:var(--tint);color:var(--blue);font-size:28px;font-weight:800;border-radius:999px;padding:8px 18px}
+.btn{display:flex;align-items:center;justify-content:center;background:var(--blue);color:#fff;border-radius:999px;height:76px;font-size:32px;font-weight:800}
+.chips{display:flex;gap:12px}
+.chips span{flex:1;height:70px;border-radius:18px;border:3px solid #D3DFF1;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;color:var(--ink)}
+""",
+  cards=f"""
+    <div class="card" id="app">
+      <div class="abar"><span class="ctitle" style="font-size:36px">Glam Studio</span><span id="menu" style="display:flex"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#0B2F68" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></div>
+      <div id="hero">Beauty, redefined.</div>
+      <div class="tiles"><span>Services</span><span id="tg">Gallery</span><span>About</span></div>
+      <div class="tiny">book now</div>
+    </div>
+    <div class="card" id="form">
+      <div class="row" style="justify-content:space-between"><span class="ctitle" style="font-size:38px">Your details</span><span class="sub">Step 4 of 7</span></div>
+      <div class="fbar"><i></i></div>
+      <div class="fld">Full name</div>
+      <div class="fld">Phone</div>
+      <div class="fld">Email</div>
+      <div class="fld">How did you hear about us?</div>
+      <div id="quit">Closed the app</div>
+    </div>
+    <div class="card" id="test">
+      <div class="sub">Example test: 5 users, the old app</div>
+      <div class="tr" id="t1"><span class="tn">4 of 5</span><span class="strong">missed the booking link</span></div>
+      <div class="tr" id="t2"><span class="tn">3 of 5</span><span class="strong">gave up at the form</span></div>
+      <div class="tr" id="t3"><span class="tn">0 of 5</span><span class="strong">said it looked bad</span></div>
+    </div>
+    <div class="card" id="new">
+      <div class="row" style="justify-content:space-between"><span class="ctitle">Book a visit</span><span id="tc">0 taps</span></div>
+      <div class="btn" id="bn">Book now</div>
+      <div class="chips" id="ch"><span>10:30</span><span id="c11">11:00</span><span>2:00</span></div>
+      <div class="btn" id="cf"><span id="cfT">Confirm</span></div>
+    </div>""",
+  render_js="""
+    cardIO('app', t, 0, T1 - 0.2, 60);
+    tapAt('hero', t, B(0) + 0.1); tapAt('tg', t, B(1) + 0.1); tapAt('menu', t, B(2) + 0.1);
+    cardIO('form', t, T1, T2 - 0.2, 60);
+    land('quit', t, B(7), 20);
+    cardIO('test', t, T2, T3 - 0.2, 60);
+    land('t1', t, T2 + 0.15, 20); land('t2', t, B(10) + 0.05, 20); land('t3', t, B(11) + 0.05, 20);
+    cardIO('new', t, T3, END_IN + 0.4, 80);
+    const n = (t >= B(14) ? 1 : 0) + (t >= B(16) ? 1 : 0) + (t >= B(18) ? 1 : 0);
+    $('tc').textContent = n === 1 ? '1 tap' : n + ' taps';
+    tapAt('bn', t, B(14));
+    land('ch', t, B(14) + 0.12, 20, 'flex');
+    const sel = t >= B(16);
+    $('c11').style.background = sel ? '#1560BD' : '#fff'; $('c11').style.color = sel ? '#fff' : '#1A2640'; $('c11').style.borderColor = sel ? '#1560BD' : '#D3DFF1';
+    tapAt('c11', t, B(16));
+    land('cf', t, B(16) + 0.15, 20, 'flex');
+    tapAt('cf', t, B(18));
+    const done = t >= B(18) + 0.12;
+    $('cf').style.background = done ? '#1E7A4C' : '#1560BD';
+    $('cfT').textContent = done ? 'Booked \\u00b7 Sat 11:00' : 'Confirm';
+    set('#cf', { s: t < B(18) ? 1 : t < B(18) + 0.08 ? 0.95 : lerp(0.95, 1, spring(t - B(18) - 0.08, 0.6, 24)) });
 """))
 
 for cfg in R:
