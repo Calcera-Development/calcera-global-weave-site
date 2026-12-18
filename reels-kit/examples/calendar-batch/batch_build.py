@@ -323,6 +323,8 @@ R.append(dict(dir="sales", title="Calcera reel: which branch sold the most", lab
     land('alert', t, B(18), 24, 'flex');
 """))
 
+SENDS = {"store": "Send this to a shop that still sells by DM.", "seo": "Send this to a business nobody can find on Google.", "webapp": "Send this to someone who answers “where’s my order?” all day.", "rnd": "Send this to a friend with a big app idea.", "ux": "Send this to someone whose app takes 7 taps to book.", "wrap": "Send this to someone who copy-pastes all day.", "order": "Send this to a shop owner who types every order twice.", "onboard": "Send this to a firm still emailing forms back and forth.", "sales": "Send this to someone running more than one branch.", "regulars": "Send this to a salon owner who misses her regulars.", "size": "Send this to a shop that’s lost a sale like this.", "invoice": "Send this to someone still chasing invoices."}
 for cfg in R:
+    cfg['send'] = SENDS.get(cfg['dir'])
     open(f"/home/claude/reels/{cfg['dir']}/index.html", "w").write(page(cfg))
 print("built", [c["dir"] for c in R])
