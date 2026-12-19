@@ -1,9 +1,11 @@
-import { useEffect } from "react";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Arrow from "@/components/site/Arrow";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
+import { headFor } from "@/seo/heads";
+import { usePageHead } from "@/seo/usePageHead";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { HUB } from "@/components/site/hub";
 import founder from "@/assets/aashiq-founder.jpg";
 
@@ -18,12 +20,12 @@ const PRINCIPLES = [
 ];
 
 
+const HEAD = headFor("/about");
+
 const About = () => {
   useKit();
 
-  useEffect(() => {
-    document.title = "About Calcera Global: the studio and its founder";
-  }, []);
+  usePageHead(HEAD);
 
   return (
     <>
@@ -33,6 +35,7 @@ const About = () => {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
+                <Breadcrumbs crumbs={HEAD.crumbs} />
                 <h1 id="about-hero-h">A studio that sells the outcome</h1>
                 <p className="hero__lead">
                   Aashiq Ahmed scopes every project himself, then brings in the engineers and designers it needs: the website, its launch and the agents

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
@@ -8,6 +7,8 @@ import Arrow from "@/components/site/Arrow";
 import BookForm from "@/components/site/BookForm";
 import { MAIN_ACTION } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
+import { headFor } from "@/seo/heads";
+import { usePageHead } from "@/seo/usePageHead";
 import { projects } from "@/data/projects";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import founder from "@/assets/aashiq-founder.jpg";
@@ -108,12 +109,12 @@ const PipelineBoard = () => (
   </div>
 );
 
+const HEAD = headFor("/");
+
 const Index = () => {
   useKit();
 
-  useEffect(() => {
-    document.title = "Calcera Global: Service as software for growing firms";
-  }, []);
+  usePageHead(HEAD);
 
   return (
     <>
@@ -123,7 +124,7 @@ const Index = () => {
         <section className="hero hero--split" data-enter aria-labelledby="hero-h">
           <div className="wrap">
             <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
+              <div className="hero__text span-6">
                 <h1 id="hero-h">Service as software for growing firms</h1>
                 <p className="hero__lead">
                   Websites that convert, Go-To-Market, AI agents and Forward Deployed Engineers in your team. Tell us the outcome you want; we build it and keep it running.

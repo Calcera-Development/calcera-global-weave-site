@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { useParams } from "react-router-dom";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
@@ -8,6 +7,9 @@ import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
 import NotFound from "./NotFound";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
+import { headFor } from "@/seo/heads";
+import { usePageHead } from "@/seo/usePageHead";
 
 /*
   A portfolio project: hero split (its stage, name, what was built, the cover in a browser window, or a card of its results when there is no screenshot),
@@ -18,12 +20,8 @@ const ProjectDetail = () => {
   const { projectId } = useParams();
   const project = projects.find((p) => p.id === projectId);
   useKit(projectId);
-
-  useEffect(() => {
-    if (!project) return;
-    document.title = `${project.title}: ${project.category} | Calcera Global portfolio`;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", `${project.title}: ${project.description}`);
-  }, [project]);
+  const head = headFor(`/projects/${projectId}`);
+  usePageHead(head);
 
   if (!project) return <NotFound />;
 
@@ -38,26 +36,13 @@ const ProjectDetail = () => {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "CreativeWork",
-            name: project.title,
-            description: project.description,
-            genre: project.category,
-            creator: { "@type": "Organization", name: "Calcera Global", url: "https://calcera.global" },
-            keywords: project.technologies.join(", "),
-          }),
-        }}
-      />
       <Nav />
       <main id="top">
         <section className="hero hero--split" data-enter aria-labelledby="project-h">
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text project-hero__text span-5">
+                <Breadcrumbs crumbs={head.crumbs} />
                 <p className="hero__kicker"><span className="dot" aria-hidden="true" />{project.stage} · {project.category}</p>
                 <h1 id="project-h">{project.title}</h1>
                 <p className="hero__lead project-lead">{lead}</p>
