@@ -10,8 +10,9 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 export const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
-    storage: localStorage,
-    persistSession: true,
+    // the build prerenders pages in Node, where there is no localStorage
+    storage: typeof localStorage === "undefined" ? undefined : localStorage,
+    persistSession: typeof localStorage !== "undefined",
     autoRefreshToken: true,
   }
 });

@@ -20,7 +20,17 @@ Whole-site redesign (PR #3, merged and live on calcera.global 2026-12-19; PM tas
 - Capitalisation: service and pillar names are in Title Case wherever they appear (Go-To-Market, Forward Deployed Engineering, UI/UX Design; the founder's choice). Headings, buttons, body copy, project feature titles, categories and legal headings are sentence case, keeping proper nouns and acronyms.
 - "Portfolio" is the word for the project list (nav, footer, buttons), not "case studies" or "work".
 
+## SEO foundations (2026-12-19, Phase 0 of docs/SITE_SCALING_PLAN.md)
+- Every page's head (title, description, canonical, share card, breadcrumbs, JSON-LD) lives in `src/seo/heads.ts`, one source for both the browser (`usePageHead`) and the build. A new page = a route in `AppRoutes` (src/App.tsx) + an entry in `PAGES`; the sitemap is generated from `PAGES` (no hand-written sitemap.xml any more).
+- `npm run build` = client build, then an SSR build of `src/entry-server.tsx`, then `scripts/prerender.mjs`, which writes each page to its own HTML (`dist/about.html`, `dist/projects/<id>.html`), `dist/404.html` and `dist/sitemap.xml`. The browser still renders with `createRoot` (not hydrate), so the kit boots exactly as before; the prerendered HTML is for crawlers, link previews and first paint. `npm run build:client` is the old browser-only build.
+- `vercel.json`: `cleanUrls: true`, `trailingSlash: false`, and no catch-all rewrite, so unknown URLs get the real 404 page with a 404 status (before, every URL returned the home page with 200).
+- Canonical host is `https://www.calcera.global` everywhere (canonicals, og:url, sitemap, robots.txt, JSON-LD `@id` `#organization`). The apex domain redirects to www at Vercel.
+- Gotchas: code that runs at import time must not touch browser globals (the Supabase client now guards `localStorage`); the SSR build skips `manualChunks` (vite.config.ts `isSsrBuild`); the og-image is 1080x1080 (the old tags said 1200x630).
+- The gate's hero-lines check (it fills the h1 to 45 characters) only runs now that the HTML has content: the home hero's text column went from span-5 to span-6 to pass it, the heading now on two lines at 1440.
+
 ## 3. Known open items
+
+- Scaling the site from 9 pages (founder, 2026-12-19): plan in `docs/SITE_SCALING_PLAN.md`. Phase 0 (foundations) is built on `claude/seo-foundations`; phases 1-4 (service, portfolio index, industry and Insights pages) wait on the founder's answers to the plan's open decisions (markets, who writes, pricing, the offering list).
 
 - All pages (About, ProjectDetail, Privacy, Terms, 404) are rebuilt in kit classes; the old Tailwind/shadcn page components (`components/sections/*`, `layout/HeaderNav`, `layout/Footer`, `ContactForm`) are deleted. `src/components/ui/*` (shadcn) is still in the repo but imported by nothing; it can go in a later cleanup.
 - Design gate on the built `dist/`: **GATE: PASS** (2026-12-19, after the DBR section and Title Case services) with five waivers in `.taste-skill/waivers.json` (the cap): the real phone number, the line-carries-colour moment's own panel, the hub diagram's labels read as buttons, the hub's still frame settling on phones (kit behaviour), and project names as card titles. On phones the pillar tiles show only their name and tags, so #services stays exactly two screens; adding tags there will push it over.
