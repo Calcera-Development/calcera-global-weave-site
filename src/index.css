@@ -237,3 +237,5 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
 /* #book keeps its two phone screens (.g2m), but its two columns flow from the top instead of each filling a screen,
    so the form follows the steps and any spare room falls under the form */
 @media (max-width: 639px) { main > #book.g2m > .wrap { grid-template-rows: auto auto; row-gap: var(--s-6); align-content: start; } }
+/* a phone stacks the stack chips over the features: keep them off the first feature's line */
+@media (max-width: 1023px) { .project-stack { margin-bottom: var(--s-6); } }
