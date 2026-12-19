@@ -216,7 +216,7 @@ a.card:hover .shot, .shot-frame:hover .shot { transform: translateY(-4px); }
 .result-card__list svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* #databreachrights: what we run for the client, each line under the service it belongs to */
-.dbr-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dbr-list { list-style: none; margin: var(--s-5) 0 0; padding: 0; display: grid; }
 .dbr-list li { display: grid; gap: 4px; padding: var(--s-3) 0; border-top: 1px solid var(--line); }
 .dbr-list li:last-child { border-bottom: 1px solid var(--line); }
 .dbr-list__pillar { font: 500 12px/1.2 var(--font-mono); letter-spacing: .02em; color: var(--accent); }
@@ -243,13 +243,77 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
 /* a phone stacks the stack chips over the features: keep them off the first feature's line */
 @media (max-width: 1023px) { .project-stack { margin-bottom: var(--s-6); } }
 
-/* #work on a phone: the kit centres a two-screen section's last group in any spare height, which on a taller phone
-   pushed TCW and Sneaker Seeker down and made the gaps between cards uneven; the cards keep one even gap and spare room falls under them */
-@media (max-width: 639px) { main > #work.g2 > .wrap > :last-child { margin-block: 0; } }
+/* #work: one screen on a laptop, the four cards in a row; two screens on a phone (--hm: 2), where the cards stack
+   with one even gap and the previews share any spare height, so no blank band opens under them */
+#work .card .panel { --p-h: 300px; }
+@media (max-width: 1023px) { #work .card.span-3 { grid-column: span 6; } #work .card .panel { --p-h: 260px; } }
+@media (max-width: 639px) {
+  main > #work { display: flex; flex-direction: column; }
+  main > #work > .wrap { flex: 1 1 auto; display: flex; flex-direction: column; }
+  #work .work-cards { flex: 1 1 auto; grid-auto-rows: 1fr; }
+  #work .card--open { display: flex; flex-direction: column; }
+  #work .card .panel { --p-h: 120px; flex: 1 1 auto; height: auto; min-height: var(--p-h); }
+}
 
 /* the hero's agent board on a phone: the one-screen hero gave it only what the copy left (about 220px in Safari, with its bars),
    cutting a step in half; it drops its last, queued step and keeps the height to show the rest whole */
 @media (max-width: 639px) {
   .hero__live .ui-pipe__step:last-child { display: none; }
   .hero.hero--split .hero__media.hero__live { min-height: 290px; }
+}
+
+/* #services on a laptop: the hub panel fills its screen, so no blank opens between it and the service tiles' screen */
+@media (min-width: 1024px) {
+  #services .group, #services .group > .grid { height: 100%; }
+  #services .panel.svc-hub { height: 100%; }
+}
+
+/* a project hero on a small laptop or a landscape tablet (1024-1279): two even columns, the name on one line and the long
+   intro a size down, so the hero holds its buttons inside its one screen */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .project-hero__text { grid-column: 1 / span 6; }
+  .project-hero__media { grid-column: 7 / span 6; }
+  .project-hero__text .project-lead { font-size: 16px; line-height: 1.55; }
+}
+/* a project's name is often one long word (DataBreachRights): on a laptop it is sized to stay whole on one line, never broken mid-word */
+@media (min-width: 1024px) { .project-hero__text h1 { font-size: min(var(--t-h1, 64px), 3.8vw); overflow-wrap: normal; hyphens: manual; } }
+
+/* #services on a tablet (640-1023): the two screens' rows take their own heights (equal rows stretched the hub's row to the
+   tiles' height, leaving a blank), and the four tiles go two by two */
+@media (min-width: 640px) and (max-width: 1023px) {
+  main > #services.g2 > .wrap { grid-template-rows: auto auto; }
+  #services .pillars > .pillar { grid-column: auto / span 6; }
+}
+/* #work on a short laptop screen: the previews take what the screen leaves, so the four cards stay inside their one screen */
+@media (min-width: 1024px) { #work .card .panel { --p-h: clamp(180px, calc(100svh - 560px), 320px); } }
+/* the service tiles on a short laptop screen (1024-1279): tighter padding and tags, so the four stay in their one screen */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .pillar { padding: 22px; gap: 10px; }
+  .pillar__tags { gap: 6px; padding-top: var(--s-2); }
+  .pillar__tags li { padding: 4px 10px; font-size: 13px; }
+  .pillar__ics .ic { width: 44px; height: 44px; padding: 10px; }
+}
+@media (min-width: 1024px) { #work .card .panel { --p-h: clamp(180px, calc(100svh - 640px), 300px); } }
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) { .pillar > .muted { display: none; } }
+/* short laptop screens (800px tall and under): the DataBreachRights list and the tiles a step tighter, so each screen holds its part */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .dbr-list li { padding: var(--s-2) 0; }
+  .dbr-list { margin-top: var(--s-4); }
+}
+@media (min-width: 1024px) and (max-width: 1279px) and (max-height: 820px) { .pillar { padding: 18px; } .pillars { row-gap: 16px; } }
+/* laptop screens 800px tall and under (1366x768, 1280x800): the sections' top padding a step down, so each screen holds its whole part */
+@media (min-width: 1024px) and (max-height: 820px) { :root { --padt: 104px; --padb: 56px; } }
+@media (min-width: 1024px) and (max-height: 820px) { #databreachrights .span-5.stack-6 { gap: var(--s-5); } }
+/* the portfolio's dark previews: the same mesh as the light ones, in the dark tiles' own tones (#services), so the row alternates */
+#work .card .panel.ground-inverse { --ground-bg: #15171c; --ground-surface: #2a2d35; --ground-accent: #1761bf; }
+/* #work: the head's own bottom margin and the row's gap stacked up to about 100px above the cards; one gap is enough */
+#work .work-head .section-head { margin-bottom: 0; }
+/* the dark previews' screenshot runs off the panel's right edge (the light ones sit centred) */
+#work .card .panel .shot.to-edge { left: 16%; right: 0; border-right: 0; border-top-right-radius: 0; }
+@media (max-width: 639px) { #work .card .panel .shot.to-edge { left: 32px; right: 0; } }
+/* #work on a phone: the panels grow to share the two screens, so the screenshot runs down the whole panel (cropped from its
+   top-left, like a phone-width view of the page) instead of leaving a blank under it */
+@media (max-width: 639px) {
+  #work .card .panel .shot { bottom: 0; display: flex; flex-direction: column; }
+  #work .card .panel .shot img { flex: 1 1 auto; min-height: 0; height: 100%; object-fit: cover; object-position: left top; }
 }

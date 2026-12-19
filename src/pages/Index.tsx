@@ -30,7 +30,7 @@ import founder from "@/assets/aashiq-founder.jpg";
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 
 
-/* what Calcera runs for DataBreachRights, its biggest client, by service */
+/* what Calcera runs for DataBreachRights, the featured project, by service */
 const DBR = [
   { pillar: "Websites & Apps", line: "The WordPress site and its theme, and a reporting dashboard for the team." },
   { pillar: "AI & Automation", line: "An n8n pipeline that turns breach news into original articles with Claude and publishes them every day." },
@@ -145,35 +145,30 @@ const Index = () => {
           </div>
         </section>
 
-        {/* WORK: the figures roll once, then the projects as linked cards (two screens) */}
-        <section className="section g2" id="work" aria-labelledby="work-h">
+        {/* WORK: the figures roll once, then the four projects as linked cards: one screen on a laptop, two on a phone */}
+        <section className="section" id="work" style={{ ["--hm" as string]: 2 }} aria-labelledby="work-h">
           <div className="wrap">
-            <div className="group">
-              <div className="grid grid--top work-head" data-moment="counter-rolls">
-                <div className="span-6 section-head">
-                  <h2 id="work-h">Client websites and apps, from proposal to live</h2>
-                  <p>Every project carries its real stage, so a proposal never passes for a launch.</p>
-                </div>
-                <div className="stat span-3 start-7"><p className="t-stat">7</p><p className="t-small muted">client projects since February 2025</p></div>
-                <div className="stat span-3 start-10"><p className="t-stat">3</p><p className="t-small muted">products live and in use today</p></div>
+            <div className="grid grid--top work-head" data-moment="counter-rolls">
+              <div className="span-6 section-head">
+                <h2 id="work-h">Client websites and apps, from proposal to live</h2>
+                <p>Every project carries its real stage, so a proposal never passes for a launch.</p>
               </div>
-              <div className="grid">
-                {WORK.slice(0, 2).map((w) => <WorkCard key={w.id} id={w.id} line={w.line} />)}
-              </div>
+              <div className="stat span-3 start-7"><p className="t-stat">7</p><p className="t-small muted">client projects since February 2025</p></div>
+              <div className="stat span-3 start-10"><p className="t-stat">3</p><p className="t-small muted">products live and in use today</p></div>
             </div>
-            <div className="grid">
-              {WORK.slice(2).map((w) => <WorkCard key={w.id} id={w.id} line={w.line} />)}
+            <div className="grid work-cards">
+              {WORK.map((w, i) => <WorkCard key={w.id} id={w.id} line={w.line} dark={i % 2 === 1} />)}
             </div>
           </div>
         </section>
 
-        {/* DATABREACHRIGHTS: split-text-left. Our biggest client: everything we run for it, by service, beside its live site. */}
+        {/* DATABREACHRIGHTS: split-text-left. The featured project: everything we run for it, by service, beside its live site. */}
         <section className="section" id="databreachrights" aria-labelledby="dbr-h">
           <div className="wrap">
             <div className="grid grid--top">
               <div className="span-5 stack-6">
                 <div className="section-head">
-                  <p className="hero__kicker"><span className="dot" aria-hidden="true" />Our biggest client</p>
+                  <p className="hero__kicker"><span className="dot" aria-hidden="true" />Featured project</p>
                   <h2 id="dbr-h">Most of DataBreachRights runs on our work</h2>
                 </div>
                 <p className="t-lead">
@@ -291,14 +286,15 @@ const Index = () => {
   );
 };
 
-const WorkCard = ({ id, line }: { id: string; line: string }) => {
+const WorkCard = ({ id, line, dark = false }: { id: string; line: string; dark?: boolean }) => {
   const p = byId(id);
   return (
-    <a className="card card--row card--open card--link span-6" href={`/projects/${p.id}`}>
-      <div className="panel">
+    <a className="card card--row card--open card--link span-3" href={`/projects/${p.id}`}>
+      {/* every other preview on the dark ground, its screenshot running off the right edge, so the row alternates like the service tiles */}
+      <div className={dark ? "panel ground-inverse" : "panel"}>
         {p.coverIsMark
           ? <img className="cover-mark" src={p.cover!} alt={`The ${p.title} brand mark`} width={1200} height={750} loading="lazy" />
-          : <Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} />}
+          : <Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} place={dark ? "to-edge" : undefined} />}
       </div>
       <p className="t-small muted">{p.stage} · {p.category}</p>
       <h3>{p.title}</h3>
