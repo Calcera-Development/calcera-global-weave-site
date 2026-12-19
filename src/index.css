@@ -126,7 +126,7 @@ a.card:hover .shot, .shot-frame:hover .shot { transform: translateY(-4px); }
 /* About: the three principles as numbered rows beside the hub */
 .steps-rows { list-style: none; padding: 0; display: grid; }
 .steps-rows li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-top: 1px solid var(--line); }
-.steps-rows li .svc__n { padding-top: 6px; }
+.steps-rows li .svc__n { display: block; padding-top: 6px; }
 .steps-rows p { margin-top: var(--s-1); }
 
 /* a project: the problem and the solution under the features, in the same screen */
@@ -221,3 +221,19 @@ a.card:hover .shot, .shot-frame:hover .shot { transform: translateY(-4px); }
 .dbr-list li:last-child { border-bottom: 1px solid var(--line); }
 .dbr-list__pillar { font: 500 12px/1.2 var(--font-mono); letter-spacing: .02em; color: var(--accent); }
 @media (max-width: 767px) { .dbr-list li { padding: var(--s-2) 0; } }
+
+/* a cover that is a brand mark (Sneaker Seeker): it fills the lit panel, centred, so the mark shows and not just its ground */
+.panel > .cover-mark { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform var(--dur-2, .3s) var(--ease, ease); }
+a.card:hover .panel > .cover-mark { transform: scale(1.03); }
+
+/* the hub's wide n8n logo: Safari sizes the kit's auto-width wide icon to its whole node, so it gets a fixed 2:1 box here */
+.panel.svc-hub .dg .dg-ic.dg-ic--wide { width: 36px !important; }
+
+/* #book on a phone: the email and phone sit under their names instead of breaking mid-word */
+@media (max-width: 639px) {
+  #book .rows li { grid-template-columns: 1fr; gap: 4px; }
+  #book .rows__value { text-align: left; max-width: none; justify-self: start; }
+}
+/* #book keeps its two phone screens (.g2m), but its two columns flow from the top instead of each filling a screen,
+   so the form follows the steps and any spare room falls under the form */
+@media (max-width: 639px) { main > #book.g2m > .wrap { grid-template-rows: auto auto; row-gap: var(--s-6); align-content: start; } }

@@ -19,6 +19,8 @@ export interface ProjectDetail {
     stage?: ProjectStage;
     /** Real screenshot of the work, 16:10. */
     cover?: string;
+    /** the cover is a brand mark, not a screenshot: shown whole and centred, never in a browser window */
+    coverIsMark?: boolean;
     icon: LucideIcon;
     gradient: string;
     tag: string;
@@ -150,6 +152,7 @@ export const projects: ProjectDetail[] = [
         fullDescription: "Sneaker Seeker resells premium sneakers and streetwear from Colombo. We built a working prototype of the whole business on screen: a storefront with shop, product, cart and checkout, customer accounts, and an admin for products, size and colour variants, inventory, orders and promotions, now being connected to a real commerce backend.",
         stage: "Prototype",
         cover: sneakerSeekerCover,
+        coverIsMark: true,
         icon: ShoppingBag,
         gradient: "from-blue-600 to-blue-500",
         tag: "E-commerce",

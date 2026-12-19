@@ -71,7 +71,9 @@ const ProjectDetail = () => {
                 </div>
               </div>
               <div className="hero__media hero__live panel span-6 start-7">
-                {project.cover ? (
+                {project.cover && project.coverIsMark ? (
+                  <img className="cover-mark" src={project.cover} alt={`The ${project.title} brand mark`} width={1200} height={750} />
+                ) : project.cover ? (
                   <Shot src={project.cover} alt={`${project.title}, the first screen of the ${project.stage?.toLowerCase()}`} w={1200} h={750} url={project.liveUrl?.replace(/^https?:\/\//, "")} eager />
                 ) : (
                   <div className="ui ui-panel result-card" role="img" aria-label={`What ${project.title} delivers: ${project.impact.join("; ")}`}>
