@@ -260,7 +260,7 @@ const Index = () => {
         </section>
 
         {/* BOOK: the one task of the page, carried onto its ground by the line */}
-        <section className="section g2m ground-surface" id="book" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="book-h">
+        <section className="section ground-surface" id="book" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="book-h">
           <div className="wrap grid grid--top">
             <div className="span-5 stack-6">
               <div className="section-head">
