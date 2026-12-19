@@ -234,9 +234,12 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
   #book .rows li { grid-template-columns: 1fr; gap: 4px; }
   #book .rows__value { text-align: left; max-width: none; justify-self: start; }
 }
-/* #book keeps its two phone screens (.g2m), but its two columns flow from the top instead of each filling a screen,
-   so the form follows the steps and any spare room falls under the form */
-@media (max-width: 639px) { main > #book.g2m > .wrap { grid-template-rows: auto auto; row-gap: var(--s-6); align-content: start; } }
+/* #book on a phone grows with what it holds (no forced second screen, which left a blank under the form):
+   the form follows the steps, and a shorter message box keeps the section within one and a half screens */
+@media (max-width: 639px) {
+  #book .wrap { row-gap: var(--s-5); }
+  #book textarea { min-height: 96px; height: 96px; }
+}
 /* a phone stacks the stack chips over the features: keep them off the first feature's line */
 @media (max-width: 1023px) { .project-stack { margin-bottom: var(--s-6); } }
 
