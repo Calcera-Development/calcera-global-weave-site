@@ -3,6 +3,7 @@ import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Arrow from "@/components/site/Arrow";
 import { MAIN_ACTION, home } from "@/components/site/links";
+import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { HUB } from "@/components/site/hub";
 import founder from "@/assets/aashiq-founder.jpg";
@@ -40,7 +41,7 @@ const About = () => {
                   join your team. Aashiq Ahmed founded it, scopes every project himself and brings in the engineers and designers each build needs.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "about_page" })}>{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href="https://www.linkedin.com/in/aashiq-ahmed-9b624418b/" target="_blank" rel="noopener noreferrer">
                     Aashiq on LinkedIn
                   </a>

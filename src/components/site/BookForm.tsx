@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { MAIN_ACTION } from "./links";
+import { trackEvent } from "@/lib/analytics";
 
 /*
   The kit's form recipe (system.md, Forms). system.js checks every field on submit and puts each
@@ -25,9 +26,11 @@ const BookForm = () => {
         body: { name: data.name, email: data.email, contact: data.contact, message: data.message },
       });
       if (error) throw error;
+      trackEvent("contact_form_submitted");
       form.reset();
       say("Your consultation request is in. We reply by email.");
     } catch {
+      trackEvent("contact_form_failed", { reason: "send_error" });
       say("Not sent: the connection failed. Your words are still here, so try again, or email hello@calcera.global.");
     } finally {
       window.clearTimeout(wait);

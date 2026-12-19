@@ -3,6 +3,7 @@ import { projects } from "@/data/projects";
 import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
+import { trackEvent } from "@/lib/analytics";
 
 /*
   nav-mega, set as a floating rounded bar on a laptop (the client asked for a header like surge.global's):
@@ -81,7 +82,7 @@ const Nav = () => (
         <div className="nav__item"><a className="nav__link" href="/about">About</a></div>
       </nav>
       <div className="nav__actions">
-        <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
+        <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "header" })}>{MAIN_ACTION}<Arrow /></a>
       </div>
       <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
         <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

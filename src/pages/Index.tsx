@@ -7,6 +7,7 @@ import { PILLARS } from "@/components/site/pillars";
 import Arrow from "@/components/site/Arrow";
 import BookForm from "@/components/site/BookForm";
 import { MAIN_ACTION } from "@/components/site/links";
+import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
@@ -130,7 +131,7 @@ const Index = () => {
                   Websites that convert, Go-To-Market, AI agents and Forward Deployed Engineers in your team. Tell us the outcome you want; we build it and keep it running.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href="#book">{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--primary" href="#book" onClick={() => trackEvent("book_consultation_clicked", { location: "hero" })}>{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href="#work">See our portfolio</a>
                 </div>
               </div>
@@ -268,8 +269,8 @@ const Index = () => {
                 <p>Tell us what you want to build and where it stands today. We reply by email to set a time for a call.</p>
               </div>
               <ul className="rows">
-                <li><span className="rows__name">Email</span><span className="rows__value"><a className="link" href="mailto:hello@calcera.global">hello@calcera.global</a></span></li>
-                <li><span className="rows__name">Phone and WhatsApp</span><span className="rows__value"><a className="link" href="tel:+94778989982">+94 77 898 9982</a></span></li>
+                <li><span className="rows__name">Email</span><span className="rows__value"><a className="link" href="mailto:hello@calcera.global" onClick={() => trackEvent("contact_link_clicked", { method: "email" })}>hello@calcera.global</a></span></li>
+                <li><span className="rows__name">Phone and WhatsApp</span><span className="rows__value"><a className="link" href="tel:+94778989982" onClick={() => trackEvent("contact_link_clicked", { method: "phone" })}>+94 77 898 9982</a></span></li>
               </ul>
               <div className="stack-4">
                 <h3 className="t-card">What happens next</h3>
