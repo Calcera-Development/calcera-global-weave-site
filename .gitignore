@@ -33,3 +33,5 @@ capture_screenshot.ts
 test_output.txt
 test_results.json
 
+.taste-skill/
+shots/

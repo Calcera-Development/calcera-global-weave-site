@@ -9,7 +9,7 @@ type AnalyticsEvents = {
   contact_form_submitted: Record<string, never>;
   contact_form_failed: { reason: "validation" | "send_error" };
   contact_link_clicked: { method: "phone" | "email" | "location" };
-  book_consultation_clicked: { location: "header" | "mobile_menu" | "hero" };
+  book_consultation_clicked: { location: "header" | "hero" | "closing" | "project_page" | "about_page" };
 };
 
 export function trackEvent<K extends keyof AnalyticsEvents>(
