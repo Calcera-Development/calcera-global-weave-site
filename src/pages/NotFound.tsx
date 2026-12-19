@@ -1,32 +1,34 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import Nav from "@/components/site/Nav";
+import Closing from "@/components/site/Closing";
+import Arrow from "@/components/site/Arrow";
+import { home } from "@/components/site/links";
+import { useKit } from "@/components/site/useKit";
 
+/* the page for a link that leads nowhere: one screen with the way back, then the shared footer */
 const NotFound = () => {
-  const location = useLocation();
-
+  useKit();
   useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
-  }, [location.pathname]);
-
+    document.title = "Page not found | Calcera Global";
+  }, []);
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background relative overflow-hidden">
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: "radial-gradient(ellipse 60% 50% at 50% 40%, rgba(37,99,235,0.08), transparent)" }}
-        aria-hidden="true"
-      />
-
-      <div className="text-center relative z-10 px-4">
-        <h1 className="text-6xl sm:text-8xl font-bold text-blue-600 mb-4">404</h1>
-        <p className="text-xl text-slate-500 mb-8">Oops! We can't find that page.</p>
-        <a href="/" className="inline-flex items-center justify-center px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-semibold transition-colors">
-          Return to Home
-        </a>
-      </div>
-    </div>
+    <>
+      <Nav />
+      <main id="top">
+        <section className="section notfound" aria-labelledby="nf-h">
+          <div className="wrap">
+            <p className="hero__kicker"><span className="dot" aria-hidden="true" />Error 404</p>
+            <h1 id="nf-h">This page is not on the site</h1>
+            <p className="t-lead">The link may be old, or the page may have moved. The home page and the portfolio are one click away.</p>
+            <div className="btn-row">
+              <a className="btn btn--primary" href="/">Go to the home page<Arrow /></a>
+              <a className="btn btn--secondary" href={home("work")}>See the portfolio</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <Closing />
+    </>
   );
 };
 

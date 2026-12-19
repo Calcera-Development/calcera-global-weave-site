@@ -1,446 +1,223 @@
-@import "tailwindcss";
+/* Page CSS only. Everything else comes from the kit in /public/assets (system.css, layout.css,
+   motion.css), linked in index.html: its grid, type, buttons, nav, sections and footer.
+   Only what sits inside a visual, or a page-level rule the kit asks the page to write, lives here. */
 
-@theme {
-  --color-border: hsl(var(--border));
-  --color-input: hsl(var(--input));
-  --color-ring: hsl(var(--ring));
-  --color-background: hsl(var(--background));
-  --color-foreground: hsl(var(--foreground));
+/* React mounts into #root; let the kit see header, main and footer as the body's own blocks. */
+#root { display: contents; }
 
-  --color-primary: hsl(var(--primary));
-  --color-primary-foreground: hsl(var(--primary-foreground));
+/* The client's logo tile stands in for the dealt mark beside the name. */
+.nav__logo img.logo-tile, .footer .nav__logo img.logo-tile { height: 28px; width: 28px; border-radius: 6px; }
 
-  --color-secondary: hsl(var(--secondary));
-  --color-secondary-foreground: hsl(var(--secondary-foreground));
 
-  --color-destructive: hsl(var(--destructive));
-  --color-destructive-foreground: hsl(var(--destructive-foreground));
 
-  --color-muted: hsl(var(--muted));
-  --color-muted-foreground: hsl(var(--muted-foreground));
-
-  --color-accent: hsl(var(--accent));
-  --color-accent-foreground: hsl(var(--accent-foreground));
-
-  --color-popover: hsl(var(--popover));
-  --color-popover-foreground: hsl(var(--popover-foreground));
-
-  --color-card: hsl(var(--card));
-  --color-card-foreground: hsl(var(--card-foreground));
-
-  --radius-lg: var(--radius);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-sm: calc(var(--radius) - 4px);
-
-  --animate-accordion-down: accordion-down 0.2s ease-out;
-  --animate-accordion-up: accordion-up 0.2s ease-out;
-  --animate-fade-in: fade-in 0.7s ease-out forwards;
-  --animate-fade-up: fade-up 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-slide-in-from-left: slide-in-from-left 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-slide-in-from-right: slide-in-from-right 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-zoom-in: zoom-in 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-  --animate-float: float 6s ease-in-out infinite;
-  --animate-gradient-shift: gradient-shift 8s ease infinite;
-  --animate-shimmer: shimmer 3s linear infinite;
-  --animate-glow-pulse: glow-pulse 3s ease-in-out infinite;
-  --animate-shimmer-button: shimmer-button 2.5s ease-out infinite;
-  --animate-flow-dash: flow-dash 3s linear infinite;
-
-  @keyframes flow-dash {
-    to {
-      stroke-dashoffset: -24;
-    }
-  }
-
-  @keyframes shimmer-button {
-    0% {
-      background-position: -200% 0;
-    }
-
-    100% {
-      background-position: 200% 0;
-    }
-  }
-
-  @keyframes accordion-down {
-    from {
-      height: 0;
-    }
-
-    to {
-      height: var(--radix-accordion-content-height);
-    }
-  }
-
-  @keyframes accordion-up {
-    from {
-      height: var(--radix-accordion-content-height);
-    }
-
-    to {
-      height: 0;
-    }
-  }
-
-  @keyframes fade-in {
-    from {
-      opacity: 0;
-    }
-
-    to {
-      opacity: 1;
-    }
-  }
-
-  @keyframes fade-up {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  @keyframes slide-in-from-left {
-    from {
-      transform: translateX(-40px);
-      opacity: 0;
-    }
-
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes slide-in-from-right {
-    from {
-      transform: translateX(40px);
-      opacity: 0;
-    }
-
-    to {
-      transform: translateX(0);
-      opacity: 1;
-    }
-  }
-
-  @keyframes zoom-in {
-    from {
-      transform: scale(0.9);
-      opacity: 0;
-    }
-
-    to {
-      transform: scale(1);
-      opacity: 1;
-    }
-  }
-
-  @keyframes float {
-
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-
-    50% {
-      transform: translateY(-12px);
-    }
-  }
-
-  @keyframes gradient-shift {
-
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
-  }
-
-  @keyframes shimmer {
-    from {
-      background-position: -200% 0;
-    }
-
-    to {
-      background-position: 200% 0;
-    }
-  }
-
-  @keyframes glow-pulse {
-
-    0%,
-    100% {
-      opacity: 0.4;
-      transform: scale(1);
-    }
-
-    50% {
-      opacity: 0.8;
-      transform: scale(1.05);
-    }
-  }
+/* #work: the head row with the two rolling figures on the grid's columns; the cards' panels hold screenshots from their top edge */
+.work-head { margin-bottom: var(--s-6); }
+.stat { display: grid; gap: var(--s-2); align-content: start; }
+#work .card .panel { --p-h: 280px; flex: 0 0 auto; height: var(--p-h); }
+@media (max-width: 767px) {
+  #work .card .panel { --p-h: 120px; }
+  #work .card .panel .shot { top: 16px; }
+  .work-head { margin-bottom: var(--s-4); row-gap: var(--s-4); }
 }
 
-html {
-  @apply scroll-smooth;
+/* hero: the shader ground fills the media column; the pipeline sits on it, the float card at its foot */
+.hero__live { min-height: 560px; }
+@media (max-width: 1023px) { .hero__live { min-height: 420px; } }
+
+/* the three facts under a lead, on the column's own left line */
+.facts { display: grid; gap: var(--s-3); margin-top: var(--s-5); padding: 0; list-style: none; }
+.facts li { padding-top: var(--s-3); border-top: 1px solid var(--line); }
+
+/* screenshots: a browser window set into the lit panel, 32px from its top, 7% in from each side,
+   shown full width from its top edge and running off the panel's foot; it rises 4px on hover */
+.shot {
+  position: absolute; z-index: 1; left: 7%; right: 7%; top: 32px;
+  border-radius: 10px 10px 0 0; overflow: hidden; background: #fff;
+  border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); border-bottom: 0;
+  box-shadow: 0 24px 48px -24px rgba(21, 23, 28, .38), 0 2px 6px -2px rgba(21, 23, 28, .12);
+  transition: transform .5s var(--ease, cubic-bezier(.2,.7,.2,1));
 }
+.shot__bar { display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; background: #f4f4f2; border-bottom: 1px solid #e6e6e3; }
+.shot__bar i { width: 9px; height: 9px; border-radius: 50%; background: #d9d9d6; }
+.shot__bar span { margin-left: 10px; font: 500 11px/1 var(--font-mono); color: #8a8b8d; }
+.shot img { display: block; width: 100%; height: auto; }
+a.card:hover .shot, .shot-frame:hover .shot { transform: translateY(-4px); }
+/* in a section split: the panel as the frame, the full height of the text beside it */
+.panel.shot-frame { border-radius: var(--r-lg); min-height: 0; height: min(640px, 72vh); }
+.shot-frame .shot { top: 40px; left: 8%; right: 8%; }
+@media (max-width: 1023px) { .panel.shot-frame { height: 460px; margin-top: var(--s-6); } .shot-frame .shot { top: 24px; left: 6%; right: 6%; } }
+@media (max-width: 639px) { .shot { left: 16px; right: 16px; top: 20px; } .panel.shot-frame { height: 360px; } }
 
-:root {
-  --background: 0 0% 100%;
-  --foreground: 222.2 84% 4.9%;
+/* #about: the founder's portrait */
+.portrait { width: 100%; height: min(680px, 76vh); margin: 0; }
+@media (max-width: 1023px) { .portrait { height: auto; aspect-ratio: 4 / 5; margin-top: var(--s-6); } }
+.portrait img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
 
-  --card: 0 0% 100%;
-  --card-foreground: 222.2 84% 4.9%;
+/* long addresses in the contact rows wrap on a phone instead of running off it */
+@media (max-width: 479px) { .rows__value a { white-space: normal; overflow-wrap: anywhere; } }
 
-  --popover: 0 0% 100%;
-  --popover-foreground: 222.2 84% 4.9%;
+/* the booking panel: the form on the alternate ground, 48px in */
+.book-panel { background: var(--g-alt, var(--surface)); border-radius: var(--r-lg); padding: var(--s-7); }
+.book-panel textarea { min-height: 220px; }
+@media (max-width: 639px) { .book-panel { padding: var(--s-5); } }
 
-  --primary: 222.2 47.4% 11.2%;
-  --primary-foreground: 210 40% 98%;
+/* #book: the three steps after a request, numbered */
+.steps { display: grid; gap: var(--s-3); counter-reset: step; }
+.steps li { counter-increment: step; display: grid; grid-template-columns: 2em 1fr; align-items: baseline; }
+.steps li::before { content: counter(step, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--t-small); color: var(--accent); }
 
-  --secondary: 210 40% 96.1%;
-  --secondary-foreground: 222.2 47.4% 11.2%;
+/* inner pages that hold running text (privacy, terms): a plain article, its height set by its words */
+.prose { padding-block: calc(var(--nav) + var(--s-8)) var(--s-9); }
+.prose h1 { margin-bottom: var(--s-5); }
+.prose h2 { font-size: var(--t-h3); margin-top: var(--s-7); margin-bottom: var(--s-3); }
+.prose p, .prose li { max-width: 68ch; }
+.prose ul { padding-left: 1.2em; list-style: disc; }
+.prose > .wrap > * + * { margin-top: var(--s-4); }
 
-  --muted: 210 40% 96.1%;
-  --muted-foreground: 215.4 16.3% 46.9%;
+/* the nav on a phone: the name, the main button and the menu button on one line. Under 480px the name
+   steps down to "Calcera"; under 360px only the logo tile stays, its name kept for screen readers. */
+@media (max-width: 639px) { .nav__logo img.logo-tile { width: 22px; height: 22px; } }
+@media (max-width: 479px) { .nav__name-2 { display: none; } }
+@media (max-width: 359px) { .nav__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
 
-  --accent: 210 40% 96.1%;
-  --accent-foreground: 222.2 47.4% 11.2%;
-
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
-
-  --border: 214.3 31.8% 91.4%;
-  --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;
-
-  --radius: 0.75rem;
-
-  --sidebar-background: 0 0% 98%;
-  --sidebar-foreground: 240 5.3% 26.1%;
-  --sidebar-primary: 240 5.9% 10%;
-  --sidebar-primary-foreground: 0 0% 98%;
-  --sidebar-accent: 240 4.8% 95.9%;
-  --sidebar-accent-foreground: 240 5.9% 10%;
-  --sidebar-border: 220 13% 91%;
-  --sidebar-ring: 217.2 91.2% 59.8%;
+/* #services: nine services as a typographic grid, each with its number, outcome line and the portfolio project that shows it */
+.svc { list-style: none; padding: 0; row-gap: 0; }
+.svc li { display: grid; gap: var(--s-2); align-content: start; padding: var(--s-4) 0 var(--s-5); border-top: 1px solid var(--line); }
+.svc li > .link { justify-self: start; margin-top: var(--s-1); }
+.svc__top { display: flex; align-items: center; justify-content: space-between; }
+.svc__n { font: 500 13px/1 var(--font-mono); color: var(--accent); }
+.svc__ic { width: 28px; height: 28px; object-fit: contain; transition: transform .3s var(--ease, ease); }
+.svc li:hover .svc__ic { transform: translateY(-2px); }
+@media (max-width: 767px) {
+  .svc li { position: relative; padding: 10px 0; gap: 2px; }
+  .svc__top { top: 10px; }
+  .svc li > h3 { padding-right: 36px; }
+  .svc__top { position: absolute; right: 0; top: var(--s-3); }
+  .svc__n { display: none; }
+  .svc__ic { width: 22px; height: 22px; }
+  /* on a phone the nine services stay readable in under two screens: the portfolio link waits for the portfolio section */
+  .svc li > .link { display: none; }
 }
 
 
-@layer base {
-  * {
-    @apply border-border;
-  }
+/* #services: the hub diagram's panel, as tall as the heading column allows */
+.panel.svc-hub { border-radius: var(--r-lg); --p-h: 600px; height: var(--p-h); display: grid; place-items: center; }
+.svc-hub .dg { width: 100%; height: 100%; }
+@media (max-width: 1023px) { .panel.svc-hub { --p-h: 380px; margin-top: var(--s-6); } }
+@media (max-width: 639px) { .panel.svc-hub { --p-h: 236px; margin-top: 4px; } }
 
-  body {
-    @apply bg-background text-foreground;
-    font-feature-settings: "rlig" 1, "calt" 1;
-  }
-}
+/* legal pages: each numbered part spaced as its own block */
+.prose__body > section + section { margin-top: var(--s-7); }
+.prose__body section > * + * { margin-top: var(--s-3); }
+.prose__body a { color: var(--action); text-decoration: underline; text-underline-offset: 2px; }
 
-/* Performance optimizations */
-* {
-  box-sizing: border-box;
-}
+/* About: the link to the full services list under the grid */
+.about-more { margin-top: var(--s-6); }
 
-/* Optimize animations for performance */
-@media (prefers-reduced-motion: reduce) {
-  * {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-}
+/* a portfolio project: a long lead stays readable beside the cover; a project with no screenshot shows its name set large on the lit panel */
+.project-lead { font-size: var(--t-body, 17px); }
+.hero__live.panel { border-radius: var(--r-lg); min-height: 520px; }
+@media (max-width: 1023px) { .hero__live.panel { min-height: 360px; } }
 
-/* Performance hints for specific animated elements */
-.animate-float {
-  will-change: transform;
-}
+/* 404: one screen, the words at the top like any section */
+.notfound .wrap { display: grid; gap: var(--s-5); justify-items: start; max-width: none; }
+.notfound .t-lead { max-width: 56ch; }
 
-/* Optimize image loading */
-img {
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 500px;
-}
+/* About: the three principles as numbered rows beside the hub */
+.steps-rows { list-style: none; padding: 0; display: grid; }
+.steps-rows li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s-3); padding: var(--s-4) 0; border-top: 1px solid var(--line); }
+.steps-rows li .svc__n { padding-top: 6px; }
+.steps-rows p { margin-top: var(--s-1); }
 
-/* Standard section spacing */
-section {
-  position: relative;
-  scroll-margin-top: 100px;
-}
+/* a project: the problem and the solution under the features, in the same screen */
+.story { margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.story .t-h3 { font-size: var(--t-h3); margin-bottom: var(--s-3); }
 
-/* Animated gradient text */
-.gradient-text-animated {
-  background-size: 200% 200%;
-  animation: gradient-shift 8s ease infinite;
-}
-
-/* Glass card effect */
-.glass-card {
-  background: rgba(255, 255, 255, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-/* Mesh gradient background - single accent, no rainbow */
-.mesh-gradient {
-  background:
-    radial-gradient(at 15% 10%, hsl(217 91% 60% / 0.08) 0px, transparent 55%),
-    radial-gradient(at 85% 90%, hsl(217 91% 60% / 0.05) 0px, transparent 55%),
-    hsl(var(--background));
-}
-
-/* Noise texture overlay */
-.noise-overlay::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* Premium Grid Background */
-.grid-bg {
-  position: relative;
-}
-
-.grid-bg::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
-  background-size: 40px 40px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-
-/* Shimmer Button Effect */
-.shimmer-btn {
-  position: relative;
-  overflow: hidden;
-}
-
-.shimmer-btn::after {
-  content: "";
-  position: absolute;
-  top: -50%;
-  left: -50%;
-  width: 200%;
-  height: 200%;
-  background: linear-gradient(45deg,
-      transparent 45%,
-      rgba(255, 255, 255, 0.1) 48%,
-      rgba(255, 255, 255, 0.3) 50%,
-      rgba(255, 255, 255, 0.1) 52%,
-      transparent 55%);
-  transform: translate(-100%, -100%);
-  transition: transform 0.6s;
-  pointer-events: none;
-  animation: shimmer-button 3s infinite;
-}
-
-/* Ultimate UI Overhaul - Post-Implementation Utilities */
-
-:root {
-  --glow-primary: hsla(217, 91%, 60%, 0.15);
-  --glow-secondary: hsla(271, 91%, 65%, 0.1);
-  --card-border-light: rgba(255, 255, 255, 0.4);
-}
-
-
-/* Advanced Card Shine */
-.card-shine {
-  position: relative;
-  overflow: hidden;
-}
-
-.card-shine::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(120deg,
-      transparent,
-      rgba(255, 255, 255, 0.05),
-      transparent);
-  transform: translateX(-100%);
-  transition: transform 0.8s ease;
-}
-
-.card-shine:hover::before {
-  transform: translateX(100%);
-}
-
-/* System Glow Background */
-.system-glow {
-  position: relative;
-}
-
-.system-glow::after {
-  content: "";
-  position: absolute;
-  inset: -20px;
-  background: radial-gradient(circle at center, var(--glow-primary) 0%, transparent 70%);
-  z-index: -1;
-  opacity: 0;
-  transition: opacity 0.5s ease;
-  pointer-events: none;
-}
-
-.system-glow:hover::after {
-  opacity: 1;
-}
-
-/* Bento Grid Utilities */
-.bento-grid {
-  display: grid;
-  gap: 1.5rem;
-  grid-template-columns: repeat(1, minmax(0, 1fr));
-}
-
-@media (min-width: 768px) {
-  .bento-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
+/* ---------- header: a floating, centred rounded bar on a laptop (after surge.global, at the client's ask).
+   The bar is the header's .wrap, inset from the top; its menus drop as cards under it. Phones keep the kit's full-width bar. */
 @media (min-width: 1024px) {
-  .bento-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .nav { background: var(--bg); border-bottom: 0; }
+  /* the bar keeps the page's .wrap, so the logo and the button sit on its edge lines; its rounded card is drawn 20px wider behind it */
+  .nav__bar { position: relative; z-index: 0; margin-top: 10px; height: calc(var(--nav) - 20px); }
+  .nav__bar::before {
+    content: ""; position: absolute; inset: 0 -20px; z-index: -1; pointer-events: none;
+    background: var(--bg); border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .04), 0 12px 32px -12px rgb(0 0 0 / .14);
   }
-}
-
-.bento-long {
-  grid-column: span 1;
-}
-
-@media (min-width: 768px) {
-  .bento-long {
-    grid-column: span 2;
+  .nav__links { justify-content: center; }
+  .nav__actions .btn { height: 40px; border-radius: 12px; }
+  .nav__menu {
+    left: -20px; right: -20px; top: calc(100% + 8px); border: 1px solid var(--line); border-radius: 18px;
+    padding: var(--s-5) var(--s-3); box-shadow: 0 24px 48px -20px rgb(0 0 0 / .22);
   }
+  .nav__menu::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+  .nav__menu > .wrap { width: 100%; max-width: none; padding-inline: var(--s-3); }
+}
+/* the Services menu: four pillars, each its icons, its name and one short line */
+.menu-pillar { display: grid; gap: 6px; align-content: start; padding: var(--s-3); border-radius: 12px; transition: background-color var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.menu-pillar:hover { background: var(--surface); transform: translateY(-2px); }
+.menu-pillar__ics { display: flex; gap: 6px; margin-bottom: 6px; }
+.menu-pillar__ics img { width: 20px; height: 20px; object-fit: contain; }
+.menu-pillar__name { font-weight: 500; }
+.menu-pillar__line { color: var(--muted); font-size: var(--t-small); }
+@media (max-width: 1023px) {
+  .nav.is-open .menu-pillar { padding: var(--s-2) 0; }
+  .nav.is-open .menu-pillar__ics { display: none; }
 }
 
-/* Tilt Placeholder (Logic handled in TSX if needed, CSS utility for fallback) */
-.premium-tilt {
-  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+/* ---------- #services tiles: one per pillar, its icons, its line, its services as tags, a project that shows it */
+.pillars { row-gap: var(--grid-gap, 24px); }
+.pillar {
+  display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6); border-radius: var(--r-lg);
+  background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%), var(--surface);
+  border: 1px solid var(--line); color: var(--ink);
+  transition: transform .3s var(--ease, ease), box-shadow .3s var(--ease, ease);
 }
+/* the dark tiles, on a diagonal: the kit's inverse ground, the icons kept on light tiles */
+.pillar.ground-inverse { background: radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 60%), var(--bg); }
+.pillar.ground-inverse .pillar__ics .ic { background: #fff; border-color: transparent; }
+.pillar.ground-inverse .pillar__tags li { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.pillar:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgb(0 0 0 / .25); }
+.pillar__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); }
+.pillar__head .t-h3 { margin: 0; max-width: 18ch; }
+.pillar__ics { display: flex; flex: none; }
+.pillar__ics .ic {
+  width: 56px; height: 56px; padding: 13px; margin-left: -10px; border-radius: 14px; background: var(--bg);
+  border: 1px solid var(--line); box-shadow: 0 2px 6px rgb(0 0 0 / .06); object-fit: contain;
+  transition: transform .35s var(--ease, ease);
+}
+.pillar:hover .pillar__ics .ic { transform: translateY(-3px); }
+.pillar:hover .pillar__ics .ic:nth-child(2) { transition-delay: 40ms; }
+.pillar:hover .pillar__ics .ic:nth-child(3) { transition-delay: 80ms; }
+.pillar:hover .pillar__ics .ic:nth-child(4) { transition-delay: 120ms; }
+.pillar__tags { list-style: none; padding: 0; margin: auto 0 0; padding-top: var(--s-4); display: flex; flex-wrap: wrap; gap: 8px; }
+.pillar__tags li { padding: 6px 12px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-size: var(--t-small); line-height: 1.3; }
+.pillar > .link { align-self: flex-start; margin-top: var(--s-1); }
+.pillar > .muted { max-width: 46ch; }
+@media (max-width: 767px) {
+  .pillars { row-gap: var(--s-3); }
+  .pillar { padding: 16px; gap: 8px; }
+  .pillar__head { flex-direction: column-reverse; gap: var(--s-2); }
+  .pillar__head .t-h3 { max-width: none; font-size: 22px; }
+  .pillar__ics { padding-left: 8px; }
+  .pillar__ics .ic { width: 32px; height: 32px; padding: 7px; border-radius: 10px; }
+  .pillar__tags { gap: 6px; padding-top: var(--s-2); }
+  .pillar__tags li { padding: 2px 9px; font-size: 13px; }
+  .pillar > .muted, .pillar > .link, .pillar__ics { display: none; }
+}
+.project-stack { margin: 0; padding-top: 0; align-self: end; }
 
-.premium-tilt:hover {
-  transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
-}
+/* a project with no screenshot: a card of what it delivers, set on the lit panel like the hero's board */
+.result-card { position: absolute; left: 7%; right: 7%; top: 50%; transform: translateY(-50%); padding: var(--s-5); display: grid; gap: var(--s-4); }
+.result-card__head { display: flex; align-items: center; gap: var(--s-3); }
+.result-card__name { font-weight: 500; flex: 1; }
+.result-card__list { list-style: none; margin: 0; padding: 0; display: grid; }
+.result-card__list li { display: flex; gap: var(--s-3); align-items: flex-start; padding: var(--s-3) 0; border-top: 1px solid var(--line); font-size: var(--t-small); }
+.result-card__list svg { flex: none; width: 18px; height: 18px; margin-top: 1px; fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* #databreachrights: what we run for the client, each line under the service it belongs to */
+.dbr-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.dbr-list li { display: grid; gap: 4px; padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+.dbr-list li:last-child { border-bottom: 1px solid var(--line); }
+.dbr-list__pillar { font: 500 12px/1.2 var(--font-mono); letter-spacing: .02em; color: var(--accent); }
+@media (max-width: 767px) { .dbr-list li { padding: var(--s-2) 0; } }
