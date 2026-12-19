@@ -36,8 +36,8 @@ const About = () => {
                 <p className="hero__kicker"><span className="dot" aria-hidden="true" />Founded in February 2025</p>
                 <h1 id="about-hero-h">A studio that sells the outcome</h1>
                 <p className="hero__lead">
-                  Calcera Global builds websites that convert, takes them to market, and runs AI agents and automations behind them, with engineers who can
-                  join your team. Aashiq Ahmed founded it, scopes every project himself and brings in the engineers and designers each build needs.
+                  Aashiq Ahmed scopes every project himself, then brings in the engineers and designers it needs: the website, its launch and the agents
+                  that keep it running.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
