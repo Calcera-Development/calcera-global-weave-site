@@ -239,3 +239,7 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
 @media (max-width: 639px) { main > #book.g2m > .wrap { grid-template-rows: auto auto; row-gap: var(--s-6); align-content: start; } }
 /* a phone stacks the stack chips over the features: keep them off the first feature's line */
 @media (max-width: 1023px) { .project-stack { margin-bottom: var(--s-6); } }
+
+/* #work on a phone: the kit centres a two-screen section's last group in any spare height, which on a taller phone
+   pushed TCW and Sneaker Seeker down and made the gaps between cards uneven; the cards keep one even gap and spare room falls under them */
+@media (max-width: 639px) { main > #work.g2 > .wrap > :last-child { margin-block: 0; } }
