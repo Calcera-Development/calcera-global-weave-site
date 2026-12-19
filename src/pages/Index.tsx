@@ -16,10 +16,10 @@ import founder from "@/assets/aashiq-founder.jpg";
   kind: software (a studio that builds AI tools, automation and web software: a technical subject).
   deal: hero split, nav-mega, close-word, footer-dark, rhythm space, buttons tonal, the client's logo.
   effect: grain-gradient in the hero's one [data-visual] frame, under the running pipeline.
-  moments: counter-rolls (#work), line-carries-colour (#book). Beats in sections 2, 4 and 6, a calm
+  moments: line-carries-colour (#book). Beats in sections 2, 4 and 6, a calm
   section between each.
   hero        split: the live DataBreachRights site, a float card with what it does        1 screen
-  work        the figures roll, then four client projects as linked cards                  2 screens
+  work        four client projects as linked cards                                        1 screen (2 on a phone)
   services    services-list: six kinds of work beside a screen of the automation's output  1 screen
   automation  split-text-left: the live site the pipeline publishes, in a browser frame                 1 screen
   about       the founder                                                                  1 screen
@@ -144,16 +144,15 @@ const Index = () => {
           </div>
         </section>
 
-        {/* WORK: the figures roll once, then the four projects as linked cards: one screen on a laptop, two on a phone */}
-        <section className="section" id="work" style={{ ["--hm" as string]: 2 }} aria-labelledby="work-h">
+        {/* WORK: the head, then four projects as linked cards, each screenshot whole. No project count or start
+            date anywhere on the site (founder, 2026-12-19: they make the studio look new and small) */}
+        <section className="section" id="work" aria-labelledby="work-h">
           <div className="wrap">
-            <div className="grid grid--top work-head" data-moment="counter-rolls">
-              <div className="span-6 section-head">
+            <div className="grid grid--top work-head">
+              <div className="span-8 section-head">
                 <h2 id="work-h">Client websites and apps, from proposal to live</h2>
                 <p>Every project carries its real stage, so a proposal never passes for a launch.</p>
               </div>
-              <div className="stat span-3 start-7"><p className="t-stat">7</p><p className="t-small muted">client projects since February 2025</p></div>
-              <div className="stat span-3 start-10"><p className="t-stat">3</p><p className="t-small muted">products live and in use today</p></div>
             </div>
             <div className="grid work-cards">
               {WORK.map((w, i) => <WorkCard key={w.id} id={w.id} line={w.line} dark={i % 2 === 1} />)}
@@ -237,8 +236,8 @@ const Index = () => {
               <div className="section-head">
                 <h2 id="about-h">Run by its founder, Aashiq Ahmed</h2>
                 <p>
-                  Aashiq started Calcera Global in February 2025. He scopes every project himself, then brings in the engineers and designers each
-                  build needs, so you deal with the person who planned the work.
+                  Aashiq scopes every project himself, then brings in the engineers and designers each build needs, so you deal with the
+                  person who planned the work.
                 </p>
               </div>
               <p className="stack-2">
@@ -289,11 +288,11 @@ const WorkCard = ({ id, line, dark = false }: { id: string; line: string; dark?:
   const p = byId(id);
   return (
     <a className="card card--row card--open card--link span-3" href={`/projects/${p.id}`}>
-      {/* every other preview on the dark ground, its screenshot running off the right edge, so the row alternates like the service tiles */}
+      {/* every other preview on the dark ground, its whole screenshot floating in the middle, so the row alternates like the service tiles */}
       <div className={dark ? "panel ground-inverse" : "panel"}>
         {p.coverIsMark
           ? <img className="cover-mark" src={p.cover!} alt={`The ${p.title} brand mark`} width={1200} height={750} loading="lazy" />
-          : <Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} place={dark ? "to-edge" : undefined} />}
+          : <Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} place={dark ? "at-low" : undefined} />}
       </div>
       <p className="t-small muted">{p.stage} · {p.category}</p>
       <h3>{p.title}</h3>
