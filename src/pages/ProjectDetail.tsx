@@ -57,7 +57,7 @@ const ProjectDetail = () => {
         <section className="hero hero--split" data-enter aria-labelledby="project-h">
           <div className="wrap">
             <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
+              <div className="hero__text project-hero__text span-5">
                 <p className="hero__kicker"><span className="dot" aria-hidden="true" />{project.stage} · {project.category}</p>
                 <h1 id="project-h">{project.title}</h1>
                 <p className="hero__lead project-lead">{lead}</p>
@@ -70,7 +70,7 @@ const ProjectDetail = () => {
                   )}
                 </div>
               </div>
-              <div className="hero__media hero__live panel span-6 start-7">
+              <div className="hero__media hero__live panel project-hero__media span-6 start-7">
                 {project.cover && project.coverIsMark ? (
                   <img className="cover-mark" src={project.cover} alt={`The ${project.title} brand mark`} width={1200} height={750} />
                 ) : project.cover ? (

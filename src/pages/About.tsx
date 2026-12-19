@@ -33,7 +33,6 @@ const About = () => {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
-                <p className="hero__kicker"><span className="dot" aria-hidden="true" />Founded in February 2025</p>
                 <h1 id="about-hero-h">A studio that sells the outcome</h1>
                 <p className="hero__lead">
                   Aashiq Ahmed scopes every project himself, then brings in the engineers and designers it needs: the website, its launch and the agents
