@@ -41,9 +41,9 @@ export const projects: ProjectDetail[] = [
     {
         id: "databreachrights-news-engine",
         title: "DataBreachRights",
-        category: "AI Content & Marketing Automation",
+        category: "AI content and marketing automation",
         description: "An automated pipeline that turns breaking data-breach news into original articles, backed by ongoing marketing consulting and autonomous social media marketing.",
-        fullDescription: "For DataBreachRights.com, we run the full growth loop: an autonomous content pipeline that turns breaking data-breach news into original, SEO-ready articles, ongoing consulting on content and campaign ideation, and autonomous social media marketing that plans, posts, and optimizes itself, all without a human touching a keyboard.",
+        fullDescription: "DataBreachRights.com is our biggest client, and we run most of its digital side: the WordPress site and theme, a reporting dashboard, an autonomous content pipeline that turns breaking data-breach news into original, SEO-ready articles, ongoing consulting on content and campaign ideation, and autonomous social media marketing that plans, posts, and optimizes itself, all without a human touching a keyboard.",
         liveUrl: "https://databreachrights.com",
         liveUrlLabel: "DataBreachRights.com",
         stage: "Live",
@@ -51,30 +51,35 @@ export const projects: ProjectDetail[] = [
         icon: Newspaper,
         gradient: "from-blue-600 to-blue-500",
         tag: "AI / Automation",
-        technologies: ["Workflow Automation", "Large Language Models", "SEO Metadata", "CMS Publishing", "Social Media Automation", "Licensed Imagery"],
+        technologies: ["Workflow automation", "Large language models", "SEO metadata", "CMS publishing", "Social media automation", "Licensed imagery"],
         features: [
             {
-                title: "Autonomous Publishing",
+                title: "Website and reporting dashboard",
+                description: "We look after the WordPress site and its theme, and built the dashboard the team uses to follow its reporting.",
+                icon: LayoutDashboard
+            },
+            {
+                title: "Autonomous publishing",
                 description: "Monitors breach-related news sources continuously, then drafts and publishes new articles on a recurring schedule with no manual step.",
                 icon: RefreshCw
             },
             {
-                title: "SEO Built In",
+                title: "SEO built in",
                 description: "Every article ships with its meta title, description, and focus keyword set automatically before it goes live.",
                 icon: Search
             },
             {
-                title: "Autonomous Social Marketing",
+                title: "Autonomous social marketing",
                 description: "Plans, posts, and optimizes social content on its own, backed by ongoing consulting on ideation and campaign strategy.",
                 icon: Megaphone
             },
             {
-                title: "Source Attribution",
+                title: "Source attribution",
                 description: "Each rewritten article credits the original outlet, keeping the content original while reducing plagiarism risk.",
                 icon: ShieldCheck
             },
             {
-                title: "Self-Healing Pipeline",
+                title: "Self-healing pipeline",
                 description: "A dedup ledger tracks what's already published, and failed runs simply retry on the next cycle instead of needing manual cleanup.",
                 icon: Layers
             }
@@ -94,7 +99,7 @@ export const projects: ProjectDetail[] = [
     {
         id: "salcatel-printers",
         title: "Salcatel Printers",
-        category: "B2B Website MVP",
+        category: "B2B website MVP",
         description: "A fast, search-ready website for a 30-year print and packaging house, built to turn procurement searches into quote requests.",
         fullDescription: "Salcatel Printers has produced print and packaging in-house in Matale since 1996, on nine machines of its own, for tea exporters, manufacturers and corporates across Sri Lanka. We built the MVP of its first proper website: a static, search-optimised site with a page for each of six capabilities, an industries guide, a facility page and a quote form, with every fact kept in one editable data file.",
         stage: "MVP",
@@ -102,25 +107,25 @@ export const projects: ProjectDetail[] = [
         icon: Printer,
         gradient: "from-blue-600 to-blue-500",
         tag: "Web / SEO",
-        technologies: ["Static Site Generation", "Technical SEO", "Structured Data", "Design System", "Content Strategy", "Quote Form"],
+        technologies: ["Static site generation", "Technical SEO", "Structured data", "Design system", "Content strategy", "Quote form"],
         features: [
             {
-                title: "Six Capability Pages",
+                title: "Six capability pages",
                 description: "Offset, packaging, digital, screen printing, design and consultation, each with its own products, process and FAQs.",
                 icon: Package
             },
             {
-                title: "Built for Procurement",
+                title: "Built for procurement",
                 description: "Industries, machines and quality checks laid out the way a buyer at a manufacturer or exporter checks a supplier.",
                 icon: Factory
             },
             {
-                title: "Quote Requests",
+                title: "Quote requests",
                 description: "One form that captures service, quantity and deadline, so every enquiry arrives ready to price.",
                 icon: FileCheck
             },
             {
-                title: "Search Ready",
+                title: "Search ready",
                 description: "Clean URLs, a page per search intent, structured data and a sitemap, mapped to the print searches buyers actually make.",
                 icon: Search
             }
@@ -140,7 +145,7 @@ export const projects: ProjectDetail[] = [
     {
         id: "sneaker-seeker",
         title: "Sneaker Seeker",
-        category: "E-commerce Storefront & Admin",
+        category: "E-commerce storefront and admin",
         description: "A storefront and back office for a Colombo sneaker and streetwear reseller, from product page to inventory to order status.",
         fullDescription: "Sneaker Seeker resells premium sneakers and streetwear from Colombo. We built a working prototype of the whole business on screen: a storefront with shop, product, cart and checkout, customer accounts, and an admin for products, size and colour variants, inventory, orders and promotions, now being connected to a real commerce backend.",
         stage: "Prototype",
@@ -148,25 +153,25 @@ export const projects: ProjectDetail[] = [
         icon: ShoppingBag,
         gradient: "from-blue-600 to-blue-500",
         tag: "E-commerce",
-        technologies: ["Headless Commerce", "Server Rendering", "Admin Dashboard", "Image Hosting", "White-label Theming", "End-to-end Testing"],
+        technologies: ["Headless commerce", "Server rendering", "Admin dashboard", "Image hosting", "White-label theming", "End-to-end testing"],
         features: [
             {
-                title: "Full Storefront",
+                title: "Full storefront",
                 description: "Shop grid, filters, product pages, wishlist, cart and guest checkout, laid out for phones first.",
                 icon: Smartphone
             },
             {
-                title: "Variant Matrix",
+                title: "Variant matrix",
                 description: "Size, colour, SKU, price and stock per variant, the client's number one ask for running the catalogue.",
                 icon: Boxes
             },
             {
-                title: "Back Office",
+                title: "Back office",
                 description: "Orders, customers, inventory and promotions in one admin, with order status from pending to delivered.",
                 icon: LayoutDashboard
             },
             {
-                title: "White-label Ready",
+                title: "White-label ready",
                 description: "Brand, colours and copy come from one config, so the same build can carry another store.",
                 icon: Layers
             }
@@ -186,7 +191,7 @@ export const projects: ProjectDetail[] = [
     {
         id: "diamond-dreams",
         title: "Diamond Dreams",
-        category: "Website Mockup & Proposal",
+        category: "Website mockup and proposal",
         description: "A brand, wholesale and franchise website concept for a Sri Lankan jeweller known for its Floating Diamond setting.",
         fullDescription: "Diamond Dreams International has made jewellery since 2009, with its own Floating Diamond setting, factories in Sri Lanka and Coimbatore, and buyers across the GCC, Asia, Europe, Australia and the USA. We wrote a website proposal and designed a working homepage mockup that puts the craft at the centre and gives wholesale buyers and prospective franchisees a clear path to enquire.",
         stage: "Mockup",
@@ -194,25 +199,25 @@ export const projects: ProjectDetail[] = [
         icon: Gem,
         gradient: "from-blue-600 to-blue-500",
         tag: "Brand / Web",
-        technologies: ["Website Proposal", "UX Strategy", "Interactive Mockup", "Lead Capture", "Technical SEO", "Mobile First"],
+        technologies: ["Website proposal", "UX strategy", "Interactive mockup", "Lead capture", "Technical SEO", "Mobile first"],
         features: [
             {
-                title: "The Craft, Up Front",
+                title: "The craft, up front",
                 description: "A hero that cycles through the collections, so the Floating Diamond setting is the first thing a buyer sees.",
                 icon: Gem
             },
             {
-                title: "Three Audiences",
+                title: "Three audiences",
                 description: "Separate paths for wholesale and OEM buyers, prospective franchisees and showroom customers.",
                 icon: Handshake
             },
             {
-                title: "Qualified Enquiries",
+                title: "Qualified enquiries",
                 description: "Trade and franchise forms that ask for company, country and enquiry type before anyone replies.",
                 icon: FileCheck
             },
             {
-                title: "Ready for New Markets",
+                title: "Ready for new markets",
                 description: "A structure planned for SEO, structured data and later language versions for target markets.",
                 icon: Search
             }
@@ -232,7 +237,7 @@ export const projects: ProjectDetail[] = [
     {
         id: "the-car-wash",
         title: "TCW The Car Wash",
-        category: "Website Proposal",
+        category: "Website proposal",
         description: "A phone-first website plan for a two-branch car care business, built to show it does far more than wash cars.",
         fullDescription: "TCW The Car Wash runs two branches in Dehiwala, open 8am to 10pm, offering everything from a quick wash to coatings, paint, accident and mechanical repairs. We wrote its Phase 1 website proposal: brand strategy, a visual system grown from its own business card, an eight-page site map, a homepage direction and a timeline, with a booking system planned as Phase 2.",
         stage: "Proposal",
@@ -240,20 +245,20 @@ export const projects: ProjectDetail[] = [
         icon: Car,
         gradient: "from-blue-600 to-blue-500",
         tag: "Strategy / Web",
-        technologies: ["Website Proposal", "Brand Strategy", "Visual System", "Information Architecture", "Mobile First", "WhatsApp Enquiries"],
+        technologies: ["Website proposal", "Brand strategy", "Visual system", "Information architecture", "Mobile first", "WhatsApp enquiries"],
         features: [
             {
-                title: "The Service Ladder",
+                title: "The service ladder",
                 description: "Wash, then detailing, then coatings, then paint and repairs, with every page pointing one rung up.",
                 icon: Layers
             },
             {
-                title: "WhatsApp First",
+                title: "WhatsApp first",
                 description: "Every service page opens WhatsApp with a pre-written message, so the team knows the job before replying.",
                 icon: MessageCircle
             },
             {
-                title: "Two Branches, One Brand",
+                title: "Two branches, one brand",
                 description: "A page per branch with hours, directions and its own contact, so every visitor reaches the right one.",
                 icon: MapPin
             },
@@ -278,9 +283,9 @@ export const projects: ProjectDetail[] = [
     {
         id: "callqa-insight",
         title: "CallQA Insight",
-        category: "AI Customer Service QA",
+        category: "AI customer service QA",
         description: "An AI-driven web platform that analyzes and scores customer service calls.",
-        fullDescription: "CallQA Insight is a cutting-edge enterprise solution designed to revolutionize quality assurance in high-volume call centers. By leveraging advanced Natural Language Processing (NLP) and Sentiment Analysis, the platform automatically transcribes, analyzes, and scores 100% of customer interactions. This eliminates the bottleneck of manual sampling and provides management with a comprehensive view of CSR performance, compliance adherence, and customer sentiment trends.",
+        fullDescription: "CallQA Insight checks the quality of every call in a busy contact centre. It transcribes each call, reads it with natural language processing (NLP) and sentiment analysis, and scores it, so managers see every agent's performance, compliance and customer mood without sampling calls by hand.",
         stage: "Live",
         icon: PhoneCall,
         gradient: "from-blue-600 to-blue-500",
@@ -288,22 +293,22 @@ export const projects: ProjectDetail[] = [
         technologies: ["React", "TypeScript", "Python (FastAPI)", "OpenAI GPT-4", "Whisper v3", "Supabase", "Tailwind CSS"],
         features: [
             {
-                title: "Automated Scoring",
+                title: "Automated scoring",
                 description: "AI evaluates every call against custom compliance and quality metrics, providing instant feedback.",
                 icon: Target
             },
             {
-                title: "Sentiment Mapping",
+                title: "Sentiment mapping",
                 description: "Visualizes the emotional journey of the customer throughout the conversation to identify pain points.",
                 icon: Sparkles
             },
             {
-                title: "Real-time Alerts",
+                title: "Real-time alerts",
                 description: "Triggers immediate notifications for compliance breaches or high-priority escalations.",
                 icon: Cpu
             },
             {
-                title: "Trend Analytics",
+                title: "Trend analytics",
                 description: "Heatmaps and performance dashboards showing long-term improvements in CSAT scores.",
                 icon: Layers
             }
@@ -324,7 +329,7 @@ export const projects: ProjectDetail[] = [
     {
         id: "ai-comic-book",
         title: "AI Comic Book",
-        category: "AI Storybook for Kids",
+        category: "AI storybook for kids",
         description: "A playful AI-powered storybook app where children become the main hero.",
         fullDescription: "AI Comic Book is a revolutionary edutainment platform that turns every child into the protagonist of their own epic adventure. By integrating facial recognition and generative AI, the app allows parents to upload a single photo of their child, which is then magically transformed into a consistent character across a range of beautifully illustrated stories. It's not just a book; it's a personalized digital legacy that encourages reading through deep personal engagement.",
         stage: "Live",
@@ -334,23 +339,23 @@ export const projects: ProjectDetail[] = [
         technologies: ["Next.js", "Stable Diffusion XL", "FaceSwap API", "Stripe Connect", "React Three Fiber", "Tailwind CSS"],
         features: [
             {
-                title: "Character Consistency",
+                title: "Character consistency",
                 description: "Proprietary AI training ensures the child's likeness remains consistent across different artistic styles.",
                 icon: Target
             },
             {
-                title: "Interactive Storytelling",
+                title: "Interactive storytelling",
                 description: "Branching narratives where children can make choices that affect the outcome of their adventure.",
                 icon: Sparkles
             },
             {
-                title: "Print-on-Demand",
+                title: "Print on demand",
                 description: "Seamless integration with global print partners to order high-quality physical copies.",
                 icon: Cpu
             },
             {
-                title: "AR Integration",
-                description: "Augmented Reality features that bring the characters to life when viewing the physical book.",
+                title: "AR integration",
+                description: "Augmented reality (AR) features that bring the characters to life when viewing the physical book.",
                 icon: Layers
             }
         ],
