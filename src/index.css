@@ -246,3 +246,10 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
 /* #work on a phone: the kit centres a two-screen section's last group in any spare height, which on a taller phone
    pushed TCW and Sneaker Seeker down and made the gaps between cards uneven; the cards keep one even gap and spare room falls under them */
 @media (max-width: 639px) { main > #work.g2 > .wrap > :last-child { margin-block: 0; } }
+
+/* the hero's agent board on a phone: the one-screen hero gave it only what the copy left (about 220px in Safari, with its bars),
+   cutting a step in half; it drops its last, queued step and keeps the height to show the rest whole */
+@media (max-width: 639px) {
+  .hero__live .ui-pipe__step:last-child { display: none; }
+  .hero.hero--split .hero__media.hero__live { min-height: 290px; }
+}
