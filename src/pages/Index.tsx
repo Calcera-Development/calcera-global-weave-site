@@ -124,7 +124,6 @@ const Index = () => {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
-                <p className="hero__kicker"><span className="dot" aria-hidden="true" />Seven client projects since February 2025</p>
                 <h1 id="hero-h">Service as software for growing firms</h1>
                 <p className="hero__lead">
                   Websites that convert, Go-To-Market, AI agents and Forward Deployed Engineers in your team. Tell us the outcome you want; we build it and keep it running.
