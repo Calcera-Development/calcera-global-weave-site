@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
@@ -9,6 +8,8 @@ import BookForm from "@/components/site/BookForm";
 import { MAIN_ACTION } from "@/components/site/links";
 import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
+import { headFor } from "@/seo/heads";
+import { usePageHead } from "@/seo/usePageHead";
 import { projects } from "@/data/projects";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import founder from "@/assets/aashiq-founder.jpg";
@@ -17,10 +18,10 @@ import founder from "@/assets/aashiq-founder.jpg";
   kind: software (a studio that builds AI tools, automation and web software: a technical subject).
   deal: hero split, nav-mega, close-word, footer-dark, rhythm space, buttons tonal, the client's logo.
   effect: grain-gradient in the hero's one [data-visual] frame, under the running pipeline.
-  moments: counter-rolls (#work), line-carries-colour (#book). Beats in sections 2, 4 and 6, a calm
+  moments: line-carries-colour (#book). Beats in sections 2, 4 and 6, a calm
   section between each.
   hero        split: the live DataBreachRights site, a float card with what it does        1 screen
-  work        the figures roll, then four client projects as linked cards                  2 screens
+  work        four client projects as linked cards                                        1 screen (2 on a phone)
   services    services-list: six kinds of work beside a screen of the automation's output  1 screen
   automation  split-text-left: the live site the pipeline publishes, in a browser frame                 1 screen
   about       the founder                                                                  1 screen
@@ -31,7 +32,7 @@ import founder from "@/assets/aashiq-founder.jpg";
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 
 
-/* what Calcera runs for DataBreachRights, its biggest client, by service */
+/* what Calcera runs for DataBreachRights, the featured project, by service */
 const DBR = [
   { pillar: "Websites & Apps", line: "The WordPress site and its theme, and a reporting dashboard for the team." },
   { pillar: "AI & Automation", line: "An n8n pipeline that turns breach news into original articles with Claude and publishes them every day." },
@@ -109,12 +110,12 @@ const PipelineBoard = () => (
   </div>
 );
 
+const HEAD = headFor("/");
+
 const Index = () => {
   useKit();
 
-  useEffect(() => {
-    document.title = "Calcera Global: Service as software for growing firms";
-  }, []);
+  usePageHead(HEAD);
 
   return (
     <>
@@ -124,8 +125,7 @@ const Index = () => {
         <section className="hero hero--split" data-enter aria-labelledby="hero-h">
           <div className="wrap">
             <div className="hero-text grid hero__grid">
-              <div className="hero__text span-5">
-                <p className="hero__kicker"><span className="dot" aria-hidden="true" />Seven client projects since February 2025</p>
+              <div className="hero__text span-6">
                 <h1 id="hero-h">Service as software for growing firms</h1>
                 <p className="hero__lead">
                   Websites that convert, Go-To-Market, AI agents and Forward Deployed Engineers in your team. Tell us the outcome you want; we build it and keep it running.
@@ -146,35 +146,29 @@ const Index = () => {
           </div>
         </section>
 
-        {/* WORK: the figures roll once, then the projects as linked cards (two screens) */}
-        <section className="section g2" id="work" aria-labelledby="work-h">
+        {/* WORK: the head, then four projects as linked cards, each screenshot whole. No project count or start
+            date anywhere on the site (founder, 2026-12-19: they make the studio look new and small) */}
+        <section className="section" id="work" aria-labelledby="work-h">
           <div className="wrap">
-            <div className="group">
-              <div className="grid grid--top work-head" data-moment="counter-rolls">
-                <div className="span-6 section-head">
-                  <h2 id="work-h">Client websites and apps, from proposal to live</h2>
-                  <p>Every project carries its real stage, so a proposal never passes for a launch.</p>
-                </div>
-                <div className="stat span-3 start-7"><p className="t-stat">7</p><p className="t-small muted">client projects since February 2025</p></div>
-                <div className="stat span-3 start-10"><p className="t-stat">3</p><p className="t-small muted">products live and in use today</p></div>
-              </div>
-              <div className="grid">
-                {WORK.slice(0, 2).map((w) => <WorkCard key={w.id} id={w.id} line={w.line} />)}
+            <div className="grid grid--top work-head">
+              <div className="span-8 section-head">
+                <h2 id="work-h">Client websites and apps, from proposal to live</h2>
+                <p>Every project carries its real stage, so a proposal never passes for a launch.</p>
               </div>
             </div>
-            <div className="grid">
-              {WORK.slice(2).map((w) => <WorkCard key={w.id} id={w.id} line={w.line} />)}
+            <div className="grid work-cards">
+              {WORK.map((w, i) => <WorkCard key={w.id} id={w.id} line={w.line} dark={i % 2 === 1} />)}
             </div>
           </div>
         </section>
 
-        {/* DATABREACHRIGHTS: split-text-left. Our biggest client: everything we run for it, by service, beside its live site. */}
+        {/* DATABREACHRIGHTS: split-text-left. The featured project: everything we run for it, by service, beside its live site. */}
         <section className="section" id="databreachrights" aria-labelledby="dbr-h">
           <div className="wrap">
             <div className="grid grid--top">
               <div className="span-5 stack-6">
                 <div className="section-head">
-                  <p className="hero__kicker"><span className="dot" aria-hidden="true" />Our biggest client</p>
+                  <p className="hero__kicker"><span className="dot" aria-hidden="true" />Featured project</p>
                   <h2 id="dbr-h">Most of DataBreachRights runs on our work</h2>
                 </div>
                 <p className="t-lead">
@@ -244,8 +238,8 @@ const Index = () => {
               <div className="section-head">
                 <h2 id="about-h">Run by its founder, Aashiq Ahmed</h2>
                 <p>
-                  Aashiq started Calcera Global in February 2025. He scopes every project himself, then brings in the engineers and designers each
-                  build needs, so you deal with the person who planned the work.
+                  Aashiq scopes every project himself, then brings in the engineers and designers each build needs, so you deal with the
+                  person who planned the work.
                 </p>
               </div>
               <p className="stack-2">
@@ -261,7 +255,7 @@ const Index = () => {
         </section>
 
         {/* BOOK: the one task of the page, carried onto its ground by the line */}
-        <section className="section g2m ground-surface" id="book" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="book-h">
+        <section className="section ground-surface" id="book" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="book-h">
           <div className="wrap grid grid--top">
             <div className="span-5 stack-6">
               <div className="section-head">
@@ -292,11 +286,16 @@ const Index = () => {
   );
 };
 
-const WorkCard = ({ id, line }: { id: string; line: string }) => {
+const WorkCard = ({ id, line, dark = false }: { id: string; line: string; dark?: boolean }) => {
   const p = byId(id);
   return (
-    <a className="card card--row card--open card--link span-6" href={`/projects/${p.id}`}>
-      <div className="panel"><Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} /></div>
+    <a className="card card--row card--open card--link span-3" href={`/projects/${p.id}`}>
+      {/* every other preview on the dark ground, its whole screenshot floating in the middle, so the row alternates like the service tiles */}
+      <div className={dark ? "panel ground-inverse" : "panel"}>
+        {p.coverIsMark
+          ? <img className="cover-mark" src={p.cover!} alt={`The ${p.title} brand mark`} width={1200} height={750} loading="lazy" />
+          : <Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} place={dark ? "at-low" : undefined} />}
+      </div>
       <p className="t-small muted">{p.stage} · {p.category}</p>
       <h3>{p.title}</h3>
       <p>{line}</p>

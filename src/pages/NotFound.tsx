@@ -1,4 +1,5 @@
-import { useEffect } from "react";
+import { NOT_FOUND } from "@/seo/heads";
+import { usePageHead } from "@/seo/usePageHead";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Arrow from "@/components/site/Arrow";
@@ -8,9 +9,7 @@ import { useKit } from "@/components/site/useKit";
 /* the page for a link that leads nowhere: one screen with the way back, then the shared footer */
 const NotFound = () => {
   useKit();
-  useEffect(() => {
-    document.title = "Page not found | Calcera Global";
-  }, []);
+  usePageHead(NOT_FOUND);
   return (
     <>
       <Nav />

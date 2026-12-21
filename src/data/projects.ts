@@ -19,6 +19,8 @@ export interface ProjectDetail {
     stage?: ProjectStage;
     /** Real screenshot of the work, 16:10. */
     cover?: string;
+    /** the cover is a brand mark, not a screenshot: shown whole and centred, never in a browser window */
+    coverIsMark?: boolean;
     icon: LucideIcon;
     gradient: string;
     tag: string;
@@ -43,7 +45,7 @@ export const projects: ProjectDetail[] = [
         title: "DataBreachRights",
         category: "AI content and marketing automation",
         description: "An automated pipeline that turns breaking data-breach news into original articles, backed by ongoing marketing consulting and autonomous social media marketing.",
-        fullDescription: "DataBreachRights.com is our biggest client, and we run most of its digital side: the WordPress site and theme, a reporting dashboard, an autonomous content pipeline that turns breaking data-breach news into original, SEO-ready articles, ongoing consulting on content and campaign ideation, and autonomous social media marketing that plans, posts, and optimizes itself, all without a human touching a keyboard.",
+        fullDescription: "DataBreachRights.com is a legal-help site for people hit by data breaches, and we run most of its digital side: the WordPress site and theme, a reporting dashboard, an autonomous content pipeline that turns breaking data-breach news into original, SEO-ready articles, ongoing consulting on content and campaign ideation, and autonomous social media marketing that plans, posts, and optimizes itself, all without a human touching a keyboard.",
         liveUrl: "https://databreachrights.com",
         liveUrlLabel: "DataBreachRights.com",
         stage: "Live",
@@ -85,12 +87,11 @@ export const projects: ProjectDetail[] = [
             }
         ],
         challenge: "Data-breach coverage moves fast, and staying visible in search and social means publishing a steady stream of original, well-optimized content, far more than a small team can realistically produce by hand every day.",
-        solution: "We built an automated pipeline that pulls breach reports from multiple news sources, rewrites each one as an original, SEO-structured article with proper source credit, then publishes it live with full metadata, a licensed hero image, and the right category, all logged so nothing is ever published twice. Alongside it, we consult on content and campaign ideation and run autonomous social media marketing that keeps the brand active without daily manual effort.",
+        solution: "We built a pipeline that pulls breach reports from several news sources, rewrites each as an original, SEO-ready article with its source credited, and publishes it with a licensed image, logged so nothing goes out twice.",
         impact: [
             "Zero manual writing or publishing for new breach coverage",
             "Every article ships SEO-ready with metadata set automatically",
-            "No duplicate publishing, enforced by an automatic dedup ledger",
-            "Social presence stays active through autonomous, self-optimizing campaigns"
+            "No duplicate publishing, enforced by an automatic dedup ledger"
         ],
         images: [
             { url: dbrCover, alt: "DataBreachRights latest breach alerts" }
@@ -150,6 +151,7 @@ export const projects: ProjectDetail[] = [
         fullDescription: "Sneaker Seeker resells premium sneakers and streetwear from Colombo. We built a working prototype of the whole business on screen: a storefront with shop, product, cart and checkout, customer accounts, and an admin for products, size and colour variants, inventory, orders and promotions, now being connected to a real commerce backend.",
         stage: "Prototype",
         cover: sneakerSeekerCover,
+        coverIsMark: true,
         icon: ShoppingBag,
         gradient: "from-blue-600 to-blue-500",
         tag: "E-commerce",

@@ -74,7 +74,7 @@ const Nav = () => (
               <a className="menu-card span-3 start-10" href={`/projects/${card.id}`}>
                 <div className="panel"><img className="frame__img" src={card.cover} alt="" loading="lazy" /></div>
                 <span className="t-card">{card.title}</span>
-                <span className="t-small muted">Our biggest client</span>
+                <span className="t-small muted">Featured project</span>
               </a>
             </div>
           </div>

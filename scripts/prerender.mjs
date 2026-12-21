@@ -1,0 +1,49 @@
+/*
+  After `vite build` (the browser bundle in dist) and `vite build --ssr src/entry-server.tsx` (dist-ssr), writes every page of
+  src/seo/heads.ts PAGES to its own HTML file: its head block (between <!--page-head--> and <!--/page-head-->) and its body
+  rendered in #root. The browser still renders the app itself on load (createRoot), so this HTML is what crawlers, link
+  previews and the first paint see. Also writes dist/404.html and dist/sitemap.xml (from PAGES, never by hand).
+  With vercel.json cleanUrls, dist/about.html serves /about and dist/projects/x.html serves /projects/x.
+*/
+import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+
+const root = resolve(import.meta.dirname, "..");
+const dist = join(root, "dist");
+const ssr = join(root, "dist-ssr");
+const { render, PAGES, NOT_FOUND, headHtml, SITE } = await import(pathToFileURL(join(ssr, "entry-server.js")).href);
+
+const template = readFileSync(join(dist, "index.html"), "utf8");
+const START = "<!--page-head-->", END = "<!--/page-head-->";
+if (!template.includes(START) || !template.includes(END)) throw new Error("prerender: index.html has no <!--page-head--> block");
+if (!template.includes('<div id="root"></div>')) throw new Error('prerender: index.html has no empty <div id="root"></div>');
+
+const page = (head, body) => {
+  const a = template.indexOf(START), b = template.indexOf(END) + END.length;
+  return (template.slice(0, a) + START + "\n  " + headHtml(head) + "\n  " + END + template.slice(b)).replace(
+    '<div id="root"></div>',
+    `<div id="root">${body}</div>`,
+  );
+};
+
+const fileFor = (path) => (path === "/" ? join(dist, "index.html") : join(dist, `${path.slice(1)}.html`));
+
+let n = 0;
+for (const head of PAGES) {
+  const html = page(head, render(head.path));
+  const file = fileFor(head.path);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, html);
+  n++;
+}
+writeFileSync(join(dist, "404.html"), page(NOT_FOUND, render("/404-not-a-page")));
+
+const today = new Date().toISOString().slice(0, 10);
+const urls = PAGES.filter((h) => !h.noindex)
+  .map((h) => `  <url><loc>${h.path === "/" ? `${SITE}/` : SITE + h.path}</loc><lastmod>${today}</lastmod><priority>${(h.priority ?? 0.5).toFixed(1)}</priority></url>`)
+  .join("\n");
+writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
+
+rmSync(ssr, { recursive: true, force: true });
+console.log(`prerender: ${n} pages, 404.html and sitemap.xml (${PAGES.filter((h) => !h.noindex).length} URLs)`);

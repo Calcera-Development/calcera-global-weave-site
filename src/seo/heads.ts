@@ -1,0 +1,148 @@
+/*
+  One place for every page's head: title, description, canonical, share card, breadcrumbs and JSON-LD.
+  The browser applies it with usePageHead (client navigation); the build writes it into each page's own
+  HTML file (scripts/prerender.mjs), so crawlers and link previews see the right page without JavaScript.
+  A new page adds its path here and to PAGES; the sitemap is generated from PAGES.
+*/
+import { projects } from "@/data/projects";
+
+export const SITE = "https://www.calcera.global";
+export const ORG_ID = `${SITE}/#organization`;
+const DEFAULT_IMAGE = { url: `${SITE}/og-image.png`, width: 1080, height: 1080, alt: "The Calcera Global logo" };
+
+export type Crumb = { name: string; path: string };
+export type PageHead = {
+  path: string;
+  title: string;
+  description: string;
+  ogType?: "website" | "article" | "profile";
+  image?: { url: string; width: number; height: number; alt: string };
+  crumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  noindex?: boolean;
+  /** sitemap only */
+  priority?: number;
+};
+
+export const abs = (path: string) => (path === "/" ? `${SITE}/` : `${SITE}${path}`);
+const HOME: Crumb = { name: "Home", path: "/" };
+
+/* a crumb that points at a home-page section (/#work) shows on the page but is left out of the JSON-LD: search engines drop the #part */
+const breadcrumbLd = (crumbs: Crumb[]) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: crumbs.filter((c) => !c.path.includes("#")).map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: abs(c.path) })),
+});
+
+const home: PageHead = {
+  path: "/",
+  title: "Calcera Global: Service as software for growing firms",
+  description:
+    "Service as software: websites that convert, Go-To-Market, AI agents and Forward Deployed Engineering. Calcera Global builds the outcome and keeps it running.",
+  priority: 1,
+  jsonLd: [
+    { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`, url: abs("/"), name: "Calcera Global", publisher: { "@id": ORG_ID } },
+  ],
+};
+
+const about: PageHead = {
+  path: "/about",
+  title: "About Calcera Global: the studio and its founder",
+  description:
+    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers it needs to build and run it.",
+  ogType: "profile",
+  crumbs: [HOME, { name: "About", path: "/about" }],
+  priority: 0.8,
+  jsonLd: [{ "@context": "https://schema.org", "@type": "AboutPage", url: abs("/about"), name: "About Calcera Global", about: { "@id": ORG_ID } }],
+};
+
+const legal = (path: string, name: string, title: string, description: string): PageHead => ({
+  path,
+  title,
+  description,
+  crumbs: [HOME, { name, path }],
+  priority: 0.2,
+});
+
+const projectHeads: PageHead[] = projects.map((p) => {
+  const path = `/projects/${p.id}`;
+  const image = p.cover
+    ? { url: p.cover.startsWith("http") ? p.cover : `${SITE}${p.cover}`, width: 1200, height: 750, alt: `${p.title}, ${p.category.toLowerCase()}` }
+    : undefined;
+  return {
+    path,
+    title: `${p.title}: ${p.category} | Calcera Global portfolio`,
+    description: `${p.title}: ${p.description}`,
+    ogType: "article",
+    image,
+    crumbs: [HOME, { name: "Portfolio", path: "/#work" }, { name: p.title, path }],
+    priority: 0.7,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CreativeWork",
+        name: p.title,
+        headline: `${p.title}: ${p.category}`,
+        description: p.description,
+        url: abs(path),
+        ...(image ? { image: image.url } : {}),
+        ...(p.liveUrl ? { sameAs: p.liveUrl } : {}),
+        creator: { "@id": ORG_ID },
+        keywords: p.technologies.join(", "),
+      },
+    ],
+  };
+});
+
+export const NOT_FOUND: PageHead = {
+  path: "/404",
+  title: "Page not found | Calcera Global",
+  description: "That page is not on calcera.global. Start from the home page or book a consultation.",
+  noindex: true,
+};
+
+/** every indexable page, in sitemap order */
+export const PAGES: PageHead[] = [
+  home,
+  about,
+  ...projectHeads,
+  legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
+  legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),
+];
+
+export const headFor = (path: string): PageHead => {
+  const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;
+  return PAGES.find((h) => h.path === clean) ?? NOT_FOUND;
+};
+
+/** the JSON-LD a page carries: its own blocks plus its breadcrumb trail */
+export const pageLd = (h: PageHead) => [...(h.jsonLd ?? []), ...(h.crumbs ? [breadcrumbLd(h.crumbs)] : [])];
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** the page's head tags as HTML, for the build (the same tags usePageHead keeps current in the browser) */
+export const headHtml = (h: PageHead) => {
+  const img = h.image ?? DEFAULT_IMAGE;
+  const url = abs(h.path === "/404" ? "/" : h.path);
+  const lines = [
+    `<title>${esc(h.title)}</title>`,
+    `<meta name="description" content="${esc(h.description)}" />`,
+    h.noindex ? `<meta name="robots" content="noindex, follow" />` : `<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />`,
+    h.noindex ? "" : `<link rel="canonical" href="${url}" />`,
+    `<meta property="og:title" content="${esc(h.title)}" />`,
+    `<meta property="og:description" content="${esc(h.description)}" />`,
+    `<meta property="og:type" content="${h.ogType ?? "website"}" />`,
+    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:image" content="${img.url}" />`,
+    `<meta property="og:image:width" content="${img.width}" />`,
+    `<meta property="og:image:height" content="${img.height}" />`,
+    `<meta property="og:image:alt" content="${esc(img.alt)}" />`,
+    `<meta name="twitter:title" content="${esc(h.title)}" />`,
+    `<meta name="twitter:description" content="${esc(h.description)}" />`,
+    `<meta name="twitter:image" content="${img.url}" />`,
+    `<script type="application/ld+json" id="page-ld">${JSON.stringify(pageLd(h)).replace(/</g, "\\u003c")}</script>`,
+  ];
+  return lines.filter(Boolean).join("\n  ");
+};
+
+export { DEFAULT_IMAGE };
