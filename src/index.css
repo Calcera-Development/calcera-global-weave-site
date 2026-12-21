@@ -292,24 +292,26 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
 /* #work: the head's own bottom margin and the row's gap stacked up to about 100px above the cards; one gap is enough */
 #work .work-head .section-head { margin-bottom: 0; }
 
-/* #work previews (founder, 2026-12-19: "the full screenshot should be visible"): every panel is 4:3 at any width, and the whole
-   screenshot sits inside it, never cropped. Light cards: the browser window rises from the panel's foot. Dark cards (.at-low):
-   the window floats whole in the middle with all four corners. One screen on a laptop (four in a row), two-up on tablets
-   and phones; on a phone the card's description line is left for the project page, so the section stays near one and a
-   half screens with no blank band. */
-#work .card .panel { --p-h: auto; height: auto; min-height: 0; flex: 0 0 auto; aspect-ratio: 4 / 3; }
-#work .card .panel .shot { left: 7%; right: 7%; top: auto; bottom: 0; }
-#work .card .panel .shot.at-low { top: 50%; bottom: auto; translate: 0 -50%; border-radius: 10px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+/* #work previews (founder, 2026-12-19: "the full screenshot should be visible"; 2026-12-21: the light cards' window sat on the
+   panel's foot, clipped by its rounded corner, under a band of empty ground). Every panel is 5:4 at any width and every
+   window is whole, all four corners showing. Light cards: a wide window near the panel's top, with an even margin on three
+   sides. Dark cards (.at-low): a narrower window floating in the middle. One screen on a laptop (four in a row), two-up on
+   tablets and phones; on a phone the card's description line is left for the project page. */
+#work .card .panel { --p-h: auto; height: auto; min-height: 0; flex: 0 0 auto; aspect-ratio: 5 / 4; }
+#work .card .panel .shot {
+  left: 5%; right: 5%; top: 5.5%; bottom: auto;
+  border-radius: 10px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+}
+#work .card .panel .shot.at-low { left: 11%; right: 11%; top: 50%; translate: 0 -50%; }
 a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 @media (max-width: 1023px) { #work .card.span-3 { grid-column: span 6; } }
 @media (max-width: 639px) {
-  #work .card .panel .shot { left: 8%; right: 8%; }
+  #work .card .panel .shot { left: 6%; right: 6%; top: 7%; border-radius: 6px; }
+  #work .card .panel .shot.at-low { left: 12%; right: 12%; top: 50%; }
   #work .card .panel .shot__bar { height: 18px; padding: 0 8px; gap: 4px; }
   #work .card .panel .shot__bar i { width: 6px; height: 6px; }
   #work .card > p:last-child { display: none; }
 }
-/* a laptop screen 860px tall or more: square previews, so the row fills its screen instead of leaving a band under it */
-@media (min-width: 1024px) and (min-height: 860px) { #work .card .panel { aspect-ratio: 1 / 1; } }
 /* a phone: the panel's own 24px top margin already parts the rows, so the grid's row gap is small */
 @media (max-width: 639px) { #work .work-cards { row-gap: var(--s-2); } }
 
