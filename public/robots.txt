@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://calcera.global/sitemap.xml
+Sitemap: https://www.calcera.global/sitemap.xml

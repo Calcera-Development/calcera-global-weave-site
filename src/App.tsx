@@ -7,8 +7,9 @@ import ScrollToTop from "./components/site/ScrollToTop";
 import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
 
-const App = () => (
-  <BrowserRouter>
+/* the routes, shared by the browser (App) and the build's prerender (entry-server.tsx). A new page also needs its head in src/seo/heads.ts */
+export const AppRoutes = () => (
+  <>
     <ScrollToTop />
     <Routes>
       <Route path="/" element={<Index />} />
@@ -20,6 +21,12 @@ const App = () => (
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
       <Route path="*" element={<NotFound />} />
     </Routes>
+  </>
+);
+
+const App = () => (
+  <BrowserRouter>
+    <AppRoutes />
   </BrowserRouter>
 );
 

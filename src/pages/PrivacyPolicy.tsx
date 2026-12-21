@@ -1,21 +1,23 @@
-import { useEffect } from "react";
-
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import { useKit } from "@/components/site/useKit";
+import { headFor } from "@/seo/heads";
+import { usePageHead } from "@/seo/usePageHead";
+import Breadcrumbs from "@/components/site/Breadcrumbs";
 
 /* Privacy policy: the legal text as written, in one plain article on the kit's prose measure */
+const HEAD = headFor("/privacy-policy");
+
 const PrivacyPolicy = () => {
   useKit();
-  useEffect(() => {
-    document.title = "Privacy policy | Calcera Global";
-  }, []);
+  usePageHead(HEAD);
   return (
     <>
       <Nav />
       <main id="top">
         <article className="prose">
           <div className="wrap">
+        <Breadcrumbs crumbs={HEAD.crumbs} />
         <h1>Privacy policy</h1>
         <p>Last updated: February 17, 2026</p>
 
