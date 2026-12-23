@@ -50,7 +50,7 @@ const PipelineBoard = ({ b }: { b: Board }) => (
             <span className="ui-pipe__nm">{s.name}</span>
           </span>
           <code className="ui-pipe__cmd">{s.cmd}</code>
-          <span className="ui-pipe__time" data-time={s.end}>{s.state === "wait" ? "Queued" : s.time}</span>
+          <span className="ui-pipe__time" data-time={s.end ?? ""}>{s.state === "wait" ? "Queued" : s.time}</span>
           <span className="ui-pipe__bar"><i /></span>
         </li>
       ))}
