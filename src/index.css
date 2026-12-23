@@ -320,6 +320,43 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; }
 .crumbs li { display: inline-flex; align-items: center; gap: 8px; }
 .crumbs li + li::before { content: "/"; color: color-mix(in oklab, var(--muted) 60%, transparent); }
-.crumbs a { color: inherit; text-decoration: none; padding-block: 12px; margin-block: -12px; }
+.crumbs a { color: inherit; text-decoration: none; }
+/* a 44px target on touch screens; on a laptop the link stays on its line, so the hero's two columns start level */
+@media (max-width: 1023px) { .crumbs a { padding-block: 12px; margin-block: -12px; } }
 .crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .crumbs [aria-current] { color: var(--ink); }
+
+/* CAL-47: the Services menu groups each pillar with its offering pages (src/content/pages.ts), when it has any */
+.menu-group { display: grid; gap: var(--s-1); align-content: start; }
+.menu-offers { list-style: none; padding: 0 var(--s-3); margin: 0; display: grid; gap: 2px; }
+.menu-offers a { display: block; padding: 6px 0; font-size: var(--t-small); color: var(--muted); }
+.menu-offers a:hover { color: var(--action); }
+@media (max-width: 1023px) { .nav.is-open .menu-offers { padding: 0; } .menu-offers a { min-height: 44px; display: flex; align-items: center; } }
+/* the footer's studio block takes the whole row below 1024, as the kit does for its four-column version */
+@media (max-width: 1023px) { .closing__links .grid > .span-3.stack-4 { grid-column: 1 / -1; } }
+.footer__col h3 + ul + h3 { margin-top: var(--s-5); }
+/* service and industry pages: more proof projects as cards under the lead one */
+.proof-cards { margin-top: var(--s-7); }
+/* a content page's hero picture: the kit's split media, on the rounded panel */
+.content-hero__media.panel { border-radius: var(--r-lg); }
+/* content pages' #included: the pipeline board on the panel's lit ground, padded like the home hero's */
+.included__board { display: grid; place-items: center; padding: var(--s-6); min-height: 420px; }
+/* on a laptop the head and board fill the first of the section's two screens, as #services does on the home page */
+@media (min-width: 1024px) {
+  #included .group, #included .group > .grid { height: 100%; }
+  #included .included__board { height: 100%; }
+}
+/* on a tablet the two screens' rows take their own heights, so no blank opens between the board and the items */
+@media (min-width: 640px) and (max-width: 1023px) { main > #included.g2 > .wrap { grid-template-rows: auto auto; } }
+/* on a phone the section keeps its two screens: the board grows to fill the first under the heading, and the items
+   share the second evenly, so neither screen ends on an empty band */
+@media (max-width: 639px) {
+  main > #included.g2 > .wrap > :is(.group, .svc) { flex: 1 0 auto; min-height: auto; }
+  #included .group > .grid { display: flex; flex-direction: column; height: 100%; }
+  #included .included__board { flex: 1 1 auto; }
+  main > #included.g2 > .wrap > .svc { grid-auto-rows: 1fr; }
+}
+.included__board .ui-pipe { width: min(100%, 600px); }
+@media (max-width: 1023px) { .included__board { margin-top: var(--s-6); padding: var(--s-4); min-height: 0; } }
+/* a phone: the breadcrumb sits closer to the h1, so the split hero keeps to one screen */
+@media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } }

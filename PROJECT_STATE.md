@@ -1,6 +1,6 @@
 # CalceraWebsite — Project State
 
-Last updated: 2026-12-19. Living document — update it (don't just append) when a real decision, gotcha, or open item changes.
+Last updated: 2026-12-24. Living document — update it (don't just append) when a real decision, gotcha, or open item changes.
 
 ## 1. What this is
 
@@ -28,9 +28,14 @@ Whole-site redesign (PR #3, merged and live on calcera.global 2026-12-19; PM tas
 - Gotchas: code that runs at import time must not touch browser globals (the Supabase client now guards `localStorage`); the SSR build skips `manualChunks` (vite.config.ts `isSsrBuild`); the og-image is 1080x1080 (the old tags said 1200x630).
 - The gate's hero-lines check (it fills the h1 to 45 characters) only runs now that the HTML has content: the home hero's text column went from span-5 to span-6 to pass it, the heading now on two lines at 1440.
 
+## Content page template (2026-12-24, CAL-47)
+- Service and industry pages are data: one entry each in `src/content/pages.ts`, laid out by the one template `src/pages/ContentPage.tsx` (routes `/services/:slug`, `/industries/:slug`). The entry gives its head, hero, what's included (with a pipeline board, `src/components/site/PipelineBoard.tsx`, also used by the home hero), how it runs (with any kit diagram spec), proof projects and FAQ (FAQPage JSON-LD). heads.ts, the prerender, the sitemap, the Services menu (a pillar links to its page once one exists, offerings listed under it), an Industries menu (appears with the first industry page) and the footer's Services column all read it.
+- `status: "draft"` pages build only in `vite dev` and Vercel preview deploys (`__SHOW_DRAFTS__` in vite.config.ts: `command === "serve"`, `VERCEL_ENV === "preview"` or `SHOW_DRAFTS=1`), always noindex, never in the sitemap or on www. Production builds leave them out entirely. One draft exists: `/services/ai-and-automation`, written only from facts already on the site, to prove the template; its copy waits on the founder (CAL-45, CAL-48).
+- Gate PASS on the draft page (dev URL) and on the home page (dist). Gotchas the gate taught: headings must hold a word from the gate's `--category` (or a capitalised name, a number or a section noun), so each page's copy is checked against its own category; the hub diagram's spoke pills count as buttons, so the tools hub uses icon tiles (spokes with icons, no children); `.hero__live` is the home hero's class (its phone minimum height overflows other heroes); on a phone the kit lays a `.g2` section's `.wrap` out as a flex column, so its two parts share the two screens with `flex: 1 0 auto`. Waivers now name the shared targets (`+94` for the phone number, `div.mo-lc__stage` for the moment's panel), so the same five cover the home and content pages.
+
 ## 3. Known open items
 
-- Scaling the site from 9 pages (founder, 2026-12-19): plan in `docs/SITE_SCALING_PLAN.md`. Phase 0 (foundations) is built on `claude/seo-foundations`; phases 1-4 (service, portfolio index, industry and Insights pages) wait on the founder's answers to the plan's open decisions (markets, who writes, pricing, the offering list).
+- Scaling the site (founder, 2026-12-19): plan in `docs/SITE_SCALING_PLAN.md`, every phase a PM task (CAL-44 to CAL-54). Phase 0 (foundations, CAL-44) is live; the page template, menus and footer (CAL-47) are built. The pages themselves (CAL-48 onward) wait on the founder's answers to CAL-45 (markets, who writes, pricing, the offering list). Submitting the sitemap in Search Console is CAL-46 (the founder's Google account).
 
 - All pages (About, ProjectDetail, Privacy, Terms, 404) are rebuilt in kit classes; the old Tailwind/shadcn page components (`components/sections/*`, `layout/HeaderNav`, `layout/Footer`, `ContactForm`) are deleted. `src/components/ui/*` (shadcn) is still in the repo but imported by nothing; it can go in a later cleanup.
 - Design gate on the built `dist/`: **GATE: PASS** (2026-12-19, after the DBR section and Title Case services) with five waivers in `.taste-skill/waivers.json` (the cap): the real phone number, the line-carries-colour moment's own panel, the hub diagram's labels read as buttons, the hub's still frame settling on phones (kit behaviour), and project names as card titles. On phones the pillar tiles show only their name and tags, so #services stays exactly two screens; adding tags there will push it over.

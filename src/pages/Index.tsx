@@ -1,6 +1,8 @@
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
+import WorkCard from "@/components/site/WorkCard";
+import PipelineBoard, { type Board } from "@/components/site/PipelineBoard";
 import { HUB } from "@/components/site/hub";
 import { PILLARS } from "@/components/site/pillars";
 import Arrow from "@/components/site/Arrow";
@@ -45,69 +47,27 @@ const WORK = [
   { id: "sneaker-seeker", line: "A storefront and back office for a sneaker reseller: stock per size, orders and their status." },
 ];
 
-const tick = <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" /></svg>;
-
 /* The hero's board: an always-on agent handling an enquiry in the background, with no prompt and no client named. */
-const PIPE = [
-  { step: "watch", name: "Website enquiry", icon: "chrome", cmd: "form on your new site", state: "done", time: "Done" },
-  { step: "read", name: "Understand it", icon: "claude", cmd: "a booking for this week", state: "done", time: "Done" },
-  { step: "slots", name: "Check calendar", icon: "google-calendar", cmd: "two free slots", state: "done", time: "Done" },
-  { step: "reply", name: "Reply and book", icon: "google-gmail", cmd: "offer both slots", state: "run", time: "Working", end: "Done" },
-  { step: "tell", name: "Tell you", icon: "whatsapp-icon", cmd: "one-line summary", state: "wait", end: "Sent" },
-];
-
-const LOG: [string, string, boolean?][] = [
-  ["watch", "<b>$</b>new enquiry from the website form"],
-  ["read", "<b>$</b>reads it like your front desk would"],
-  ["read", "wants a booking, this week, new customer"],
-  ["slots", "<b>$</b>calendar read, two slots free"],
-  ["reply", "<b>$</b>reply written in your tone", true],
-  ["reply", "slot held until they confirm", true],
-  ["tell", "<b>$</b>summary sent to you on WhatsApp"],
-];
-
-const PipelineBoard = () => (
-  <div className="ui ui-panel ui-pipe" data-ui="pipeline-board" role="img" aria-label="An always-on agent at work: an enquiry arrives from the website, the agent understands it, checks the calendar, replies by email, then tells you on WhatsApp">
-    <div className="ui-pipe__head">
-      <svg className="ui-icon ui-pipe__branch" viewBox="0 0 16 16" aria-hidden="true"><circle cx="4.5" cy="3.5" r="1.5" /><circle cx="4.5" cy="12.5" r="1.5" /><circle cx="11.5" cy="5" r="1.5" /><path d="M4.5 5v6M11.5 6.5c0 2.6-2.2 3.6-5.6 4.6" /></svg>
-      <span className="ui-pipe__repo">calcera</span><i className="ui-pipe__slash">/</i><code className="ui-pipe__ref">your-agent</code>
-      <span className="ui-pipe__run">Always on</span>
-      <span className="ui-spacer" />
-      <span className="ui-pipe__total"><svg className="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8.5" r="5.5" /><path d="M8 5.5v3l2 1.25M6.5 1.75h3" /></svg><span data-pipe-total>24/7</span></span>
-      <span className="ui-chip ui-chip--ink ui-chip--live ui-pipe__chip" data-pipe-chip data-done="Done">Working</span>
-    </div>
-    <div className="ui-pipe__commit">
-      <span className="ui-avatar" data-tone="4">AI</span>
-      <span className="ui-pipe__msg">Front-desk agent</span>
-      <code className="ui-pipe__sha">no prompt</code>
-      <button className="ui-btn ui-btn--ghost ui-btn--sm ui-pipe__btn" type="button" tabIndex={-1} data-pipe-btn data-done="Watch again">Pause</button>
-    </div>
-    <ol className="ui-pipe__steps">
-      {PIPE.map((s) => (
-        <li
-          key={s.step}
-          className={`ui-pipe__step${s.state === "done" ? " is-done" : s.state === "run" ? " is-run" : ""}`}
-          data-step={s.step}
-          style={s.state === "run" ? ({ ["--k" as string]: 0.6 }) : undefined}
-        >
-          <span className="ui-pipe__ico">{tick}</span>
-          <span className="ui-pipe__name">
-            <span className="ui-pipe__tool" aria-hidden="true"><img src={`/assets/icons/${s.icon}.svg`} alt="" /></span>
-            <span className="ui-pipe__nm">{s.name}</span>
-          </span>
-          <code className="ui-pipe__cmd">{s.cmd}</code>
-          <span className="ui-pipe__time" data-time={s.end}>{s.state === "wait" ? "Queued" : s.time}</span>
-          <span className="ui-pipe__bar"><i /></span>
-        </li>
-      ))}
-    </ol>
-    <div className="ui-pipe__log" aria-hidden="true">
-      {LOG.map(([step, html, on], i) => (
-        <span key={i} className={`ui-pipe__line${on ? " is-on" : ""}`} data-step={step} dangerouslySetInnerHTML={{ __html: html }} />
-      ))}
-    </div>
-  </div>
-);
+const HERO_BOARD: Board = {
+  label: "An always-on agent at work: an enquiry arrives from the website, the agent understands it, checks the calendar, replies by email, then tells you on WhatsApp",
+  repo: "calcera", ref: "your-agent", run: "Always on", total: "24/7", agent: "Front-desk agent", sha: "no prompt",
+  steps: [
+    { step: "watch", name: "Website enquiry", icon: "chrome", cmd: "form on your new site", state: "done", time: "Done" },
+    { step: "read", name: "Understand it", icon: "claude", cmd: "a booking for this week", state: "done", time: "Done" },
+    { step: "slots", name: "Check calendar", icon: "google-calendar", cmd: "two free slots", state: "done", time: "Done" },
+    { step: "reply", name: "Reply and book", icon: "google-gmail", cmd: "offer both slots", state: "run", time: "Working", end: "Done" },
+    { step: "tell", name: "Tell you", icon: "whatsapp-icon", cmd: "one-line summary", state: "wait", end: "Sent" },
+  ],
+  log: [
+    ["watch", "<b>$</b>new enquiry from the website form"],
+    ["read", "<b>$</b>reads it like your front desk would"],
+    ["read", "wants a booking, this week, new customer"],
+    ["slots", "<b>$</b>calendar read, two slots free"],
+    ["reply", "<b>$</b>reply written in your tone", true],
+    ["reply", "slot held until they confirm", true],
+    ["tell", "<b>$</b>summary sent to you on WhatsApp"],
+  ],
+};
 
 const HEAD = headFor("/");
 
@@ -137,7 +97,7 @@ const Index = () => {
               <div className="hero__media hero__live span-6 start-7" data-visual data-fx="grain-gradient" data-fx-seed="7">
                 <div className="stage">
                   <div className="at-rise fit" style={{ ["--fit-max" as string]: "600px", ["--ax" as string]: "max(24px, 50% - 300px)", ["--ay" as string]: "max(32px, 50% - 150px)", ["--ay-sm" as string]: "24px" }} data-ui-loop>
-                    <PipelineBoard />
+                    <PipelineBoard b={HERO_BOARD} />
                   </div>
                 </div>
               </div>
@@ -282,23 +242,6 @@ const Index = () => {
       </main>
       <Closing />
     </>
-  );
-};
-
-const WorkCard = ({ id, line, dark = false }: { id: string; line: string; dark?: boolean }) => {
-  const p = byId(id);
-  return (
-    <a className="card card--row card--open card--link span-3" href={`/projects/${p.id}`}>
-      {/* every other preview on the dark ground, its whole screenshot floating in the middle, so the row alternates like the service tiles */}
-      <div className={dark ? "panel ground-inverse" : "panel"}>
-        {p.coverIsMark
-          ? <img className="cover-mark" src={p.cover!} alt={`The ${p.title} brand mark`} width={1200} height={750} loading="lazy" />
-          : <Shot src={p.cover!} alt={`${p.title}, the first screen of the ${p.stage?.toLowerCase()}`} w={1200} h={750} place={dark ? "at-low" : undefined} />}
-      </div>
-      <p className="t-small muted">{p.stage} · {p.category}</p>
-      <h3>{p.title}</h3>
-      <p>{line}</p>
-    </a>
   );
 };
 
