@@ -359,7 +359,11 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 .included__board .ui-pipe { width: min(100%, 600px); }
 @media (max-width: 1023px) { .included__board { margin-top: var(--s-6); padding: var(--s-4); min-height: 0; } }
 /* a phone: the breadcrumb sits closer to the h1, so the split hero keeps to one screen */
-@media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } }
+@media (max-width: 639px) {
+  .crumbs { margin-bottom: var(--s-2); }
+  /* a four-step trail (Home / Services / pillar / offering) keeps to one line on a phone: the page's own step goes, the h1 says it */
+  .crumbs li:nth-child(4):last-child { display: none; }
+}
 
 /* #engage: the three ways to buy the work (src/components/site/Engagements.tsx) */
 .engage { list-style: none; padding: 0; margin-top: var(--s-6); }

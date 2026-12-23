@@ -36,6 +36,12 @@
   </style>
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
+  <!-- Phone motion (founder, 2026-12-24): the kit's scripts hold every loop still under 640px by asking
+       matchMedia('(max-width: 639px)'). The founder wants the boards, diagram pulses and moment to play on phones too,
+       so a script that asks exactly that query is told "not a phone", except the moments (the kit marks the
+       line-carries-colour moment unsafe on a phone; run there, it breaks the section's layout). CSS media queries are untouched (layout is the
+       same), and prefers-reduced-motion still stops everything. The kit's files are not edited. -->
+  <script>(function(){var mm=window.matchMedia&&window.matchMedia.bind(window);if(!mm)return;var P=/^\(\s*max-width:\s*639px\s*\)$/;var no=function(){};window.matchMedia=function(q){var m=mm(q);if(!P.test(String(q).trim())||/\/moments\//.test(String(new Error().stack)))return m;return{matches:false,media:m.media,onchange:null,addEventListener:no,removeEventListener:no,addListener:no,removeListener:no,dispatchEvent:function(){return false}};};})();</script>
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
   <link rel="modulepreload" href="/assets/moments/moments.js">
