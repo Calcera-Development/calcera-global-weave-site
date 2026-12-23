@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Merry Christmas from Calcera</title><style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+*{box-sizing:border-box;margin:0;padding:0}html,body{width:1080px;height:1920px;overflow:hidden;background:#1560BD}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree";color:#fff}
+canvas{position:absolute;inset:0}.scene{position:absolute;inset:0;visibility:hidden}
+.h1{position:absolute;left:120px;width:768px;font-family:"Bricolage";font-weight:800;font-size:144px;line-height:.96;letter-spacing:-.035em}
+.hl{color:#FFB648}.sub{position:absolute;left:124px;font-size:48px;font-weight:600;color:#fff}
+#logo{position:absolute;left:120px;top:300px;width:230px}#label,#url{position:absolute;right:192px;top:306px;font-size:30px;font-weight:600;color:rgba(255,255,255,.9)}
+</style></head><body><div id="stage"><canvas id="c" width="1080" height="1920" data-deco="1"></canvas>
+<img id="logo" src="assets/logo-white.svg" alt="Calcera"><div id="label">Holidays</div><div id="url">calcera.global</div>
+<div class="scene" id="A"><h1 class="h1" id="hA" style="top:420px">Merry<br><span class="hl">Christmas.</span></h1></div>
+<div class="scene" id="W"><div class="sub" id="we" style="top:424px">We wish you</div>
+<h1 class="h1" id="h1" style="top:488px;font-size:120px"><span class="hl">warm</span> homes.</h1><h1 class="h1" id="h2" style="top:488px;font-size:120px"><span class="hl">full</span> tables.</h1><h1 class="h1" id="h3" style="top:488px;font-size:120px">real<br><span class="hl">time off.</span></h1></div>
+<div class="scene" id="F"><h1 class="h1" id="hF" style="top:420px">Merry<br><span class="hl">Christmas</span></h1><div class="sub" id="from" style="top:716px">from all of us at Calcera.</div></div>
+</div><script src="engine.js"></script><script src="art.js"></script><script>
+// "Merry Christmas" (Ed Sheeran & Elton John), about 113 BPM, clip from 0:30 -> chorus at 0.37 s
+const {p,set}=E,OFF=.37,BPM=113,B=60/BPM,bar=i=>E.beat(i*4,BPM,OFF);
+window.REEL={duration:15,fps:30};const T1=bar(1),T2=bar(2),T3=bar(3),T4=bar(4),TS=bar(5);
+['#hA','#h1','#h2','#h3','#hF'].forEach(s=>E.splitWords(s));
+const cv=document.getElementById('c'),c=cv.getContext('2d');
+window.render=function(t){
+  E.scenes(t,[['A',0,T1],['W',T1-.02,T4-.05],['F',T4,99]]);c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,1080,1920);
+  const night=p(t,1.1,T1-1.1,'inOut2');
+  const vill=()=>{c.fillStyle=ART.mix('#1560BD','#0B2F68',night);c.fillRect(0,0,1080,1920);ART.snow(c,t);ART.village(c,t,night,T1-.08,B*4*.8/15)};
+  if(t<T2+.02){const [wx,wy]=ART.winXY(2,2),z=p(t,T2-.42,.46,'in3');c.save();if(z>0){const s=1+z*24;c.translate(E.lerp(wx,540,z),E.lerp(wy,960,z));c.scale(s,s);c.translate(-wx,-wy)}vill();c.restore()}
+  const w=p(t,T3-.16,.32,'inOut3');
+  if(t>=T2+.02&&w<1){c.save();c.translate(0,-1920*w);ART.table(c,t,T2,B);const f=1-p(t,T2,.3,'out3');if(f>0){c.fillStyle=`rgba(255,227,176,${f})`;c.fillRect(0,0,1080,1920)}c.restore()}
+  if(w>0&&t<T4){c.save();c.translate(0,1920*(1-w));ART.laptop(c,t,T3,B);c.restore();const d=p(t,T4-.2,.2,'linear');if(d>0){c.fillStyle=`rgba(8,36,79,${d})`;c.fillRect(0,0,1080,1920)}}
+  if(t>=T4)ART.tree(c,t,T4,TS,B);
+  // words
+  const ao=p(t,T1-.2,.18,'in3');set('#hA',{o:1-ao,blur:ao*8});
+  if(t>=T1-.02&&t<T4){const we=p(t,T1,.25,'outExpo')*(1-p(t,T4-.24,.16,'in3'));const dip=Math.max(p(t,T2-.2,.12,'in3')*(1-p(t,T2+.08,.2,'out3')),p(t,T3-.16,.1,'in3')*(1-p(t,T3+.12,.2,'out3')));set('#we',{o:we*(1-dip)});
+    [['#h1',T1,T2],['#h2',T2,T3],['#h3',T3,T4]].forEach(([id,a,b],i)=>{E.wordsIn(id,t,a+[.08,.1,.17][i],{gap:.1,dur:.18});const o=p(t,b-.2,.16,'in3');set(id,{o:t<a?0:1-o,blur:o*8})})}
+  const flash=p(t,T2-.2,.12,'in3')*(1-p(t,T2+.06,.2,'out3'));const wl=p(t,T3-.16,.08,'in3')*(1-p(t,T3+.1,.15,'out3'));set('#logo',{o:1-Math.max(flash,wl)});
+  if(t>=T4){E.wordsIn('#hF',t,T4+.1,{gap:B,dur:.3,blur:10});const k=p(t,TS+.45,.35,'outExpo');set('#from',{o:k,blur:(1-k)*8})}
+  const u=p(t,TS+.1,.35,'outExpo');set('#label',{o:(1-flash)*(1-wl)*(1-p(t,TS-.1,.18,'in3'))});set('#url',{o:u});
+};window.render(0);
+</script></body></html>
