@@ -10,6 +10,7 @@ import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
 import { pageAt, pathOf, type PageKind } from "@/content/pages";
+import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
 import NotFound from "./NotFound";
@@ -21,7 +22,8 @@ import NotFound from "./NotFound";
   hero      split: the name of the work and the outcome, beside the lead project's screen        1 screen
   included  head beside the work it delivers running (pipeline board), then the numbered items  2 screens (.g2)
   how       split: the three stages beside a hub of the tools used                                  1 screen
-  proof     split-text-left: the lead project and what we did for it, its screen; more as cards     1 screen (+1 with cards)
+  engage    head, then the three ways to buy the work as a row, the page's best fit first     1 screen
+  proof     split-text-left: the lead project and what we did for it, its screen; more as cards     1 screen (.g2, 2 with cards)
   faq       split: the buyer's questions, every answer open; the dealt moment carries its ground    1 screen
   footer    close-word + footer-dark                                                                1 screen
 */
@@ -116,9 +118,12 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
           </div>
         </section>
 
+        <Engagements h2={page.engage.h2} lead={page.engage.lead} first={page.engage.first} />
+
         {firstP && (
-          <section className="section" id="proof" aria-labelledby="proof-h">
+          <section className={more.length > 0 ? "section g2" : "section"} id="proof" aria-labelledby="proof-h">
             <div className="wrap">
+              <div className={more.length > 0 ? "group" : undefined}>
               <div className="grid grid--top">
                 <div className="span-5 stack-6">
                   <div className="section-head">
@@ -139,9 +144,10 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   </div>
                 )}
               </div>
+              </div>
               {more.length > 0 && (
                 <div className="grid work-cards proof-cards">
-                  {more.map((m, i) => <WorkCard key={m.id} id={m.id} line={m.line} dark={i % 2 === 0} span={more.length >= 3 ? "span-4" : "span-6"} />)}
+                  {more.map((m, i) => <WorkCard key={m.id} id={m.id} line={m.line} title={m.title} dark={i % 2 === 0} span={more.length >= 3 ? "span-4" : "span-6"} />)}
                 </div>
               )}
             </div>

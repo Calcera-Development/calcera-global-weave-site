@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
-import { pillarPage, offeringsOf, industryPages, pathOf } from "@/content/pages";
+import { pillarPage, offeringsOf, industryPages, pathOf, hubVisible } from "@/content/pages";
 
 /*
   nav-mega, set as a floating rounded bar on a laptop (the client asked for a header like surge.global's):
@@ -36,7 +36,7 @@ const Nav = () => (
       </a>
       <nav className="nav__links" aria-label="Main">
         <div className="nav__item">
-          <a className="nav__link" href={home("services")}>
+          <a className="nav__link" href={hubVisible ? "/services" : home("services")}>
             Services{" "}
             <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>
