@@ -365,9 +365,17 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 .engage { list-style: none; padding: 0; margin-top: var(--s-6); }
 .engage .pillar { align-content: start; }
 .engage .engage__fits { font-weight: 600; font-size: var(--t-small); margin-top: auto; }
-/* /services #pillars on a phone: the kit lays a .g2 .wrap out as a flex column; the tiles share what the two screens leave */
+/* /services #pillars on a phone: the hub is where a buyer picks a service, so its tiles keep their line, icons and the link
+   to the service's page (the home page hides them to stay two screens); no stretching, so no tile is left half empty */
+@media (max-width: 767px) {
+  #pillars .pillar > .muted { display: block; }
+  #pillars .pillar > .link { display: inline-flex; }
+  #pillars .pillar__ics { display: flex; }
+}
+/* the hub diagram repeats the tiles' icons on a phone, so it goes, and the section grows from one screen with its tiles */
 @media (max-width: 639px) {
-  main > #pillars.g2 > .wrap > .pillars { flex: 1 0 auto; grid-auto-rows: 1fr; }
+  #pillars { --hm: 1; }
+  #pillars .svc-hub { display: none; }
 }
 /* #proof with project cards (.g2) on a phone: the lead project's big screenshot goes, the cards below carry screenshots of
    their own, so the section stays two screens */

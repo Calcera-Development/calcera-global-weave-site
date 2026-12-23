@@ -82,8 +82,8 @@ export const SERVICES_HUB = {
     h1: "Our services: websites, Go-To-Market, AI and engineers",
     lead: "You buy an outcome, not hours: websites on React and WordPress, agents on n8n and Claude, and engineers in your team.",
   },
-  pillarsH2: "Four services, each with its own page",
-  pillarsLead: "Every service lists what sits under it and the portfolio project that shows it.",
+  pillarsH2: "What we do, in four services",
+  pillarsLead: "Pick the one closest to your goal. Each service page shows what it covers, how it runs and the work behind it.",
   engage: { h2: "Three ways to buy our services", lead: "Every engagement starts with a call and a written proposal. These are the shapes it can take." },
   faq: {
     h2: "Questions about our services",
