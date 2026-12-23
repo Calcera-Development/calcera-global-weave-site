@@ -54,7 +54,7 @@ const Closing = () => (
             <h3>Studio</h3>
             <ul>
               <li><a href="/about">About</a></li>
-              <li><a href={home("work")}>Portfolio</a></li>
+              <li><a href="/projects">Portfolio</a></li>
               <li><a href={home("book")}>Contact</a></li>
             </ul>
           </div>

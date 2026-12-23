@@ -17,6 +17,10 @@ export interface ProjectDetail {
     liveUrl?: string;
     liveUrlLabel?: string;
     stage?: ProjectStage;
+    /** the services (pillar ids in src/components/site/pillars.ts) the work shows: the Portfolio page filters by them */
+    pillars: string[];
+    /** the client's industry, shown on its Portfolio card */
+    industry: string;
     /** Real screenshot of the work, 16:10. */
     cover?: string;
     /** the cover is a brand mark, not a screenshot: shown whole and centred, never in a browser window */
@@ -42,6 +46,8 @@ export interface ProjectDetail {
 export const projects: ProjectDetail[] = [
     {
         id: "databreachrights-news-engine",
+        pillars: ["websites", "gtm", "ai", "fde"],
+        industry: "Legal services",
         title: "DataBreachRights",
         category: "AI content and marketing automation",
         description: "An automated pipeline that turns breaking data-breach news into original articles, backed by ongoing marketing consulting and autonomous social media marketing.",
@@ -99,6 +105,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "salcatel-printers",
+        pillars: ["websites", "gtm"],
+        industry: "Manufacturing and print",
         title: "Salcatel Printers",
         category: "B2B website MVP",
         description: "A fast, search-ready website for a 30-year print and packaging house, built to turn procurement searches into quote requests.",
@@ -145,6 +153,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "sneaker-seeker",
+        pillars: ["websites"],
+        industry: "Retail and e-commerce",
         title: "Sneaker Seeker",
         category: "E-commerce storefront and admin",
         description: "A storefront and back office for a Colombo sneaker and streetwear reseller, from product page to inventory to order status.",
@@ -192,6 +202,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "diamond-dreams",
+        pillars: ["websites", "gtm"],
+        industry: "Jewellery",
         title: "Diamond Dreams",
         category: "Website mockup and proposal",
         description: "A brand, wholesale and franchise website concept for a Sri Lankan jeweller known for its Floating Diamond setting.",
@@ -238,6 +250,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "the-car-wash",
+        pillars: ["websites", "gtm"],
+        industry: "Car care",
         title: "TCW The Car Wash",
         category: "Website proposal",
         description: "A phone-first website plan for a two-branch car care business, built to show it does far more than wash cars.",
@@ -284,6 +298,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "callqa-insight",
+        pillars: ["ai"],
+        industry: "Customer service",
         title: "CallQA Insight",
         category: "AI customer service QA",
         description: "An AI-driven web platform that analyzes and scores customer service calls.",
@@ -330,6 +346,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "ai-comic-book",
+        pillars: ["ai"],
+        industry: "Children's books",
         title: "AI Comic Book",
         category: "AI storybook for kids",
         description: "A playful AI-powered storybook app where children become the main hero.",
