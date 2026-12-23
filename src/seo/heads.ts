@@ -5,6 +5,7 @@
   A new page adds its path here and to PAGES; the sitemap is generated from PAGES.
 */
 import { projects } from "@/data/projects";
+import { PORTFOLIO } from "@/content/portfolio";
 import { VISIBLE_PAGES, SERVICES_HUB, hubVisible, pathOf, pillarPage, pillarName, type ContentPage } from "@/content/pages";
 
 export const SITE = "https://www.calcera.global";
@@ -65,6 +66,31 @@ const legal = (path: string, name: string, title: string, description: string): 
   priority: 0.2,
 });
 
+/* the Portfolio index (CAL-50): every project, filtered by service (src/pages/Portfolio.tsx) */
+const PORTFOLIO_CRUMB: Crumb = { name: "Portfolio", path: "/projects" };
+const portfolioHead: PageHead = {
+  path: "/projects",
+  title: "Portfolio: websites, Go-To-Market and AI projects | Calcera Global",
+  description: "Client projects by Calcera Global, each marked with its real stage: websites, search and campaigns, AI agents and automation, filtered by service.",
+  crumbs: [HOME, PORTFOLIO_CRUMB],
+  priority: 0.8,
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Calcera Global portfolio",
+      url: abs("/projects"),
+      publisher: { "@id": ORG_ID },
+      hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.title, url: abs(`/projects/${p.id}`) })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: PORTFOLIO.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
 const projectHeads: PageHead[] = projects.map((p) => {
   const path = `/projects/${p.id}`;
   const image = p.cover
@@ -76,7 +102,7 @@ const projectHeads: PageHead[] = projects.map((p) => {
     description: `${p.title}: ${p.description}`,
     ogType: "article",
     image,
-    crumbs: [HOME, { name: "Portfolio", path: "/#work" }, { name: p.title, path }],
+    crumbs: [HOME, PORTFOLIO_CRUMB, { name: p.title, path }],
     priority: 0.7,
     jsonLd: [
       {
@@ -174,6 +200,7 @@ export const PAGES: PageHead[] = [
   about,
   ...servicesHub,
   ...contentHeads,
+  portfolioHead,
   ...projectHeads,
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
   legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),

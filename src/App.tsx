@@ -7,6 +7,7 @@ import ScrollToTop from "./components/site/ScrollToTop";
 import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
 import ServicesHub from "./pages/ServicesHub";
+import Portfolio from "./pages/Portfolio";
 import ContentPage from "./pages/ContentPage";
 
 /* the routes, shared by the browser (App) and the build's prerender (entry-server.tsx). A new page also needs its head in src/seo/heads.ts */
@@ -17,6 +18,7 @@ export const AppRoutes = () => (
       <Route path="/" element={<Index />} />
       <Route path="/index.html" element={<Index />} />
       <Route path="/about" element={<About />} />
+      <Route path="/projects" element={<Portfolio />} />
       <Route path="/projects/:projectId" element={<ProjectDetail />} />
       {/* service and industry pages: one entry each in src/content/pages.ts */}
       <Route path="/services" element={<ServicesHub />} />

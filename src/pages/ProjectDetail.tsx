@@ -8,6 +8,8 @@ import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
 import NotFound from "./NotFound";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
+import { PILLARS } from "@/components/site/pillars";
+import { pillarPage, pathOf } from "@/content/pages";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
 
@@ -51,9 +53,20 @@ const ProjectDetail = () => {
                   {project.liveUrl ? (
                     <a className="btn btn--secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit the live site</a>
                   ) : (
-                    <a className="btn btn--secondary" href={home("work")}>See the whole portfolio</a>
+                    <a className="btn btn--secondary" href="/projects">See the whole portfolio</a>
                   )}
                 </div>
+                  {/* the services this project shows, each a link to its page (their pages link back from #proof) */}
+                  <p className="t-small project-services">
+                    <span>Services in this project: </span>
+                    {project.pillars.map((id, i) => {
+                      const pl = PILLARS.find((x) => x.id === id);
+                      const pp = pillarPage(id);
+                      if (!pl) return null;
+                      const name = pl.name.replace(/ \(.*\)$/, "");
+                      return <span key={id}>{i > 0 && ", "}{pp ? <a className="link" href={pathOf(pp)}>{name}</a> : name}</span>;
+                    })}
+                  </p>
               </div>
               <div className="hero__media hero__live panel project-hero__media span-6 start-7">
                 {project.cover && project.coverIsMark ? (

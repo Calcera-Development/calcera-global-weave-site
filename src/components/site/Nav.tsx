@@ -65,7 +65,7 @@ const Nav = () => (
           </div>
         </div>
         <div className="nav__item">
-          <a className="nav__link" href={home("work")}>
+          <a className="nav__link" href="/projects">
             Portfolio{" "}
             <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>

@@ -388,3 +388,23 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   main > #proof.g2 > .wrap > :is(.group, .proof-cards) { flex: 1 0 auto; min-height: auto; }
   main > #proof.g2 > .wrap > .proof-cards { grid-auto-rows: 1fr; }
 }
+
+/* /projects (CAL-50): the service filter beside the head, then the cards; a pressed filter reads as the kit's selected tab */
+#work .pf-filter { display: grid; gap: var(--s-3); align-content: end; }
+#work .pf-filter .tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#work .pf-filter__note { margin: 0; min-height: 1.5em; }
+#work .card .panel > .result-card--sm { left: 8%; right: 8%; padding: var(--s-4); gap: var(--s-3); }
+#work .card .panel > .result-card--sm .result-card__list li { padding: var(--s-2) 0; }
+/* a project page names the services it shows under its h2 */
+.project-services { margin: var(--s-4) 0 0; }
+@media (max-width: 639px) { .project-services { display: none; } }
+/* the featured card spans two columns: its panel keeps the row's height, so its window is wider, not taller */
+#work .pf-cards .card.pf-wide .panel { aspect-ratio: 5 / 2; }
+@media (max-width: 1023px) { #work .pf-cards .card.pf-wide { grid-column: span 12; } #work .pf-cards .card.span-3 { grid-column: span 6; } }
+@media (max-width: 639px) {
+  #work .pf-cards .card.pf-wide .panel { aspect-ratio: 5 / 4; }
+  /* a half-width card has no room for the list: its initials and name stand for it */
+  #work .pf-cards .card:not(.pf-wide) .panel > .result-card--sm { padding: var(--s-3); gap: 0; }
+  #work .pf-cards .card:not(.pf-wide) .panel > .result-card--sm .result-card__list { display: none; }
+  #work .pf-filter .tabs { gap: var(--s-2); }
+}
