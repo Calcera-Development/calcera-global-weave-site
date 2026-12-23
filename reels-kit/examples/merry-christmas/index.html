@@ -11,7 +11,7 @@ canvas{position:absolute;inset:0}.scene{position:absolute;inset:0;visibility:hid
 <img id="logo" src="assets/logo-white.svg" alt="Calcera"><div id="label">Holidays</div><div id="url">calcera.global</div>
 <div class="scene" id="A"><h1 class="h1" id="hA" style="top:420px">Merry<br><span class="hl">Christmas.</span></h1></div>
 <div class="scene" id="W"><div class="sub" id="we" style="top:424px">We wish you</div>
-<h1 class="h1" id="h1" style="top:488px;font-size:120px"><span class="hl">warm</span> homes.</h1><h1 class="h1" id="h2" style="top:488px;font-size:120px"><span class="hl">good</span><br>company.</h1><h1 class="h1" id="h3" style="top:488px;font-size:120px">real<br><span class="hl">time off.</span></h1></div>
+<h1 class="h1" id="h1" style="top:488px;font-size:120px"><span class="hl">warm</span> homes,</h1><h1 class="h1" id="h2" style="top:488px;font-size:120px"><span class="hl">good</span><br>company,</h1><h1 class="h1" id="h3" style="top:488px;font-size:120px">real<br><span class="hl">time off.</span></h1></div>
 <div class="scene" id="F"><h1 class="h1" id="hF" style="top:420px">Merry<br><span class="hl">Christmas</span></h1><div class="sub" id="from" style="top:716px">from all of us at Calcera.</div></div>
 </div><script src="engine.js"></script><script src="art.js"></script><script>
 // "Merry Christmas" (Ed Sheeran & Elton John), about 113 BPM, clip from 0:30 -> chorus at 0.37 s
@@ -30,7 +30,7 @@ window.render=function(t){
   if(t>=T4)ART.tree(c,t,T4,TS,B);
   // words
   const ao=p(t,T1-.2,.18,'in3');set('#hA',{o:1-ao,blur:ao*8});
-  if(t>=T1-.02&&t<T4){const we=p(t,T1,.25,'outExpo')*(1-p(t,T4-.24,.16,'in3'));const dip=Math.max(p(t,T2-.2,.12,'in3')*(1-p(t,T2+.08,.2,'out3')),p(t,T3-.16,.1,'in3')*(1-p(t,T3+.12,.2,'out3')));set('#we',{o:we*(1-dip)});
+  if(t>=T1-.02&&t<T4){const we=p(t,T1,.25,'outExpo')*(1-p(t,T4-.24,.16,'in3'));const dip=Math.max(p(t,T2-.2,.12,'in3')*(1-p(t,T2+.08,.2,'out3')),p(t,T3-.16,.1,'in3')*(1-p(t,T3+.12,.2,'out3')));const wt=t<T2-.06?'We wish you':t<T3?'filled with':'and',we0=document.getElementById('we');if(we0.textContent!==wt)we0.textContent=wt;set('#we',{o:we*(1-dip)});
     [['#h1',T1,T2],['#h2',T2,T3],['#h3',T3,T4]].forEach(([id,a,b],i)=>{E.wordsIn(id,t,a+[.08,.1,.17][i],{gap:.1,dur:.18});const o=p(t,b-.2,.16,'in3');set(id,{o:t<a?0:1-o,blur:o*8})})}
   const flash=p(t,T2-.2,.12,'in3')*(1-p(t,T2+.06,.2,'out3'));const wl=p(t,T3-.16,.08,'in3')*(1-p(t,T3+.1,.15,'out3'));set('#logo',{o:1-Math.max(flash,wl)});
   if(t>=T4){E.wordsIn('#hF',t,T4+.1,{gap:B,dur:.3,blur:10});const k=p(t,TS+.45,.35,'outExpo');set('#from',{o:k,blur:(1-k)*8})}
