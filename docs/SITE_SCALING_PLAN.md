@@ -25,7 +25,7 @@ The four services (Websites & Apps, GTM, AI & Automation, FDE) and their 19 name
 - **One canonical host:** `https://www.calcera.global` in canonicals, `og:url`, the sitemap and JSON-LD.
 - **Generate the sitemap at build** from the route list and project data. No anchors.
 - **Breadcrumbs** (visible, plus `BreadcrumbList` JSON-LD) on every page below the home page.
-- **A shared page template** for service, industry and article pages built from the kit, so each new page passes the design gate without a one-off build.
+- **A shared page template** for service, industry and article pages built from the kit, so each new page passes the design gate without a one-off build. Built 2026-12-24 (CAL-47): `src/content/pages.ts` + `src/pages/ContentPage.tsx`; draft pages show only in dev and on preview deploys.
 
 ## Phase 1: service pages (the pages that bring enquiries)
 
