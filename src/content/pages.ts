@@ -14,6 +14,7 @@ import { PILLARS } from "@/components/site/pillars";
 import type { Board } from "@/components/site/PipelineBoard";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import diamondCover from "@/assets/work/diamond-dreams.webp";
+import tcwCover from "@/assets/work/tcw.webp";
 
 export type PageKind = "service" | "industry";
 /** a diagram spec for the kit's diagram.js (public/assets/diagrams): any layout it draws (hub, lanes, timeline, ...), with real
@@ -40,6 +41,8 @@ export type ContentPage = {
   heroProject?: string;
   /** a screen of its own for the hero, when the hero project's cover is the proof section's picture (no picture twice on a page) */
   heroShot?: { src: string; w: number; h: number; url?: string; alt: string };
+  /** the hero's picture as a running board, where every screenshot of the work is already the proof section's */
+  heroBoard?: Board;
   /** what an engagement includes: its head beside the thing it delivers, at work (a pipeline board), then the items. Two screens */
   included: { h2: string; lead: string; board: Board; items: { title: string; line: string; icon: string }[] };
   how: {
@@ -487,6 +490,696 @@ export const CONTENT_PAGES: ContentPage[] = [
         { q: "What kind of engineering work fits?", a: "Joining up the tools you already use, internal tools and dashboards for your team, and AI agents and workflows that run inside your systems." },
         { q: "What happens when the engineering engagement ends?", a: "We write down how everything works and train your team on it. If you want, we keep running what we built." },
         { q: "How does an engineering engagement start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "websites-that-convert",
+    status: "live",
+    pillar: "websites",
+    level: "offering",
+    name: "Websites That Convert",
+    title: "Websites that convert visitors into enquiries | Calcera",
+    description:
+      "Websites built around one action: a quote request, a WhatsApp enquiry or a trade enquiry. Content strategy first, then a fast, search-ready build. By Calcera Global.",
+    hero: {
+      h1: "Websites that convert visitors into enquiries",
+      lead: "We design each page in Figma around the one action your buyers take, a quote, a WhatsApp message or a trade enquiry, then build it fast.",
+    },
+    heroShot: { src: tcwCover, w: 1200, h: 750, alt: "Our website proposal for TCW The Car Wash: every service page opens WhatsApp with a pre-written message" },
+    included: {
+      h2: "What a website that converts includes",
+      lead: "Every page has one job, and every job ends in an enquiry your team can act on.",
+      items: [
+        { icon: "google-docs", title: "One action per website page", line: "Each page is planned around the one step a visitor should take next." },
+        { icon: "whatsapp-icon", title: "Enquiries that arrive ready", line: "Forms and messages ask for the service, quantity and deadline, so a reply can be priced." },
+        { icon: "google-search-console", title: "Website pages buyers find", line: "A page for each search intent, with clean URLs and structured data." },
+        { icon: "figma", title: "A website in your own brand", line: "A visual system grown from your own materials, from the logo to the business card." },
+        { icon: "react", title: "Fast websites on a phone", line: "Built for the phone first, where most visitors arrive from search and social." },
+        { icon: "google-sheets", title: "Separate paths for each visitor", line: "Trade buyers, franchisees and customers each get their own route to enquire." },
+      ],
+      board: {
+        label: "The enquiry path we planned for TCW The Car Wash: a visitor lands on a service page, picks the service, WhatsApp opens with a pre-written message, and the team replies knowing the job",
+        repo: "the-car-wash", ref: "enquiry", run: "Planned", total: "Phase 1", agent: "Website enquiry", sha: "WhatsApp first",
+        steps: [
+          { step: "land", name: "Service page", icon: "chrome", cmd: "from search or Instagram", state: "done", time: "Done" },
+          { step: "pick", name: "Pick a service", icon: "react", cmd: "wash to repairs", state: "done", time: "Done" },
+          { step: "open", name: "WhatsApp opens", icon: "whatsapp-icon", cmd: "message pre-written", state: "run", time: "Working", end: "Done" },
+          { step: "reply", name: "Team replies", icon: "google-gmail", cmd: "knowing the job", state: "wait", end: "Sent" },
+        ],
+        log: [
+          ["land", "<b>$</b>visitor lands on a service page"],
+          ["pick", "<b>$</b>service picked"],
+          ["open", "<b>$</b>WhatsApp opened with the service named", true],
+          ["open", "branch and job in the message", true],
+          ["reply", "<b>$</b>team replies with a price"],
+        ],
+      },
+    },
+    how: {
+      h2: "How a website that converts is built",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Find the website's one action", line: "We review your site and social pages, then agree the one action each kind of visitor should take." },
+        { name: "Design each website page", line: "A homepage direction and a page plan at phone and desktop sizes, before anything is built." },
+        { name: "Build and measure the website", line: "We build it search-ready, then watch where enquiries come from and change what does not convert." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools a website that converts uses: Google Meet and Google Docs to plan it, Figma to design it, React to build it, WhatsApp and Gmail for the enquiries.",
+        center: { label: "Your website", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Figma", icon: "figma" },
+          { label: "React", icon: "react" },
+          { label: "WhatsApp", icon: "whatsapp-icon" },
+          { label: "Gmail", icon: "google-gmail" },
+        ],
+      },
+    },
+    proof: {
+      h2: "Websites that convert, in our portfolio",
+      lead: "Salcatel Printers needed buyers searching for print and packaging to find it and ask for a quote. We built the MVP of its website around that one action.",
+      projects: [
+        {
+          id: "salcatel-printers",
+          line: "A website that turns procurement searches into quote requests.",
+          did: [
+            "Gave each of six capabilities its own page",
+            "Laid out machines and quality checks the way a buyer checks a supplier",
+            "Built one quote form for service, quantity and deadline",
+            "Mapped every page to a search buyers make",
+          ],
+        },
+        { id: "diamond-dreams", title: "Diamond Dreams website mockup", line: "Separate enquiry paths for wholesale buyers, franchisees and showroom customers." },
+      ],
+    },
+    engage: { h2: "Ways to buy a website that converts", lead: "Most are a fixed project in stages. If you want us to keep improving it, we can build it, then run it.", first: "project" },
+    faq: {
+      h2: "Questions about websites that convert",
+      items: [
+        { q: "What makes a website convert?", a: "One clear action per page, an enquiry that asks for what your team needs to reply, and pages buyers can find in search. We plan all three before the design starts." },
+        { q: "Which enquiry does the website end in?", a: "Whichever your buyers use: a quote form, a WhatsApp message with the service already named, or a trade enquiry that asks for company and country." },
+        { q: "Can you redesign our current website?", a: "Yes. We start by reviewing the site and your social pages, then propose what to keep, what to change and the stages to do it in." },
+        { q: "How do we know the website is converting?", a: "We look at where enquiries come from once it is live, and change the pages that do not lead to one." },
+        { q: "How does a website project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "web-app-development",
+    status: "live",
+    pillar: "websites",
+    level: "offering",
+    name: "Web App Development",
+    title: "Web app development: dashboards and admins | Calcera Global",
+    description:
+      "Web apps your team uses every day: reporting dashboards, admins for products, stock and orders, and internal tools. Prototyped first, then built by Calcera Global.",
+    hero: {
+      h1: "Web app development for the work your team does every day",
+      lead: "Dashboards, admins and internal tools, prototyped so you can click through them first, then built in GitHub and handed over.",
+    },
+    heroShot: { src: dbrHome, w: 975, h: 1127, url: "databreachrights.com", alt: "The DataBreachRights home page; its team follows the site's reporting in a dashboard we built" },
+    included: {
+      h2: "What web app development includes",
+      lead: "A web app shaped around how your team really works, from the first clickable prototype to the handover.",
+      items: [
+        { icon: "figma", title: "A clickable web app prototype", line: "Every screen you can click through before a line of production code." },
+        { icon: "google-sheets", title: "The web app's data model", line: "Products, variants, orders or reports set out so the app can grow." },
+        { icon: "react", title: "Admin screens in the web app", line: "Orders, customers, stock and promotions managed in one place." },
+        { icon: "google-search-console", title: "Reporting dashboard development", line: "The numbers your team follows, in one dashboard instead of exports." },
+        { icon: "github-icon", title: "Web app code in your GitHub", line: "The code lives where your team can see it, tested end to end." },
+        { icon: "google-docs", title: "One web app, many brands", line: "Brand, colours and copy from one config, so the same build can carry another." },
+      ],
+      board: {
+        label: "The Sneaker Seeker admin: a product is added, its size and colour variants and stock set, an order moves from pending to delivered, then a promotion is set",
+        repo: "sneaker-seeker", ref: "admin", run: "Prototype", total: "Demo", agent: "Store admin", sha: "variant matrix",
+        steps: [
+          { step: "product", name: "Add product", icon: "react", cmd: "photos and details", state: "done", time: "Done" },
+          { step: "variants", name: "Variants", icon: "google-sheets", cmd: "size, colour, SKU, stock", state: "done", time: "Done" },
+          { step: "order", name: "Order", icon: "google-gmail", cmd: "pending to delivered", state: "run", time: "Working", end: "Done" },
+          { step: "promo", name: "Promotion", icon: "figma", cmd: "set for the drop", state: "wait", end: "Live" },
+        ],
+        log: [
+          ["product", "<b>$</b>product added"],
+          ["variants", "<b>$</b>size and colour variants set"],
+          ["variants", "stock counted per variant"],
+          ["order", "<b>$</b>order status: pending", true],
+          ["order", "order status: delivered", true],
+          ["promo", "<b>$</b>promotion scheduled"],
+        ],
+      },
+    },
+    how: {
+      h2: "How a web app development project runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Map the work the web app does", line: "A call to walk through the work as it is done today, then a written scope of the screens and data." },
+        { name: "Prototype the web app", line: "You click through the whole app before we commit to the build, and we scope the smallest version that works." },
+        { name: "Build and hand over the web app", line: "We build it in your GitHub against your real data, test it end to end and train your team." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools a web app project uses: Google Meet and Google Docs to scope it, Figma to prototype it, React and GitHub to build it, Vercel to run it.",
+        center: { label: "Your web app", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Figma", icon: "figma" },
+          { label: "React", icon: "react" },
+          { label: "GitHub", icon: "github-icon" },
+          { label: "Vercel", icon: "vercel-icon" },
+        ],
+      },
+    },
+    proof: {
+      h2: "Web apps in our portfolio",
+      lead: "DataBreachRights is a legal-help site for people hit by data breaches. Beside the site, we built the dashboard its team uses to follow the reporting.",
+      projects: [
+        {
+          id: "databreachrights-news-engine",
+          line: "A reporting dashboard beside the site and its publishing pipeline.",
+          did: [
+            "Built the reporting dashboard the team uses",
+            "Look after the WordPress site and its theme",
+            "Connected the dashboard to the content pipeline",
+            "Keep both running as the team's needs change",
+          ],
+        },
+        { id: "sneaker-seeker", title: "Sneaker Seeker web app admin", line: "Products, variants, stock, orders and promotions in one admin." },
+      ],
+    },
+    engage: { h2: "Ways to buy web app development", lead: "Most web apps are a fixed project in stages. One you want us to keep extending can be built, then run by us.", first: "project" },
+    faq: {
+      h2: "Questions about web app development",
+      items: [
+        { q: "What kind of web app do you build?", a: "Apps a team uses every day: reporting dashboards, admins for products, stock and orders, and internal tools that replace spreadsheets." },
+        { q: "Can we try the web app before it is built?", a: "Yes. We prototype every screen so you can click through the whole app, then scope the smallest version that does the job." },
+        { q: "Where does the web app's code live?", a: "In your own GitHub, so your team can see it, and it stays yours when the project ends." },
+        { q: "Can the web app connect to our other tools?", a: "Yes. It joins the tools you already use through their own APIs, so data does not have to be copied by hand." },
+        { q: "How does a web app project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "ecommerce-development",
+    status: "live",
+    pillar: "websites",
+    level: "offering",
+    name: "E-Commerce Development",
+    title: "E-commerce development: stores and admins | Calcera Global",
+    description:
+      "E-commerce development: a storefront with cart and checkout, and the admin to run it, from size and colour variants to order status. By Calcera Global.",
+    hero: {
+      h1: "E-commerce development: a shop and the admin to run it",
+      lead: "A phone-first storefront with cart and checkout, and an admin for variants, stock and orders, prototyped first, then built on Shopify or a backend of your own.",
+    },
+    heroBoard: {
+      label: "The Sneaker Seeker storefront: a shopper browses the shop grid, opens a product, picks a size, checks out as a guest and follows the order",
+      repo: "sneaker-seeker", ref: "storefront", run: "Prototype", total: "Demo", agent: "Shop order", sha: "guest checkout",
+      steps: [
+        { step: "shop", name: "Shop grid", icon: "chrome", cmd: "filters and search", state: "done", time: "Done" },
+        { step: "product", name: "Product page", icon: "react", cmd: "size and colour", state: "done", time: "Done" },
+        { step: "cart", name: "Cart", icon: "figma", cmd: "wishlist to cart", state: "done", time: "Done" },
+        { step: "checkout", name: "Checkout", icon: "google-gmail", cmd: "guest, no account", state: "run", time: "Working", end: "Paid" },
+        { step: "status", name: "Order status", icon: "google-sheets", cmd: "pending to delivered", state: "wait", end: "Sent" },
+      ],
+      log: [
+        ["shop", "<b>$</b>shop grid filtered by size"],
+        ["product", "<b>$</b>size and colour picked"],
+        ["cart", "<b>$</b>added to cart"],
+        ["checkout", "<b>$</b>guest checkout", true],
+        ["checkout", "order placed", true],
+        ["status", "<b>$</b>order status: pending"],
+      ],
+    },
+    included: {
+      h2: "What e-commerce development includes",
+      lead: "The shop your customers see and the back office your team runs it from, built together.",
+      items: [
+        { icon: "chrome", title: "The online shop storefront", line: "Shop grid, filters, product pages, wishlist, cart and guest checkout." },
+        { icon: "google-sheets", title: "Shop variants and stock", line: "Size, colour, SKU, price and stock for every variant, without spreadsheets." },
+        { icon: "react", title: "The e-commerce back office", line: "Orders, customers, inventory and promotions in one admin." },
+        { icon: "google-gmail", title: "Customer accounts and orders", line: "Accounts and order status from pending to delivered." },
+        { icon: "github-icon", title: "An e-commerce backend", line: "The product data mapped onto a production commerce backend." },
+        { icon: "figma", title: "One shop build, many brands", line: "Brand, colours and copy from one config, so the build can carry another store." },
+      ],
+      board: {
+        label: "The Sneaker Seeker admin: a product is added, its size and colour variants and stock set, an order moves from pending to delivered, then a promotion is set",
+        repo: "sneaker-seeker", ref: "admin", run: "Prototype", total: "Demo", agent: "Store admin", sha: "variant matrix",
+        steps: [
+          { step: "product", name: "Add product", icon: "react", cmd: "photos and details", state: "done", time: "Done" },
+          { step: "variants", name: "Variants", icon: "google-sheets", cmd: "size, colour, SKU, stock", state: "done", time: "Done" },
+          { step: "order", name: "Order", icon: "google-gmail", cmd: "pending to delivered", state: "run", time: "Working", end: "Done" },
+          { step: "promo", name: "Promotion", icon: "figma", cmd: "set for the drop", state: "wait", end: "Live" },
+        ],
+        log: [
+          ["product", "<b>$</b>product added"],
+          ["variants", "<b>$</b>size and colour variants set"],
+          ["variants", "stock counted per variant"],
+          ["order", "<b>$</b>order status: pending", true],
+          ["order", "order status: delivered", true],
+          ["promo", "<b>$</b>promotion scheduled"],
+        ],
+      },
+    },
+    how: {
+      h2: "How an e-commerce development project runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Map the shop and its catalogue", line: "How you sell today, from Instagram to messages, and how your catalogue and variants are run." },
+        { name: "Prototype the shop and admin", line: "The storefront and the admin together, so you can click through the whole business before committing." },
+        { name: "Build the smallest shop that sells", line: "The version that can take, pay for and fulfil a real order, wired to a production backend." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools an e-commerce project uses: Google Meet and Google Docs to scope it, Figma to prototype it, React and GitHub to build it, Shopify as one choice of backend.",
+        center: { label: "Your shop", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Figma", icon: "figma" },
+          { label: "React", icon: "react" },
+          { label: "GitHub", icon: "github-icon" },
+          { label: "Shopify", icon: "shopify" },
+        ],
+      },
+    },
+    proof: {
+      h2: "The online shop we built for Sneaker Seeker",
+      lead: "Sneaker Seeker resells premium sneakers and streetwear, and sold through Instagram and messages. We prototyped the whole business on screen.",
+      projects: [
+        {
+          id: "sneaker-seeker",
+          line: "A storefront and back office, from the product page to order status.",
+          did: [
+            "Prototyped the storefront and the admin together",
+            "Built the size and colour variant matrix the client asked for first",
+            "Scoped the smallest version that can take a real order",
+            "Mapped the product data onto a production commerce backend",
+          ],
+        },
+      ],
+    },
+    engage: { h2: "Ways to buy e-commerce development", lead: "Most shops are a fixed project in stages. One you want us to keep running and extending can be built, then run by us.", first: "project" },
+    faq: {
+      h2: "Questions about e-commerce development",
+      items: [
+        { q: "Do you build the online shop and the admin?", a: "Yes, together: the storefront your customers use and the admin your team runs the catalogue, stock and orders from." },
+        { q: "Can our shop handle many sizes and colours?", a: "Yes. Every variant has its own size, colour, SKU, price and stock, which was the first thing Sneaker Seeker asked for." },
+        { q: "Can we see the shop before it is built?", a: "Yes. We prototype the storefront and the admin so you can click through the whole business before committing." },
+        { q: "Which e-commerce backend do you use?", a: "The one that fits your catalogue and how you take payment. We map your product data onto it before the build." },
+        { q: "How does an e-commerce project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "seo",
+    status: "live",
+    pillar: "gtm",
+    level: "offering",
+    name: "SEO",
+    title: "SEO: pages, metadata and structured data | Calcera Global",
+    description:
+      "SEO built into the site: a page for each search, SEO titles, descriptions and focus keywords on every page, structured data and sitemaps. By Calcera Global.",
+    hero: {
+      h1: "SEO built into every page, from the first build",
+      lead: "A page for each search your buyers make, its SEO fields set before it goes live, and the results read in Search Console, in Chrome or on any phone.",
+    },
+    heroShot: { src: dbrHome, w: 975, h: 1127, url: "databreachrights.com", alt: "The DataBreachRights home page: every article on it goes out with its SEO title, description and focus keyword set" },
+    included: {
+      h2: "What SEO from us includes",
+      lead: "The technical groundwork and the pages on top of it, set up so every new page arrives ready for search.",
+      items: [
+        { icon: "google-search-console", title: "An SEO page for each search", line: "Pages mapped to the searches your buyers really make, one intent each." },
+        { icon: "wordpress", title: "SEO fields on every page", line: "SEO title, description and focus keyword set before a page goes live." },
+        { icon: "google-docs", title: "Structured data for search", line: "Organisation, service, FAQ and breadcrumb markup that search engines read." },
+        { icon: "chrome", title: "Clean URLs and a sitemap", line: "Readable URLs, a canonical for each page and a sitemap that lists them." },
+        { icon: "claude", title: "SEO-ready articles", line: "New articles written with their source credited and their SEO fields set." },
+        { icon: "google-sheets", title: "SEO checked in Search Console", line: "We read what search engines show and change the pages that do not rank." },
+      ],
+      board: {
+        label: "An article's SEO on DataBreachRights: the article is written, its SEO title, description and focus keyword are set, a licensed image is added, then it is published",
+        repo: "databreachrights", ref: "seo", run: "Every article", total: "Daily", agent: "SEO step", sha: "no prompt",
+        steps: [
+          { step: "write", name: "Article", icon: "claude", cmd: "source credited", state: "done", time: "Done" },
+          { step: "title", name: "SEO title", icon: "google-search-console", cmd: "set", state: "done", time: "Done" },
+          { step: "desc", name: "Description", icon: "google-docs", cmd: "set", state: "done", time: "Done" },
+          { step: "keyword", name: "Focus keyword", icon: "google-sheets", cmd: "set", state: "run", time: "Working", end: "Done" },
+          { step: "publish", name: "Publish", icon: "wordpress", cmd: "with a licensed image", state: "wait", end: "Live" },
+        ],
+        log: [
+          ["write", "<b>$</b>article written, source credited"],
+          ["title", "<b>$</b>SEO title set"],
+          ["desc", "<b>$</b>meta description set"],
+          ["keyword", "<b>$</b>focus keyword set", true],
+          ["keyword", "checked before publishing", true],
+          ["publish", "<b>$</b>published with a licensed image"],
+        ],
+      },
+    },
+    how: {
+      h2: "How an SEO engagement runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Map the SEO searches", line: "The searches your buyers make, matched to the pages you have and the ones you need." },
+        { name: "Build the SEO groundwork", line: "Clean URLs, canonicals, structured data, a sitemap and SEO fields on every page." },
+        { name: "Grow the SEO pages", line: "New pages and articles go out search-ready, and we change the ones Search Console shows are not working." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools an SEO engagement uses: Google Docs to map the searches, Search Console and Chrome to check the site, WordPress and Claude for the pages and articles, Google Sheets to track them.",
+        center: { label: "Your SEO", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Search Console", icon: "google-search-console" },
+          { label: "Chrome", icon: "chrome" },
+          { label: "WordPress", icon: "wordpress" },
+          { label: "Claude", icon: "claude" },
+          { label: "Sheets", icon: "google-sheets" },
+        ],
+      },
+    },
+    proof: {
+      h2: "SEO in our portfolio",
+      lead: "DataBreachRights is a legal-help site for people hit by data breaches. Every article its pipeline publishes goes out with its SEO already set.",
+      projects: [
+        {
+          id: "databreachrights-news-engine",
+          line: "Every article published SEO-ready, with its metadata set automatically.",
+          did: [
+            "Sets the SEO title, description and focus keyword on every article",
+            "Credits each article's source, keeping the content original",
+            "Publishes each one with a licensed image",
+            "Stops anything being published twice",
+          ],
+        },
+        { id: "salcatel-printers", title: "Salcatel SEO pages", line: "A page for each print search, with structured data and a sitemap." },
+      ],
+    },
+    engage: { h2: "Ways to buy SEO", lead: "SEO works best built, then run by us, since search keeps changing. The groundwork alone can be a fixed project.", first: "run" },
+    faq: {
+      h2: "Questions about SEO",
+      items: [
+        { q: "What does SEO from you cover?", a: "The technical groundwork (URLs, canonicals, structured data, sitemaps), the SEO fields on every page, and new pages and articles built for the searches your buyers make." },
+        { q: "How long does SEO take to show?", a: "Search engines take time to find and rank new pages, so we judge the work by what Search Console shows over the following months, not in the first weeks." },
+        { q: "Can you do SEO on our current website?", a: "Yes. We check how it is set up today, fix the groundwork, then add the pages it is missing." },
+        { q: "Do you write the SEO content too?", a: "Yes. We write the pages, and for DataBreachRights a pipeline writes and publishes original articles with their SEO fields set." },
+        { q: "How does an SEO engagement start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "content-and-social",
+    status: "live",
+    pillar: "gtm",
+    level: "offering",
+    name: "Content & Social",
+    title: "Content and social media that run themselves | Calcera",
+    description:
+      "Original articles and social posts, planned, published and improved on their own, with ongoing advice on content and campaigns. As we run for DataBreachRights.",
+    hero: {
+      h1: "Content and social media that keep publishing",
+      lead: "Original articles and social posts, planned and posted on a schedule, with our advice on what to write next. We run it in Chrome, not in your inbox.",
+    },
+    heroShot: { src: dbrHome, w: 975, h: 1127, url: "databreachrights.com", alt: "The DataBreachRights home page: its latest breach alerts, each an original article with social posts planned from it" },
+    included: {
+      h2: "What content and social from us includes",
+      lead: "Content written, published and shared on a schedule, without a person at the keyboard for every post.",
+      items: [
+        { icon: "claude", title: "Original content, sources credited", line: "Each article written fresh from its sources, with the source named." },
+        { icon: "wordpress", title: "Content published on a schedule", line: "New articles go out on a recurring schedule, with no manual step." },
+        { icon: "linkedin-icon", title: "Social posts planned and posted", line: "Posts planned from what you publish, then posted on their own." },
+        { icon: "google-sheets", title: "Social posts that improve", line: "The next posts adjusted from how the last ones did." },
+        { icon: "google-meet", title: "Content and campaign ideas", line: "Ongoing advice on what to write and which campaigns to run." },
+        { icon: "chrome", title: "Content with licensed images", line: "Every article goes out with an image it is licensed to use." },
+      ],
+      board: {
+        label: "The DataBreachRights social run: an article is published, its SEO fields are set, Claude plans the post, it goes out on LinkedIn, then the next posts are adjusted",
+        repo: "databreachrights", ref: "social", run: "Every day", total: "Daily", agent: "Social agent", sha: "no prompt",
+        steps: [
+          { step: "article", name: "New article", icon: "wordpress", cmd: "published", state: "done", time: "Done" },
+          { step: "seo", name: "SEO fields", icon: "google-search-console", cmd: "title, description, keyword", state: "done", time: "Done" },
+          { step: "plan", name: "Plan the post", icon: "claude", cmd: "from the article", state: "done", time: "Done" },
+          { step: "post", name: "Post", icon: "linkedin-icon", cmd: "on schedule", state: "run", time: "Working", end: "Sent" },
+          { step: "tune", name: "Improve", icon: "google-sheets", cmd: "next posts adjusted", state: "wait", end: "Done" },
+        ],
+        log: [
+          ["article", "<b>$</b>new article published"],
+          ["seo", "<b>$</b>SEO title, description and focus keyword set"],
+          ["plan", "<b>$</b>social post planned from the article"],
+          ["post", "<b>$</b>post queued for its slot", true],
+          ["post", "posted", true],
+          ["tune", "<b>$</b>next posts adjusted"],
+        ],
+      },
+    },
+    how: {
+      h2: "How a content and social engagement runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Set the content and voice", line: "What you write about, for whom and how you sound, written down before the first post." },
+        { name: "Build the content pipeline", line: "Sources, writing, publishing and posting joined into one run you can see each step of." },
+        { name: "Run the social posts", line: "It publishes and posts on a schedule. We watch it, and advise on campaigns as we go." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools a content and social engagement uses: Google Meet and Google Docs to plan it, Claude to write, WordPress to publish, LinkedIn to post and Google Sheets to track it.",
+        center: { label: "Your content", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Claude", icon: "claude" },
+          { label: "WordPress", icon: "wordpress" },
+          { label: "LinkedIn", icon: "linkedin-icon" },
+          { label: "Sheets", icon: "google-sheets" },
+        ],
+      },
+    },
+    proof: {
+      h2: "The content and social behind DataBreachRights",
+      lead: "DataBreachRights is a legal-help site for people hit by data breaches. Its articles and social posts are written, published and posted by a pipeline we run.",
+      projects: [
+        {
+          id: "databreachrights-news-engine",
+          line: "Original articles every day, and social posts that run themselves.",
+          did: [
+            "Turns breach news into original articles, sources credited",
+            "Publishes them on a recurring schedule, with no manual step",
+            "Plans, posts and improves its social posts on its own",
+            "Comes with ongoing advice on content and campaigns",
+          ],
+        },
+      ],
+    },
+    engage: { h2: "Ways to buy content and social", lead: "Content and social are built, then run by us. A content plan on its own can be a fixed project.", first: "run" },
+    faq: {
+      h2: "Questions about content and social",
+      items: [
+        { q: "Is the content original?", a: "Yes. Each article is written fresh from its sources, and names the source it came from." },
+        { q: "Who approves the content before it goes out?", a: "You decide. A pipeline can publish on its own, as it does for DataBreachRights, or hold each piece for your approval first." },
+        { q: "Which social platforms do you post to?", a: "The ones your buyers use. For DataBreachRights the posts are planned from each article and go out on their own." },
+        { q: "Do you also advise on content and campaigns?", a: "Yes. Ongoing advice on what to write and which campaigns to run comes with the work." },
+        { q: "How does a content and social engagement start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "ai-agents",
+    status: "live",
+    pillar: "ai",
+    level: "offering",
+    name: "AI Agents",
+    title: "Always-on AI agents for repeat work | Calcera Global",
+    description:
+      "Always-on AI agents built on Claude and n8n that read, write, decide and reply in the background, with a run log you can check. Built and run by Calcera Global.",
+    hero: {
+      h1: "AI agents that work in the background, every day",
+      lead: "Agents on Claude and n8n that read, write, decide and reply by rules in plain words, with a log of every run you can check.",
+    },
+    heroShot: { src: dbrHome, w: 975, h: 1127, url: "databreachrights.com", alt: "The DataBreachRights home page: its breach alerts are found, written and published by an agent we run" },
+    included: {
+      h2: "What an AI agent from us includes",
+      lead: "An agent with one job, rules you can read and a record of everything it did.",
+      items: [
+        { icon: "claude", title: "The AI agent's rules", line: "What the agent reads, writes and decides, set out in plain words you can change." },
+        { icon: "chrome", title: "AI agents that watch sources", line: "News, inboxes or forms checked on a schedule, so nothing waits for a person." },
+        { icon: "n8n", title: "The agent's workflow", line: "The steps around the AI, from the trigger to the last action, in n8n." },
+        { icon: "google-sheets", title: "An AI agent run log", line: "What came in, what the agent did and what went out, for every run." },
+        { icon: "google-docs", title: "AI agents that credit sources", line: "Anything the agent writes names where it came from." },
+        { icon: "google-gmail", title: "AI agents that reply and report", line: "Replies, posts and reports sent from the tools you already use." },
+      ],
+      board: {
+        label: "The DataBreachRights pipeline at work: breach news comes in, Claude writes an original article, its SEO fields are set, WordPress publishes it, then a social post goes out",
+        repo: "databreachrights", ref: "news-engine", run: "Every day", total: "Daily", agent: "Breach news agent", sha: "no prompt",
+        steps: [
+          { step: "find", name: "Breach news", icon: "chrome", cmd: "several news sources", state: "done", time: "Done" },
+          { step: "write", name: "Write article", icon: "claude", cmd: "original, source credited", state: "done", time: "Done" },
+          { step: "seo", name: "SEO fields", icon: "google-search-console", cmd: "title and description", state: "done", time: "Done" },
+          { step: "publish", name: "Publish", icon: "wordpress", cmd: "with a licensed image", state: "run", time: "Working", end: "Done" },
+          { step: "post", name: "Social post", icon: "linkedin-icon", cmd: "planned and posted", state: "wait", end: "Sent" },
+        ],
+        log: [
+          ["find", "<b>$</b>new breach report found"],
+          ["find", "checked against the ledger: not yet published"],
+          ["write", "<b>$</b>original article written, source credited"],
+          ["seo", "<b>$</b>SEO title and description set"],
+          ["publish", "<b>$</b>published with a licensed image", true],
+          ["publish", "added to the ledger", true],
+          ["post", "<b>$</b>social post queued"],
+        ],
+      },
+    },
+    how: {
+      h2: "How an AI agent project runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Write down the agent's job", line: "A call to map the work as it is done today, then the agent's rules and the outcome in writing." },
+        { name: "Build the AI agent", line: "We build it against your real data and show you each run before it goes live." },
+        { name: "Run the AI agent", line: "It runs on a schedule or a trigger. We watch the run log and change it when your work changes." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools an AI agent project uses: Google Meet and Google Docs to set the agent's job, Claude and n8n to build it, Chrome for its sources and Google Sheets for its run log.",
+        center: { label: "Your agent", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Claude", icon: "claude" },
+          { label: "n8n", icon: "n8n" },
+          { label: "Chrome", icon: "chrome" },
+          { label: "Sheets", icon: "google-sheets" },
+        ],
+      },
+    },
+    proof: {
+      h2: "The AI agent behind DataBreachRights",
+      lead: "DataBreachRights is a legal-help site for people hit by data breaches. An agent we built finds breach news, writes it up and publishes it every day.",
+      projects: [
+        {
+          id: "databreachrights-news-engine",
+          line: "Breach news found, written up and published every day by an agent.",
+          did: [
+            "Watches several news sources for new breach reports",
+            "Writes each as an original article with Claude, its source credited",
+            "Publishes it with its SEO fields and a licensed image",
+            "Logs every run, so nothing goes out twice",
+          ],
+        },
+      ],
+    },
+    engage: { h2: "Ways to buy an AI agent", lead: "Agents are built, then run by us, since an agent needs watching. One inside your own systems can come with embedded engineers.", first: "run" },
+    faq: {
+      h2: "Questions about AI agents",
+      items: [
+        { q: "What can an AI agent do for us?", a: "Work that follows the same steps each time: watching sources or inboxes, writing from them, deciding by your rules, publishing, replying and reporting." },
+        { q: "Which AI do your agents use?", a: "Claude for the steps that read, write and decide, inside n8n workflows joined to the tools you already use." },
+        { q: "How do we check what the AI agent did?", a: "Every run is logged: what came in, what the agent did and what went out, so any result can be checked." },
+        { q: "What if the AI agent gets something wrong?", a: "Its rules are in plain words, so we change them. Where a mistake would cost you, the agent holds its work for a person to approve." },
+        { q: "How does an AI agent project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "service",
+    slug: "workflow-automation",
+    status: "live",
+    pillar: "ai",
+    level: "offering",
+    name: "Workflow Automation",
+    title: "Workflow automation with n8n | Calcera Global",
+    description:
+      "n8n workflows that join your tools and run the repeat steps on a schedule or a trigger, with retries and a ledger so nothing goes out twice. By Calcera Global.",
+    hero: {
+      h1: "Workflow automation with n8n",
+      lead: "n8n workflows that join Gmail, Google Sheets, Slack and your CMS, run on a schedule, and retry on their own when a step fails.",
+    },
+    heroShot: { src: dbrHome, w: 975, h: 1127, url: "databreachrights.com", alt: "The DataBreachRights home page, kept current by n8n workflows we built and run" },
+    included: {
+      h2: "What workflow automation from us includes",
+      lead: "One workflow for each outcome, laid out step by step so your team can read it, and built to keep going when a step fails. It runs on your schedule or trigger, in your own tools.",
+      items: [
+        { icon: "n8n", title: "The n8n workflow", line: "Every step from the trigger to the last action, in a form your team can read." },
+        { icon: "google-calendar", title: "Workflow schedules and triggers", line: "Runs on a schedule, a new email, a form or a row in a sheet." },
+        { icon: "google-gmail", title: "Workflow connections to your tools", line: "Gmail, Google Sheets, your CMS and messaging apps, joined through their own APIs." },
+        { icon: "google-sheets", title: "A workflow send ledger", line: "A record of what has gone out, so nothing is sent or published twice." },
+        { icon: "github-icon", title: "Workflow retries on failure", line: "A failed run tries again on the next cycle instead of needing a clean-up." },
+        { icon: "claude", title: "AI steps in the workflow", line: "Claude reads, writes or decides where a person used to, only where it is needed." },
+      ],
+      board: {
+        label: "An n8n workflow run for DataBreachRights: the schedule starts it, sources are read, the ledger is checked, Claude writes, WordPress publishes, and a failed step retries on the next cycle",
+        repo: "databreachrights", ref: "workflow", run: "On schedule", total: "Daily", agent: "n8n workflow", sha: "retry on fail",
+        steps: [
+          { step: "start", name: "Schedule", icon: "google-calendar", cmd: "recurring", state: "done", time: "Done" },
+          { step: "read", name: "Read sources", icon: "rss", cmd: "several news feeds", state: "done", time: "Done" },
+          { step: "ledger", name: "Check ledger", icon: "google-sheets", cmd: "not yet published", state: "done", time: "Done" },
+          { step: "write", name: "Write", icon: "claude", cmd: "original article", state: "run", time: "Working", end: "Done" },
+          { step: "publish", name: "Publish", icon: "wordpress", cmd: "then add to ledger", state: "wait", end: "Live" },
+        ],
+        log: [
+          ["start", "<b>$</b>scheduled run started"],
+          ["read", "<b>$</b>news feeds read"],
+          ["ledger", "<b>$</b>ledger checked: new item"],
+          ["write", "<b>$</b>article written", true],
+          ["publish", "<b>$</b>published, added to the ledger"],
+          ["publish", "a failed step retries next cycle"],
+        ],
+      },
+    },
+    how: {
+      h2: "How a workflow automation project runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Map the workflow as it is", line: "A call to walk through the steps as your team does them today, then the workflow in writing." },
+        { name: "Build the n8n workflow", line: "We build it against your real tools and data, and show you each run before it goes live." },
+        { name: "Run the workflow", line: "It runs on its schedule or trigger. We watch it and change it when your process changes." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools a workflow automation project uses: Google Meet and Google Docs to map it, n8n to build it, Gmail, Google Sheets and Google Calendar as the tools it joins.",
+        center: { label: "Your workflow", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "n8n", icon: "n8n" },
+          { label: "Gmail", icon: "google-gmail" },
+          { label: "Sheets", icon: "google-sheets" },
+          { label: "Calendar", icon: "google-calendar" },
+        ],
+      },
+    },
+    proof: {
+      h2: "The workflow automation behind DataBreachRights",
+      lead: "DataBreachRights is a legal-help site for people hit by data breaches. Its publishing runs on n8n workflows we built, and they keep going when a step fails.",
+      projects: [
+        {
+          id: "databreachrights-news-engine",
+          line: "Publishing that runs on a schedule and heals itself when a step fails.",
+          did: [
+            "Runs on a recurring schedule, with no manual step",
+            "Checks a ledger so nothing is published twice",
+            "Retries a failed run on the next cycle",
+            "Joins news sources, Claude, WordPress and social posting",
+          ],
+        },
+      ],
+    },
+    engage: { h2: "Ways to buy workflow automation", lead: "Most workflows are built, then run by us. A single workflow you will run yourselves can be a fixed project.", first: "run" },
+    faq: {
+      h2: "Questions about workflow automation",
+      items: [
+        { q: "Why do you build workflows in n8n?", a: "Every step is laid out where your team can read it, it joins most tools through their own APIs, and it runs on a schedule or a trigger." },
+        { q: "Which tools can a workflow join?", a: "Most tools with an API: Gmail, Google Sheets and Calendar, your CMS, messaging apps and the systems your team already uses." },
+        { q: "What happens when a workflow step fails?", a: "The run tries again on the next cycle, and a ledger of what has gone out stops anything from being sent twice." },
+        { q: "Does every workflow need AI?", a: "No. Most steps are plain automation. We add Claude only where a step needs reading, writing or a decision." },
+        { q: "How does a workflow automation project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
       ],
     },
   },

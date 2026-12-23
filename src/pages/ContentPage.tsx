@@ -58,7 +58,11 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   <a className="btn btn--secondary" href="#proof">See the work behind it</a>
                 </div>
               </div>
-              {(page.heroShot || lead?.cover) && (
+              {page.heroBoard ? (
+                <div className="hero__media panel included__board content-hero__media span-6 start-7" data-ui-loop>
+                  <PipelineBoard b={page.heroBoard} />
+                </div>
+              ) : (page.heroShot || lead?.cover) && (
                 <div className="hero__media panel content-hero__media span-6 start-7">
                   {page.heroShot
                     ? <Shot src={page.heroShot.src} alt={page.heroShot.alt} w={page.heroShot.w} h={page.heroShot.h} url={page.heroShot.url} eager />
@@ -138,7 +142,12 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   )}
                   <p><a className="link" href={`/projects/${firstP.id}`}>See {firstP.title} in our portfolio</a></p>
                 </div>
-                {firstP.cover && (
+                {firstP.cover && firstP.coverIsMark && (
+                  <div className="panel shot-frame shot-frame--mark span-6 start-7">
+                    <img className="cover-mark" src={firstP.cover} alt={`The ${firstP.title} brand mark`} width={1200} height={750} loading="lazy" />
+                  </div>
+                )}
+                {firstP.cover && !firstP.coverIsMark && (
                   <div className="panel shot-frame span-6 start-7">
                     <Shot src={firstP.cover} alt={`${firstP.title}: ${first.line}`} w={1200} h={750} url={firstP.liveUrl?.replace(/^https?:\/\//, "")} />
                   </div>
