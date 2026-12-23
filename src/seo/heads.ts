@@ -5,7 +5,7 @@
   A new page adds its path here and to PAGES; the sitemap is generated from PAGES.
 */
 import { projects } from "@/data/projects";
-import { VISIBLE_PAGES, pathOf, pillarPage, pillarName, type ContentPage } from "@/content/pages";
+import { VISIBLE_PAGES, SERVICES_HUB, hubVisible, pathOf, pillarPage, pillarName, type ContentPage } from "@/content/pages";
 
 export const SITE = "https://www.calcera.global";
 export const ORG_ID = `${SITE}/#organization`;
@@ -97,9 +97,37 @@ const projectHeads: PageHead[] = projects.map((p) => {
 
 /* service and industry pages (src/content/pages.ts). A pillar sits under Services (the home page's tiles until /services
    is built); an offering under its pillar; an industry under the home page. A draft is noindex, so it stays out of the sitemap */
-const SERVICES: Crumb = { name: "Services", path: "/#services" };
+/* the Services crumb points at the /services hub once it is visible, else at the home page's #services */
+const SERVICES: Crumb = { name: "Services", path: hubVisible ? "/services" : "/#services" };
+
+const servicesHub: PageHead[] = hubVisible
+  ? [{
+      path: "/services",
+      title: SERVICES_HUB.title,
+      description: SERVICES_HUB.description,
+      crumbs: [HOME, { name: "Services", path: "/services" }],
+      noindex: SERVICES_HUB.status !== "live",
+      priority: 0.9,
+      jsonLd: [
+        {
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: SERVICES_HUB.title,
+          description: SERVICES_HUB.description,
+          url: abs("/services"),
+          publisher: { "@id": ORG_ID },
+          hasPart: VISIBLE_PAGES.filter((c) => c.kind === "service" && c.level === "pillar").map((c) => ({ "@type": "Service", name: c.name, url: abs(pathOf(c)) })),
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: SERVICES_HUB.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+        },
+      ],
+    }]
+  : [];
 const contentCrumbs = (c: ContentPage): Crumb[] => {
-  const self = { name: c.name, path: pathOf(c) };
+  const self = { name: c.crumb ?? c.name, path: pathOf(c) };
   if (c.kind === "industry") return [HOME, self];
   if (c.level === "offering" && c.pillar) {
     const pp = pillarPage(c.pillar);
@@ -144,6 +172,7 @@ export const NOT_FOUND: PageHead = {
 export const PAGES: PageHead[] = [
   home,
   about,
+  ...servicesHub,
   ...contentHeads,
   ...projectHeads,
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),

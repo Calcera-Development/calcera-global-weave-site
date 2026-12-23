@@ -145,9 +145,9 @@ graph TD
 | 3 Industries | 4–5 | 2–3 days | |
 | 4 Insights | 5, then about 2 a month | Ongoing | |
 
-## Open decisions
+## Decisions (founder, 2026-12-24)
 
-1. **Target markets:** which countries or regions we sell to (this changes copy, schema and any later location pages).
-2. **Who writes the Insights articles:** the founder, us drafting for the founder's approval, or the n8n + Claude pipeline we run for DataBreachRights.
-3. **Pricing:** whether to publish "from" prices or engagement shapes on service pages, which helps conversion and trust.
-4. **The phase 1 offering list:** whether these 9 offerings are right.
+1. **Target markets:** global, no region named. Copy and schema name no country; no location pages.
+2. **Insights articles:** we draft each one from real work; nothing goes live until the founder approves it.
+3. **Pricing:** engagement shapes only (how work is bought, such as a fixed project, a monthly retainer or an embedded engineer), never figures.
+4. **The phase 1 offering list:** all nine as listed.

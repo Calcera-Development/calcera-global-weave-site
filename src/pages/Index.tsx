@@ -4,7 +4,7 @@ import Shot from "@/components/site/Shot";
 import WorkCard from "@/components/site/WorkCard";
 import PipelineBoard, { type Board } from "@/components/site/PipelineBoard";
 import { HUB } from "@/components/site/hub";
-import { PILLARS } from "@/components/site/pillars";
+import PillarTiles from "@/components/site/PillarTiles";
 import Arrow from "@/components/site/Arrow";
 import BookForm from "@/components/site/BookForm";
 import { MAIN_ACTION } from "@/components/site/links";
@@ -167,27 +167,7 @@ const Index = () => {
               </div>
               </div>
             </div>
-            <div className="grid pillars">
-              {PILLARS.map((pl, i) => (
-                <article key={pl.id} id={pl.id} className={`pillar span-6${i === 1 || i === 2 ? " ground-inverse" : ""}`}>
-                  <div className="pillar__head">
-                    <h3 className="t-h3">{pl.name}</h3>
-                    <span className="pillar__ics" aria-hidden="true">
-                      {pl.icons.map((ic) => <img key={ic} className="ic" src={`/assets/icons/${ic}.svg`} alt="" width={28} height={28} loading="lazy" />)}
-                    </span>
-                  </div>
-                  <p className="muted">{pl.line}</p>
-                  <ul className="pillar__tags">
-                    {pl.tags.map((t) => <li key={t}>{t}</li>)}
-                  </ul>
-                  {pl.project ? (
-                    <a className="link" href={`/projects/${pl.project}`}>See {byId(pl.project).title}</a>
-                  ) : (
-                    <a className="link" href="#book">Ask about an engineer for your team</a>
-                  )}
-                </article>
-              ))}
-            </div>
+            <PillarTiles />
           </div>
         </section>
 

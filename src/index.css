@@ -360,3 +360,19 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 @media (max-width: 1023px) { .included__board { margin-top: var(--s-6); padding: var(--s-4); min-height: 0; } }
 /* a phone: the breadcrumb sits closer to the h1, so the split hero keeps to one screen */
 @media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } }
+
+/* #engage: the three ways to buy the work (src/components/site/Engagements.tsx) */
+.engage { list-style: none; padding: 0; margin-top: var(--s-6); }
+.engage .pillar { align-content: start; }
+.engage .engage__fits { font-weight: 600; font-size: var(--t-small); margin-top: auto; }
+/* /services #pillars on a phone: the kit lays a .g2 .wrap out as a flex column; the tiles share what the two screens leave */
+@media (max-width: 639px) {
+  main > #pillars.g2 > .wrap > .pillars { flex: 1 0 auto; grid-auto-rows: 1fr; }
+}
+/* #proof with project cards (.g2) on a phone: the lead project's big screenshot goes, the cards below carry screenshots of
+   their own, so the section stays two screens */
+@media (max-width: 639px) { #proof.g2 .shot-frame { display: none; } }
+@media (max-width: 639px) {
+  main > #proof.g2 > .wrap > :is(.group, .proof-cards) { flex: 1 0 auto; min-height: auto; }
+  main > #proof.g2 > .wrap > .proof-cards { grid-auto-rows: 1fr; }
+}
