@@ -3,10 +3,13 @@ import { projects } from "@/data/projects";
 import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { trackEvent } from "@/lib/analytics";
+import { PILLARS } from "./pillars";
+import { pillarPage, industryPages, pathOf } from "@/content/pages";
 
 /*
   footer.closing: the dealt close (close-word) and the dealt footer (footer-dark) in one last screen.
-  Row 1 asks for the main action once more, word for word; row 2 is the directory and the legal row.
+  Row 1 asks for the main action once more, word for word; row 2 is the directory (services, industries once there are
+  pages for them, the studio, the portfolio, social) and the legal row, so no page depends on the header alone.
 */
 const Closing = () => (
   <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
@@ -23,22 +26,39 @@ const Closing = () => (
       </div>
       <div className="closing__links">
         <div className="grid">
-          <div className="span-4 stack-4">
+          <div className="span-3 stack-4">
             <a className="nav__logo" href={home("top")}>
               <img className="logo-tile" src={calceraLogo} alt="" width={28} height={28} />
               Calcera Global
             </a>
             <p className="footer__lede">Websites, Go-To-Market, AI and Forward Deployed Engineering.</p>
           </div>
+          <div className="span-3 footer__col">
+            <h3>Services</h3>
+            <ul>
+              {PILLARS.map((pl) => {
+                const p = pillarPage(pl.id);
+                return <li key={pl.id}><a href={p ? pathOf(p) : home(pl.id)}>{pl.name.replace(/ \(.*\)$/, "")}</a></li>;
+              })}
+            </ul>
+            {industryPages().length > 0 && (
+              <>
+                <h3>Industries</h3>
+                <ul>
+                  {industryPages().map((p) => <li key={p.slug}><a href={pathOf(p)}>{p.name}</a></li>)}
+                </ul>
+              </>
+            )}
+          </div>
           <div className="span-2 footer__col">
             <h3>Studio</h3>
             <ul>
-              <li><a href={home("services")}>Services</a></li>
               <li><a href="/about">About</a></li>
+              <li><a href={home("work")}>Portfolio</a></li>
               <li><a href={home("book")}>Contact</a></li>
             </ul>
           </div>
-          <div className="span-4 footer__col">
+          <div className="span-2 footer__col">
             <h3>Portfolio</h3>
             <ul>
               {projects.map((p) => (

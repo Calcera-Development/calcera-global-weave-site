@@ -5,6 +5,7 @@
   A new page adds its path here and to PAGES; the sitemap is generated from PAGES.
 */
 import { projects } from "@/data/projects";
+import { VISIBLE_PAGES, pathOf, pillarPage, pillarName, type ContentPage } from "@/content/pages";
 
 export const SITE = "https://www.calcera.global";
 export const ORG_ID = `${SITE}/#organization`;
@@ -94,6 +95,44 @@ const projectHeads: PageHead[] = projects.map((p) => {
   };
 });
 
+/* service and industry pages (src/content/pages.ts). A pillar sits under Services (the home page's tiles until /services
+   is built); an offering under its pillar; an industry under the home page. A draft is noindex, so it stays out of the sitemap */
+const SERVICES: Crumb = { name: "Services", path: "/#services" };
+const contentCrumbs = (c: ContentPage): Crumb[] => {
+  const self = { name: c.name, path: pathOf(c) };
+  if (c.kind === "industry") return [HOME, self];
+  if (c.level === "offering" && c.pillar) {
+    const pp = pillarPage(c.pillar);
+    return [HOME, SERVICES, pp ? { name: pp.name, path: pathOf(pp) } : { name: pillarName(c.pillar) ?? "Services", path: `/#${c.pillar}` }, self];
+  }
+  return [HOME, SERVICES, self];
+};
+
+const contentHeads: PageHead[] = VISIBLE_PAGES.map((c) => {
+  const path = pathOf(c);
+  const lead = projects.find((p) => p.id === (c.heroProject ?? c.proof.projects[0]?.id));
+  const image = lead?.cover && !lead.coverIsMark ? { url: `${SITE}${lead.cover}`, width: 1200, height: 750, alt: `${lead.title}, a project behind ${c.name}` } : undefined;
+  return {
+    path,
+    title: c.title,
+    description: c.description,
+    image,
+    crumbs: contentCrumbs(c),
+    noindex: c.status !== "live",
+    priority: c.level === "pillar" ? 0.9 : 0.8,
+    jsonLd: [
+      c.kind === "service"
+        ? { "@context": "https://schema.org", "@type": "Service", name: c.name, serviceType: c.name, description: c.description, url: abs(path), provider: { "@id": ORG_ID } }
+        : { "@context": "https://schema.org", "@type": "WebPage", name: c.title, description: c.description, url: abs(path), publisher: { "@id": ORG_ID } },
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: c.faq.items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      },
+    ],
+  };
+});
+
 export const NOT_FOUND: PageHead = {
   path: "/404",
   title: "Page not found | Calcera Global",
@@ -105,6 +144,7 @@ export const NOT_FOUND: PageHead = {
 export const PAGES: PageHead[] = [
   home,
   about,
+  ...contentHeads,
   ...projectHeads,
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
   legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),

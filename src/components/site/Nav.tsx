@@ -4,12 +4,15 @@ import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
 import { trackEvent } from "@/lib/analytics";
+import { pillarPage, offeringsOf, industryPages, pathOf } from "@/content/pages";
 
 /*
   nav-mega, set as a floating rounded bar on a laptop (the client asked for a header like surge.global's):
-  the logo, three words, the main action. "Services" opens the four pillars, each with its icons;
-  "Portfolio" opens two link columns and one picture card. system.js adds the phone sheet, Escape and aria-expanded.
+  the logo, three words, the main action. "Services" opens the four pillars, each with its icons, linked to its own page
+  once it has one (src/content/pages.ts) and listing its offering pages under it; "Industries" appears once an industry
+  page exists; "Portfolio" opens two link columns and one picture card. system.js adds the phone sheet, Escape and aria-expanded.
 */
+const pillarHref = (id: string) => { const p = pillarPage(id); return p ? pathOf(p) : home(id); };
 const byId = (id: string) => projects.find((p) => p.id === id)!;
 const LIVE = [
   { id: "databreachrights-news-engine", name: "DataBreachRights", line: "Breach news, published daily" },
@@ -40,15 +43,25 @@ const Nav = () => (
           </a>
           <div className="nav__menu">
             <div className="wrap grid">
-              {PILLARS.map((pl) => (
-                <a key={pl.id} className="menu-pillar span-3" href={home(pl.id)}>
-                  <span className="menu-pillar__ics" aria-hidden="true">
-                    {pl.icons.slice(0, 3).map((ic) => <img key={ic} src={`/assets/icons/${ic}.svg`} alt="" width={20} height={20} loading="lazy" />)}
-                  </span>
-                  <span className="menu-pillar__name">{pl.name}</span>
-                  <span className="menu-pillar__line">{pl.short}</span>
-                </a>
-              ))}
+              {PILLARS.map((pl) => {
+                const offers = offeringsOf(pl.id);
+                return (
+                  <div key={pl.id} className="menu-group span-3">
+                    <a className="menu-pillar" href={pillarHref(pl.id)}>
+                      <span className="menu-pillar__ics" aria-hidden="true">
+                        {pl.icons.slice(0, 3).map((ic) => <img key={ic} src={`/assets/icons/${ic}.svg`} alt="" width={20} height={20} loading="lazy" />)}
+                      </span>
+                      <span className="menu-pillar__name">{pl.name}</span>
+                      <span className="menu-pillar__line">{pl.short}</span>
+                    </a>
+                    {offers.length > 0 && (
+                      <ul className="menu-offers">
+                        {offers.map((o) => <li key={o.slug}><a href={pathOf(o)}>{o.name}</a></li>)}
+                      </ul>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
@@ -79,6 +92,22 @@ const Nav = () => (
             </div>
           </div>
         </div>
+        {industryPages().length > 0 && (
+          <div className="nav__item">
+            <a className="nav__link" href={pathOf(industryPages()[0])}>
+              Industries{" "}
+              <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+            </a>
+            <div className="nav__menu">
+              <div className="wrap grid">
+                <div className="menu-col span-3">
+                  <p className="t-label">Industries we work in</p>
+                  {industryPages().map((p) => <a key={p.slug} href={pathOf(p)}>{p.name}</a>)}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
         <div className="nav__item"><a className="nav__link" href="/about">About</a></div>
       </nav>
       <div className="nav__actions">

@@ -3,8 +3,13 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import tailwindcss from "@tailwindcss/vite";
 
-export default defineConfig(({ isSsrBuild }) => ({
+export default defineConfig(({ command, isSsrBuild }) => ({
   base: "/",
+
+  // draft service and industry pages (src/content/pages.ts) build in `vite dev` and on Vercel preview deploys only, never for www
+  define: {
+    __SHOW_DRAFTS__: JSON.stringify(command === "serve" || process.env.VERCEL_ENV === "preview" || process.env.SHOW_DRAFTS === "1"),
+  },
 
   server: {
     host: "localhost",
