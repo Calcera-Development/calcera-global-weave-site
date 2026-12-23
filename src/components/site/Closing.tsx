@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
-import { pillarPage, industryPages, pathOf } from "@/content/pages";
+import { pillarPage, industryPages, pathOf, hubVisible } from "@/content/pages";
 
 /*
   footer.closing: the dealt close (close-word) and the dealt footer (footer-dark) in one last screen.
@@ -35,6 +35,7 @@ const Closing = () => (
           <div className="span-3 footer__col">
             <h3>Services</h3>
             <ul>
+              {hubVisible && <li><a href="/services">All services</a></li>}
               {PILLARS.map((pl) => {
                 const p = pillarPage(pl.id);
                 return <li key={pl.id}><a href={p ? pathOf(p) : home(pl.id)}>{pl.name.replace(/ \(.*\)$/, "")}</a></li>;
