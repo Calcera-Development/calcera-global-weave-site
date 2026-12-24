@@ -1840,6 +1840,6 @@ export const pillarName = (pillarId?: string) => PILLARS.find((p) => p.id === pi
 /** a service or industry page's pipeline board, for an article: "<slug>" for its #included board, "<slug>#hero" for its hero board */
 export const boardOf = (ref: string) => {
   const [slug, part] = ref.split("#");
-  const p = [...CONTENT_PAGES, ...INDUSTRY_PAGES].find((x) => x.slug === slug);
+  const p = [...CONTENT_PAGES, ...INDUSTRY_PAGES, ...TOOL_PAGES].find((x) => x.slug === slug);
   return p ? (part === "hero" ? p.heroBoard : p.included.board) : undefined;
 };
