@@ -6,6 +6,7 @@
 */
 import { projects } from "@/data/projects";
 import { PORTFOLIO } from "@/content/portfolio";
+import { ARTICLES, INSIGHTS, visibleArticles, pathOfArticle } from "@/content/articles";
 import { VISIBLE_PAGES, SERVICES_HUB, hubVisible, pathOf, pillarPage, pillarName, type ContentPage } from "@/content/pages";
 
 export const SITE = "https://www.calcera.global";
@@ -187,6 +188,46 @@ const contentHeads: PageHead[] = VISIBLE_PAGES.map((c) => {
   };
 });
 
+/* Insights (CAL-52): the index and one head per article. A draft is noindex (left out of the sitemap); the index is
+   noindex until one article is live. */
+const INSIGHTS_CRUMB: Crumb = { name: "Insights", path: "/insights" };
+const insightsLive = ARTICLES.some((a) => a.status === "live");
+const insightsHeads: PageHead[] = visibleArticles().length
+  ? [
+      {
+        path: "/insights",
+        title: INSIGHTS.title,
+        description: INSIGHTS.description,
+        crumbs: [HOME, INSIGHTS_CRUMB],
+        noindex: !insightsLive,
+        priority: 0.7,
+        jsonLd: [{
+          "@context": "https://schema.org", "@type": "CollectionPage", name: INSIGHTS.h1, description: INSIGHTS.description, url: abs("/insights"), publisher: { "@id": ORG_ID },
+          hasPart: visibleArticles().map((a) => ({ "@type": "Article", headline: a.h1, url: abs(pathOfArticle(a)) })),
+        }],
+      },
+      ...visibleArticles().map((a): PageHead => {
+        const lead = projects.find((p) => p.id === a.projects[0]);
+        const image = lead?.cover && !lead.coverIsMark ? { url: `${SITE}${lead.cover}`, width: 1200, height: 750, alt: `${lead.title}, a project behind this article` } : undefined;
+        return {
+          path: pathOfArticle(a),
+          title: a.title,
+          description: a.description,
+          ogType: "article",
+          image,
+          crumbs: [HOME, INSIGHTS_CRUMB, { name: a.card, path: pathOfArticle(a) }],
+          noindex: a.status !== "live",
+          priority: 0.6,
+          jsonLd: [{
+            "@context": "https://schema.org", "@type": "Article", headline: a.h1, description: a.description, url: abs(pathOfArticle(a)),
+            mainEntityOfPage: abs(pathOfArticle(a)), author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
+            ...(image ? { image: image.url } : {}), about: a.topic,
+          }],
+        };
+      }),
+    ]
+  : [];
+
 export const NOT_FOUND: PageHead = {
   path: "/404",
   title: "Page not found | Calcera Global",
@@ -202,6 +243,7 @@ export const PAGES: PageHead[] = [
   ...contentHeads,
   portfolioHead,
   ...projectHeads,
+  ...insightsHeads,
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
   legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),
 ];

@@ -9,6 +9,8 @@ import About from "./pages/About";
 import ServicesHub from "./pages/ServicesHub";
 import Portfolio from "./pages/Portfolio";
 import ContentPage from "./pages/ContentPage";
+import Insights from "./pages/Insights";
+import ArticlePage from "./pages/Article";
 
 /* the routes, shared by the browser (App) and the build's prerender (entry-server.tsx). A new page also needs its head in src/seo/heads.ts */
 export const AppRoutes = () => (
@@ -24,6 +26,9 @@ export const AppRoutes = () => (
       <Route path="/services" element={<ServicesHub />} />
       <Route path="/services/:slug" element={<ContentPage kind="service" />} />
       <Route path="/industries/:slug" element={<ContentPage kind="industry" />} />
+      {/* Insights articles: one entry each in src/content/articles.ts */}
+      <Route path="/insights" element={<Insights />} />
+      <Route path="/insights/:slug" element={<ArticlePage />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}

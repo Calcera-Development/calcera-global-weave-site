@@ -10,6 +10,7 @@ import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
 import { pageAt, pathOf, type PageKind } from "@/content/pages";
+import { articlesFor, pathOfArticle } from "@/content/articles";
 import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
@@ -174,6 +175,12 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
               <h2 id="faq-h">{page.faq.h2}</h2>
               <p>Anything not covered here, ask us on the consultation call.</p>
               <p><a className="link" href={home("book")}>{MAIN_ACTION}</a></p>
+              {/* a service page lists its pillar's latest articles (CAL-52) */}
+              {page.kind === "service" && articlesFor(page.pillar).length > 0 && (
+                <ul className="facts article-links" aria-label="Articles on this service">
+                  {articlesFor(page.pillar).map((x) => <li key={x.slug}><a className="link" href={pathOfArticle(x)}>{x.card}</a></li>)}
+                </ul>
+              )}
             </div>
             <div className="faq span-6 start-7">
               {page.faq.items.map((f) => (
