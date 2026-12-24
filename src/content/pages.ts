@@ -505,7 +505,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     name: "Websites That Convert",
     title: "Websites that convert visitors into enquiries | Calcera",
     description:
-      "Websites built around one action: a quote request, a WhatsApp enquiry or a trade enquiry. Content strategy first, then a fast, search-ready build. By Calcera Global.",
+      "Websites built around one action: a quote request, a WhatsApp enquiry or a trade enquiry. Content strategy first, then a fast, search-ready build.",
     hero: {
       h1: "Websites that convert visitors into enquiries",
       lead: "We design each page in Figma around the one action your buyers take, a quote, a WhatsApp message or a trade enquiry, then build it fast.",
@@ -600,7 +600,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     name: "Web App Development",
     title: "Web app development: dashboards and admins | Calcera Global",
     description:
-      "Web apps your team uses every day: reporting dashboards, admins for products, stock and orders, and internal tools. Prototyped first, then built by Calcera Global.",
+      "Web apps your team uses every day: reporting dashboards, admins for products, stock and orders, and internal tools. Prototyped first, then built.",
     hero: {
       h1: "Web app development for the work your team does every day",
       lead: "Dashboards, admins and internal tools, prototyped so you can click through them first, then built in GitHub and handed over.",
