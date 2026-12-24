@@ -535,3 +535,7 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   #features .check-more { display: none; }
   .hero.hero--split .hero__media.hero__live.project-hero__media { min-height: 290px; }
 }
+/* /services on a phone: the Websites tile's offering chips (four, with Headless) take the pillars section past two screens */
+@media (max-width: 639px) { #pillars .pillar__tags { padding-top: 4px; } }
+/* the same on the home page's services section; the chips' type a step smaller on a phone, so a tile's four fit in two rows */
+@media (max-width: 639px) { #services .pillar__tags { padding-top: 4px; } .pillar__tags li:has(> a) { font-size: 12.5px; } .pillar__tags a { padding: 0 9px; } }
