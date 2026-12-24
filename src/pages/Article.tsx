@@ -49,6 +49,13 @@ const ArticlePage = () => {
                   <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href={a.service.path}>{a.service.name}</a>
                 </div>
+                {/* the article's sections as a contents list (laptops; a phone scrolls straight on) */}
+                <nav className="article-toc" aria-label="In this article">
+                  <p className="t-small muted">In this article</p>
+                  <ol>
+                    {a.sections.map((s, i) => <li key={s.h2}><a className="link" href={`#s${i + 1}`}>{s.h2}</a></li>)}
+                  </ol>
+                </nav>
               </div>
               {lead?.cover && (
                 <div className="hero__media panel content-hero__media span-6 start-7">
