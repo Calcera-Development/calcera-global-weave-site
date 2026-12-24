@@ -346,6 +346,126 @@ export const ARTICLES: Article[] = [
       },
     ],
   },
+  {
+    /* drafted 2026-12-24 for the founder's approval, after the headless architecture page (CAL-58) */
+    slug: "what-is-headless-architecture",
+    status: "draft",
+    pillar: "websites",
+    topic: "Websites & Apps",
+    title: "What headless architecture is, and when a site needs it | Calcera Global",
+    description: "Headless architecture explained: a front end built on its own that reads your CMS or commerce backend through its API, when it is worth it, and when it is not.",
+    h1: "What headless architecture is, and when a site needs it",
+    lead: "A headless site is two parts: a React front end on Vercel, and WordPress, Shopify or your own backend behind it, joined only by an API.",
+    card: "Headless architecture for websites, and when it pays",
+    icons: ["react", "wordpress", "shopify"],
+    service: { path: "/services/headless-architecture", name: "See Headless Architecture" },
+    projects: ["sneaker-seeker", "databreachrights-news-engine"],
+    sections: [
+      {
+        h2: "Headless architecture, defined",
+        body: [
+          "In a usual website the CMS or the shop platform does two jobs: it stores the content and it draws the pages. A headless build splits them.",
+          "The backend keeps the content, the products and the orders. A front end built on its own draws every page, and reads the backend through its API. Either side can change without the other.",
+        ],
+        points: [
+          "The backend: WordPress for content, Shopify or your own for a shop.",
+          "The front end: React, rendered on the server, deployed on Vercel.",
+          "Between them: the backend's API, and nothing else.",
+        ],
+      },
+      {
+        h2: "A headless shop, from storefront to admin",
+        body: [
+          "Sneaker Seeker resells premium sneakers and streetwear, and sold through Instagram and messages. We prototyped its storefront and its admin as one headless build, and are wiring it to a production commerce backend.",
+          "The storefront never touches the backend's own pages, so the shop can look and work the way its buyers shop.",
+        ],
+        board: "ecommerce-development#hero",
+      },
+      {
+        h2: "When a headless build is worth it",
+        body: ["A headless build costs more to set up than a theme, so it should pay for itself in one of these ways."],
+        points: [
+          "The site must be fast on a phone, page after page.",
+          "You sell many products, with sizes, colours and stock per variant.",
+          "The same content shows in more than one place: a site, an app, a feed.",
+          "Your team wants to keep its CMS or shop platform, but outgrew its themes.",
+        ],
+      },
+      {
+        h2: "When a headless build is not worth it",
+        body: [
+          "A brochure site of a few pages, edited once a month, rarely needs one. A fast, search-ready site with its facts in data files does the job for less, as the Salcatel Printers website does.",
+          "We say which one fits in the written proposal, before any build is priced.",
+        ],
+        board: "websites-and-apps",
+      },
+      {
+        h2: "Keep WordPress or Shopify behind a headless front end",
+        body: [
+          "Going headless does not mean leaving the tools your team knows. Your team keeps editing in WordPress or Shopify, and the front end reads it through the API.",
+          "DataBreachRights already works this way on the publishing side: n8n workflows write each new article to its WordPress site through the API.",
+        ],
+        board: "workflow-automation",
+      },
+    ],
+  },
+  {
+    /* drafted 2026-12-24 for the founder's approval, after the tool pages (CAL-54) */
+    slug: "choosing-a-stack-for-a-small-team",
+    status: "draft",
+    topic: "Our stack",
+    title: "Choosing a website and automation stack for a small team | Calcera Global",
+    description: "The stack we build with and why: Figma to design, React to build, WordPress for content, n8n to automate and Claude where a step needs reading or writing.",
+    h1: "Choosing a website and automation stack for a small team",
+    lead: "Five tools cover most of a small team's work: Figma, React, WordPress, n8n, and Claude where a step needs judgement.",
+    card: "Choosing a stack for a small team",
+    icons: ["figma", "n8n", "claude"],
+    service: { path: "/services", name: "See all our services" },
+    projects: ["databreachrights-news-engine", "salcatel-printers"],
+    sections: [
+      {
+        h2: "Figma, for seeing the site before it is built",
+        body: [
+          "Every site, shop and web app starts as screens in Figma: a design system in your brand, then a mockup you click through at desktop and phone sizes.",
+          "A change there costs a conversation. The same change after the build costs a developer.",
+        ],
+        board: "websites-and-apps",
+      },
+      {
+        h2: "React, for the screens your team and customers use",
+        body: [
+          "We build front ends, web apps and dashboards in React, in your GitHub, deployed on Vercel. The code stays readable for whoever works on it next.",
+          "The dashboard DataBreachRights' team uses to follow its reporting is one of them.",
+        ],
+        board: "web-app-development",
+      },
+      {
+        h2: "WordPress, for the content your team edits",
+        body: ["WordPress is where many teams already write, so we keep it where it fits, and look after the site and its theme."],
+        points: [
+          "Articles published with their SEO title, description and focus keyword set.",
+          "A licensed image and the source credited on every article.",
+          "Run headless behind a React front end when a site outgrows its theme.",
+        ],
+      },
+      {
+        h2: "n8n, for the work that repeats",
+        body: [
+          "n8n joins the tools through their APIs and runs the repeat steps on a schedule or a trigger. Every step is laid out where your team can read it.",
+          "A ledger records what has gone out, so nothing is sent twice, and a failed run retries on the next cycle.",
+        ],
+        board: "workflow-automation",
+      },
+      {
+        h2: "Claude, only where a step needs judgement",
+        body: [
+          "Most steps in a workflow are plain automation. Claude takes the few that need reading, writing or a decision: an original article from a news report, a post planned from an article.",
+          "On DataBreachRights all five tools work together, from the site to the posts that go out after each article.",
+        ],
+        board: "ai-agents",
+      },
+    ],
+  },
 ];
 
 export const visibleArticles = () => ARTICLES.filter((a) => a.status === "live" || __SHOW_DRAFTS__);
@@ -361,6 +481,7 @@ export const INSIGHTS = {
   lead: "What we have learned building and running websites, search and social, and AI agents on n8n, Claude, WordPress and Figma for our clients.",
   listH2: "Articles on our four services",
   listLead: "Each article explains one way of working and the client project it comes from, then points to the service behind it.",
-  moreH2: "Articles on Go-To-Market and engineering",
+  /** the heading of the section after the first: for two articles, then for more */
+  moreH2s: ["Articles on Go-To-Market and engineering", "Articles on Go-To-Market, engineering and our tool stack"],
   board: "ai-and-automation",
 };
