@@ -1,174 +1,190 @@
 {
   "/": {
-    "hash": "94e12fd7b5f6d35a",
+    "hash": "a84b2787b1761736",
     "date": "2026-12-24"
   },
   "/about": {
-    "hash": "c9138d20c2d967b6",
+    "hash": "71b138edb15a7bc0",
     "date": "2026-12-24"
   },
   "/compare/agency-vs-in-house": {
-    "hash": "9197c72313e8ed9c",
+    "hash": "e7343642784f3d32",
     "date": "2026-12-24"
   },
   "/compare/fde-vs-staff-augmentation": {
-    "hash": "1000183246d8a9c9",
+    "hash": "2112e443dc0afc4b",
+    "date": "2026-12-24"
+  },
+  "/industries/customer-service": {
+    "hash": "b2ca4d01e592bb03",
     "date": "2026-12-24"
   },
   "/industries/legal-services": {
-    "hash": "8fa532a877ac9b22",
+    "hash": "bc7e91524ec2a97c",
     "date": "2026-12-24"
   },
   "/industries/manufacturing-and-print": {
-    "hash": "9e6efbcedaf81a28",
+    "hash": "0b8a8f7d55cc9616",
     "date": "2026-12-24"
   },
   "/industries/retail-and-ecommerce": {
-    "hash": "0a88a6d0be463e39",
+    "hash": "4d5c349f9acb6825",
     "date": "2026-12-24"
   },
   "/insights": {
-    "hash": "208976a2fe407b82",
+    "hash": "c563a9c909d20a27",
     "date": "2026-12-24"
   },
   "/insights/ai-agents-and-n8n-automation-for-small-teams": {
-    "hash": "364ac3a83b497b14",
+    "hash": "899b97c53b49be64",
     "date": "2026-12-24"
   },
   "/insights/choosing-a-stack-for-a-small-team": {
-    "hash": "849bc4f1e482855b",
+    "hash": "8b1494b4e57299c7",
     "date": "2026-12-24"
   },
   "/insights/go-to-market-for-b2b-services": {
-    "hash": "14880204a0237f41",
+    "hash": "8356053382c21af0",
     "date": "2026-12-24"
   },
   "/insights/service-as-software": {
-    "hash": "cf30d3debd933448",
+    "hash": "9f64183387150133",
     "date": "2026-12-24"
   },
   "/insights/websites-that-convert": {
-    "hash": "46ce54fc07d26dad",
+    "hash": "23c4a44a5441c9b0",
     "date": "2026-12-24"
   },
   "/insights/what-is-forward-deployed-engineering": {
-    "hash": "7976d154fe759337",
+    "hash": "9cc226e99aa83e57",
     "date": "2026-12-24"
   },
   "/insights/what-is-headless-architecture": {
-    "hash": "eaa242ba8028bb8c",
+    "hash": "841af57c1ca7d6a9",
     "date": "2026-12-24"
   },
   "/privacy-policy": {
-    "hash": "742d981bdefcf6e5",
+    "hash": "729b54cc0dcf3872",
     "date": "2026-12-24"
   },
   "/projects": {
-    "hash": "987f433e0f6522cc",
+    "hash": "ba0e97431eab4f7f",
     "date": "2026-12-24"
   },
   "/projects/ai-comic-book": {
-    "hash": "f56706bfc65a38cd",
+    "hash": "64c8c987fef9bedd",
     "date": "2026-12-24"
   },
   "/projects/callqa-insight": {
-    "hash": "c64ad19a2d9dcac3",
+    "hash": "4f4d77f7757309b0",
     "date": "2026-12-24"
   },
   "/projects/databreachrights-news-engine": {
-    "hash": "9222194c89032218",
+    "hash": "0c9fade226357348",
     "date": "2026-12-24"
   },
   "/projects/diamond-dreams": {
-    "hash": "3cac8975312f51d9",
+    "hash": "3bf3252661743eeb",
     "date": "2026-12-24"
   },
   "/projects/salcatel-printers": {
-    "hash": "49feb2517c136998",
+    "hash": "0156387bd61dbf19",
     "date": "2026-12-24"
   },
   "/projects/sneaker-seeker": {
-    "hash": "1a374c071fb79baa",
+    "hash": "db658a8f8f769ab2",
     "date": "2026-12-24"
   },
   "/projects/the-car-wash": {
-    "hash": "4e89017ff25143f7",
+    "hash": "cb6ece0fc6c9d353",
     "date": "2026-12-24"
   },
   "/services": {
-    "hash": "d062135825b5ec27",
+    "hash": "c760e999de3abfac",
     "date": "2026-12-24"
   },
   "/services/ai-agents": {
-    "hash": "56b9e493c2ad84d0",
+    "hash": "c1d1e18a88d16bcb",
     "date": "2026-12-24"
   },
   "/services/ai-and-automation": {
-    "hash": "77733e54e7412590",
+    "hash": "351d5ce0d6c024bc",
     "date": "2026-12-24"
   },
   "/services/content-and-social": {
-    "hash": "b9eef54b92964981",
+    "hash": "73af4e7c385d160b",
     "date": "2026-12-24"
   },
   "/services/ecommerce-development": {
-    "hash": "68e67cc975bb9047",
+    "hash": "af328b6566ba7fa6",
     "date": "2026-12-24"
   },
   "/services/forward-deployed-engineering": {
-    "hash": "28bce9c03585785d",
+    "hash": "bf55b4c1466e81be",
     "date": "2026-12-24"
   },
   "/services/go-to-market": {
-    "hash": "6022b76f3586e411",
+    "hash": "e4e5be99644c1328",
     "date": "2026-12-24"
   },
   "/services/headless-architecture": {
-    "hash": "ce4137d223096735",
+    "hash": "9e1d33b528afdefd",
     "date": "2026-12-24"
   },
   "/services/seo": {
-    "hash": "3ed9e3dad43d4cbf",
+    "hash": "e6a88cb05634edc6",
     "date": "2026-12-24"
   },
   "/services/web-app-development": {
-    "hash": "9e68e5c159f128fe",
+    "hash": "6e612de336f3ddbc",
     "date": "2026-12-24"
   },
   "/services/websites-and-apps": {
-    "hash": "61c1b6c847f90009",
+    "hash": "71b234c3a2b57448",
     "date": "2026-12-24"
   },
   "/services/websites-that-convert": {
-    "hash": "3e2fac5561b8c8d8",
+    "hash": "fe9ad561e8e5681f",
     "date": "2026-12-24"
   },
   "/services/workflow-automation": {
-    "hash": "6332ec148218b573",
+    "hash": "047e75adb5a8439c",
     "date": "2026-12-24"
   },
   "/terms-of-service": {
-    "hash": "bc8af08f41d9d7ed",
+    "hash": "90e9d4d67bee310c",
     "date": "2026-12-24"
   },
   "/tools/claude": {
-    "hash": "4ab6a959018fd64e",
+    "hash": "c16746f540d02fcd",
     "date": "2026-12-24"
   },
   "/tools/figma": {
-    "hash": "9a556928b2e253fb",
+    "hash": "f0fd1033af7f9668",
     "date": "2026-12-24"
   },
   "/tools/n8n": {
-    "hash": "7b388c56617c66dc",
+    "hash": "20715bd8d45c755c",
+    "date": "2026-12-24"
+  },
+  "/tools/nextjs": {
+    "hash": "49bc89fcfacf0ce2",
     "date": "2026-12-24"
   },
   "/tools/react": {
-    "hash": "2151cbd61f055ce6",
+    "hash": "9b25d1dfd95a979a",
+    "date": "2026-12-24"
+  },
+  "/tools/stripe": {
+    "hash": "1756925e60a72ad7",
+    "date": "2026-12-24"
+  },
+  "/tools/supabase": {
+    "hash": "901adf7aabf68b7b",
     "date": "2026-12-24"
   },
   "/tools/wordpress": {
-    "hash": "d7f582324954112d",
+    "hash": "cf5459550aea4f74",
     "date": "2026-12-24"
   }
 }

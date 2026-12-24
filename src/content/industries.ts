@@ -32,6 +32,28 @@ const DBR_PIPELINE: Board = {
   ],
 };
 
+/* CallQA Insight's pipeline (CAL-40: its facts confirmed by the founder, 2026-12-24); the Supabase tool page reuses it */
+export const CALLQA_PIPELINE: Board = {
+  label: "The CallQA Insight pipeline at work: a call comes in, Whisper transcribes it, GPT-4 scores it against the call script, its sentiment is mapped, and the scores land in the managers' dashboard",
+  repo: "callqa-insight", ref: "call-scoring", run: "Every call", total: "Every call", agent: "Call QA agent", sha: "no sampling",
+  steps: [
+    { step: "ingest", name: "Call audio", icon: "ui-phone-call", cmd: "noise reduced", state: "done", time: "Done" },
+    { step: "transcribe", name: "Transcribe", icon: "openai", cmd: "Whisper v3", state: "done", time: "Done" },
+    { step: "score", name: "Score the call", icon: "openai", cmd: "GPT-4, against the script", state: "done", time: "Done" },
+    { step: "store", name: "Save the scores", icon: "supabase", cmd: "per agent, per call", state: "run", time: "Working", end: "Done" },
+    { step: "show", name: "Dashboard", icon: "react", cmd: "trends and alerts", state: "wait", end: "Shown" },
+  ],
+  log: [
+    ["ingest", "<b>$</b>new call received"],
+    ["transcribe", "<b>$</b>call transcribed"],
+    ["score", "<b>$</b>compliance and quality scored"],
+    ["score", "customer sentiment mapped across the call"],
+    ["store", "<b>$</b>scores saved to the agent's record", true],
+    ["show", "<b>$</b>dashboard updated"],
+    ["show", "compliance breach flagged to the manager"],
+  ],
+};
+
 export const INDUSTRY_PAGES: ContentPage[] = [
   {
     kind: "industry",
@@ -332,6 +354,83 @@ export const INDUSTRY_PAGES: ContentPage[] = [
         { q: "Can a retail website win wholesale buyers too?", a: "Yes. The Diamond Dreams mockup gives wholesale buyers, franchisees and shoppers separate paths, with forms that ask for company, country and enquiry type." },
         { q: "Can we see the shop before it is built?", a: "Yes. We prototype the storefront and the admin, or mock up the site, so you can click through it before committing." },
         { q: "How does a retail and e-commerce project start?", ...START },
+      ],
+    },
+  },
+  {
+    /* CAL-40 (founder confirmed CallQA Insight's figures, 2026-12-24) */
+    kind: "industry",
+    slug: "customer-service",
+    status: "live",
+    name: "Customer Service",
+    title: "AI call quality checks for customer service teams | Calcera Global",
+    description: "AI that transcribes and scores every customer service call with Whisper and GPT-4, so managers see every agent's calls, not a sample, as for CallQA Insight.",
+    hero: {
+      h1: "AI call checks for customer service teams",
+      lead: "CallQA Insight transcribes every call with Whisper and scores it with GPT-4, not the 1-2% a QA team can hear by hand.",
+    },
+    heroProject: "callqa-insight",
+    heroBoard: CALLQA_PIPELINE,
+    included: {
+      h2: "What we build for customer service teams",
+      lead: "Every call heard, scored against your own call scripts, and shown to the managers who coach the team.",
+      items: [
+        { icon: "openai", title: "Call transcription with Whisper", line: "Each call's audio cleaned of noise, then transcribed by Whisper." },
+        { icon: "openai", title: "Call scoring against your scripts", line: "GPT-4 scores every call on the compliance and quality points you set." },
+        { icon: "openai", title: "Customer sentiment across the call", line: "How the customer felt from start to finish, to show where calls go wrong." },
+        { icon: "react", title: "A call quality dashboard", line: "Each agent's scores and the team's trends, in a React dashboard." },
+        { icon: "supabase", title: "A Supabase backend for the call data", line: "The app's backend, on Supabase, behind the dashboard." },
+        { icon: "ui-phone-call", title: "Call alerts for managers", line: "A compliance breach or an urgent call flagged to a manager at once." },
+      ],
+      board: CALLQA_PIPELINE,
+    },
+    how: {
+      h2: "How a customer service AI project runs",
+      lead: HOW_LEAD,
+      steps: [
+        { name: "Scope the call checks", line: "A call to map your call scripts, what a good call looks like, and what managers need to see." },
+        { name: "Build the call scoring pipeline", line: "We build transcription, scoring and the dashboard, and show you scored calls before it goes live." },
+        { name: "Run the call checks", line: "Every call is scored as it comes in. We keep the pipeline running and tune the scoring with you." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools a customer service AI project uses: Google Meet and Google Docs to scope it, OpenAI's Whisper and GPT-4 to transcribe and score calls, Supabase to store them, React for the dashboard, GitHub for the code.",
+        center: { label: "Your call checks", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Meet", icon: "google-meet" },
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "OpenAI", icon: "openai" },
+          { label: "Supabase", icon: "supabase" },
+          { label: "React", icon: "react" },
+          { label: "GitHub", icon: "github-icon" },
+        ],
+      },
+    },
+    proof: {
+      h2: "The customer service work behind CallQA Insight",
+      lead: "CallQA Insight checks every call in a busy contact centre. We built its pipeline and dashboard.",
+      projects: [
+        {
+          id: "callqa-insight",
+          line: "Every call scored: a 95% cut in manual QA labour cost.",
+          did: [
+            "Built the Whisper transcription pipeline",
+            "Score each call with GPT-4 against its scripts",
+            "Built the managers' dashboard",
+            "Flag compliance breaches to managers",
+          ],
+        },
+      ],
+    },
+    engage: { h2: "Ways to buy customer service AI work", lead: "Most call checks are built, then run by us, so the scoring changes as your scripts do. A one-off build fits a team with its own engineers.", first: "run" },
+    faq: {
+      h2: "Questions from customer service teams",
+      items: [
+        { q: "Does it check every call or a sample?", a: "Every call. A QA team listening by hand reaches 1-2% of calls; CallQA Insight scores them all." },
+        { q: "Can it score calls against our own scripts?", a: "Yes. GPT-4 scores each call on the compliance and quality points in your call scripts, not a generic checklist." },
+        { q: "What changed for the CallQA Insight team?", a: "Manual QA labour cost fell by 95%, and average CSAT rose 12% within three months." },
+        { q: "What is the call checking built on?", a: "React for the dashboard, Python and FastAPI for the pipeline, Whisper and GPT-4 for the AI, and Supabase for the backend." },
+        { q: "How does a customer service AI project start?", ...START },
       ],
     },
   },
