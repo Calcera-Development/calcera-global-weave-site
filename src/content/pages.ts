@@ -209,12 +209,12 @@ export const CONTENT_PAGES: ContentPage[] = [
     pillar: "websites",
     level: "pillar",
     name: "Websites & Apps",
-    title: "Websites, web apps and online shops | Calcera Global",
+    title: "Websites, web apps, online shops and headless builds | Calcera Global",
     description:
-      "Websites that convert, web apps and online shops, planned content first and built search-ready, with quote, enquiry or order flows. By Calcera Global.",
+      "Websites that convert, web apps, online shops and headless builds, planned content first and built search-ready, with quote, enquiry or order flows.",
     hero: {
       h1: "Websites and web apps that win enquiries",
-      lead: "We plan the content first, design it in Figma, then build fast, search-ready websites, web apps and shops your team can edit.",
+      lead: "We plan the content first, design it in Figma, then build fast, search-ready websites, web apps, shops and headless builds your team can edit.",
     },
     heroShot: { src: diamondCover, w: 1200, h: 750, alt: "Our homepage mockup for Diamond Dreams: the jeweller's collections up front, with trade enquiry as the main action" },
     included: {
@@ -293,7 +293,7 @@ export const CONTENT_PAGES: ContentPage[] = [
     faq: {
       h2: "Questions about websites and web apps",
       items: [
-        { q: "Do you build websites, web apps and online shops?", a: "Yes. Our portfolio has a B2B website, a storefront with its own admin for products, stock and orders, and website plans for a jeweller and a car care business." },
+        { q: "Do you build websites, web apps, online shops and headless builds?", a: "Yes. Our portfolio has a B2B website, a headless storefront with its own admin for products, stock and orders, and website plans for a jeweller and a car care business." },
         { q: "What does a website project start with?", a: "A call, then a written proposal with the site map, the features, an SEO plan and the stages, each priced on its own." },
         { q: "Can we see the website before it is built?", a: "Yes. We design a mockup or a prototype you can click through at desktop and phone sizes, so you can change it before the build starts." },
         { q: "Will our team be able to edit the website?", a: "Yes. Facts and copy live in data files, so your team updates them without touching the layouts or calling a developer." },
@@ -699,7 +699,7 @@ export const CONTENT_PAGES: ContentPage[] = [
       "E-commerce development: a storefront with cart and checkout, and the admin to run it, from size and colour variants to order status. By Calcera Global.",
     hero: {
       h1: "E-commerce development: a shop and the admin to run it",
-      lead: "A phone-first storefront with cart and checkout, and an admin for variants, stock and orders, prototyped first, then built on Shopify or a backend of your own.",
+      lead: "A storefront with cart and checkout, and an admin for variants, stock and orders, prototyped first, then built headless on Shopify or your own backend.",
     },
     heroBoard: {
       label: "The Sneaker Seeker storefront: a shopper browses the shop grid, opens a product, picks a size, checks out as a guest and follows the order",
@@ -797,6 +797,90 @@ export const CONTENT_PAGES: ContentPage[] = [
         { q: "Can we see the shop before it is built?", a: "Yes. We prototype the storefront and the admin so you can click through the whole business before committing." },
         { q: "Which e-commerce backend do you use?", a: "The one that fits your catalogue and how you take payment. We map your product data onto it before the build." },
         { q: "How does an e-commerce project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    /* founder, 2026-12-24: "we do headless architecture implementation". Proof is Sneaker Seeker (headless commerce, its
+       prototype being wired to a production commerce backend) and DataBreachRights (WordPress written to through its API by n8n) */
+    kind: "service",
+    slug: "headless-architecture",
+    status: "live",
+    pillar: "websites",
+    level: "offering",
+    name: "Headless Architecture",
+    crumb: "Headless",
+    title: "Headless architecture implementation | Calcera Global",
+    description:
+      "Headless websites and shops: a fast React front end on its own, reading your CMS or commerce backend through its API, so each can change without the other.",
+    hero: {
+      h1: "Headless architecture for websites and shops",
+      lead: "We split the front end from your CMS or commerce backend: a fast React front end on Vercel, reading WordPress, Shopify or your own backend through its API.",
+    },
+    /* heroBoard and included.board: the e-commerce page's storefront and admin boards, set after CONTENT_PAGES (below svc) */
+    included: {
+      h2: "What a headless implementation from us includes",
+      lead: "The content and data model, the front end, the backend it reads, and the joins between them, each one able to change without the others.",
+      board: undefined as unknown as Board,
+      items: [
+        { icon: "google-docs", title: "A headless content and data model", line: "Every content type, product field and relation mapped before the build." },
+        { icon: "react", title: "A headless React front end", line: "Server-rendered pages, fast on a phone and readable by search engines." },
+        { icon: "wordpress", title: "A headless CMS your team edits", line: "Pages and articles in WordPress or another CMS, served to the front end by its API." },
+        { icon: "shopify", title: "A headless commerce backend", line: "Products, variants, stock and orders in Shopify or a backend of your own." },
+        { icon: "n8n", title: "Headless API integrations", line: "Forms, your CRM and your other tools joined to the backend through their APIs." },
+        { icon: "vercel-icon", title: "Headless front end deploys on Vercel", line: "Each change previewed, then deployed, without touching the backend." },
+      ],
+    },
+    how: {
+      h2: "How a headless architecture project runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Map the headless content and data model", line: "A call on what you publish and sell, then the model and the backend choice in writing." },
+        { name: "Prototype the headless front end", line: "Every screen clicked through in Figma before a line of production code." },
+        { name: "Build the headless React front end", line: "The React front end built in your GitHub and wired to the backend through its API." },
+      ],
+      diagram: {
+        layout: "hub",
+        alt: "The tools a headless architecture project uses: Google Docs to model it, Figma to prototype it, React and GitHub to build the front end, Vercel to run it, and WordPress or Shopify as the backend it reads.",
+        center: { label: "Your headless build", icon: "/assets/brand/calcera-logo.png" },
+        spokes: [
+          { label: "Google Docs", icon: "google-docs" },
+          { label: "Figma", icon: "figma" },
+          { label: "React", icon: "react" },
+          { label: "GitHub", icon: "github-icon" },
+          { label: "Vercel", icon: "vercel-icon" },
+          { label: "WordPress", icon: "wordpress" },
+          { label: "Shopify", icon: "shopify" },
+        ],
+      },
+    },
+    proof: {
+      h2: "Headless builds in our portfolio",
+      lead: "Sneaker Seeker resells premium sneakers and streetwear. We prototyped its storefront and admin as a headless build, and are wiring it to a production commerce backend.",
+      projects: [
+        {
+          id: "sneaker-seeker",
+          title: "Sneaker Seeker headless shop",
+          line: "A headless storefront and admin, from the product page to order status.",
+          did: [
+            "A storefront and admin prototyped end to end",
+            "The product data model mapped onto a headless commerce backend",
+            "Brand, colours and copy from one config",
+            "One codebase ready to carry other retailers",
+          ],
+        },
+        { id: "databreachrights-news-engine", title: "DataBreachRights WordPress pipeline", line: "WordPress written to through its API, by n8n workflows we run." },
+      ],
+    },
+    engage: { h2: "Ways to buy a headless build", lead: "A headless build is usually a fixed project in stages. A shop you want us to keep improving can be built, then run by us.", first: "project" },
+    faq: {
+      h2: "Questions about headless architecture",
+      items: [
+        { q: "What is headless architecture?", a: "The front end your visitors see is built on its own and reads your CMS or commerce backend through its API, so each can change without the other." },
+        { q: "When is a headless build worth it?", a: "When the site must be fast on phones, sell or publish at volume, or show the same content in more than one place. A simple brochure site rarely needs it." },
+        { q: "Can we keep WordPress or Shopify with a headless build?", a: "Yes. Your team keeps editing in WordPress or Shopify, and the new front end reads it through its API." },
+        { q: "Is a headless site good for SEO?", a: "It can be better: the pages are rendered on the server, load fast and keep clean URLs, structured data and a sitemap." },
+        { q: "How does a headless project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
       ],
     },
   },
@@ -1192,6 +1276,12 @@ export const CONTENT_PAGES: ContentPage[] = [
    template, with a comparison table after the hero; their boards and diagrams are the matching service page's, so every
    fact on them is one the site already states. pillar: the service pages whose FAQ column links them. */
 const svc = (slug: string) => CONTENT_PAGES.find((p) => p.slug === slug)!;
+/* the headless page shows the Sneaker Seeker storefront and admin boards, the same as the e-commerce page it sits beside */
+{
+  const hl = svc("headless-architecture");
+  hl.heroBoard = svc("ecommerce-development").heroBoard;
+  hl.included.board = svc("ecommerce-development").included.board;
+}
 export const COMPARE_PAGES: ContentPage[] = [
   {
     kind: "compare",
@@ -1507,7 +1597,7 @@ export const TOOL_PAGES: ContentPage[] = [
       board: svc("forward-deployed-engineering").included.board,
       items: [
         { icon: "react", title: "React web apps", line: "Screens built for how your team really works, not a template." },
-        { icon: "react", title: "React dashboards", line: "Reporting your team follows, beside the site or system it reads." },
+        { icon: "react", title: "Headless React front ends", line: "A React front end reading your CMS or commerce backend through its API." },
         { icon: "figma", title: "A Figma prototype before the React build", line: "Every screen clicked through before a line of production code." },
         { icon: "github-icon", title: "React code in your GitHub", line: "The code lives in your repositories, so nothing has to move to us." },
         { icon: "vercel-icon", title: "React apps deployed on Vercel", line: "Each change deployed and previewed before it goes live." },

@@ -233,7 +233,7 @@ export const INDUSTRY_PAGES: ContentPage[] = [
       "Online shops and brand websites for retail: a storefront with cart and checkout, an admin for variants and stock, and trade enquiry paths for wholesale buyers.",
     hero: {
       h1: "Online shops and websites for retail brands",
-      lead: "A storefront with cart and checkout, an admin for variants, stock and orders, built on Shopify or a backend of your own, and brand sites that win trade enquiries.",
+      lead: "A storefront with cart and checkout, an admin for variants and stock, built headless on Shopify or your own backend, and brand sites that win trade enquiries.",
     },
     heroBoard: {
       label: "The Sneaker Seeker storefront: a shopper browses the shop grid, opens a product, picks a size, checks out as a guest and follows the order",
