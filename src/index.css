@@ -506,3 +506,32 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   .compare-table tbody th, .compare-table td { width: auto; border-top: 0; padding: var(--s-1) 0; }
   .compare-table td::before { content: attr(data-col); display: block; color: var(--muted); font-weight: 400; }
 }
+
+/* a project page's hero lead: the full description on laptops, the one-line description on a phone, where the hero must end
+   inside the first screen */
+.project-lead--short { display: none; }
+@media (max-width: 639px) { .project-lead--full { display: none; } .project-lead--short { display: block; } }
+.article-check .result-card__list b { font-weight: 500; color: var(--ink); }
+#features .project-stack { margin-top: var(--s-5); }
+
+/* the footer's big wordmark: the kit sizes it by the width alone, but on a laptop the footer is one screen tall, so on a
+   1440x900 screen it ran into the brand row and the Services label under it (founder: "check footer", 2026-12-24). It is
+   capped by the height too */
+@media (min-width: 1024px) { .close__word { font-size: min(14.5vw, 216px, 16svh); } }
+/* the footer wordmark on a short laptop screen (under 820px tall) has no room in the one-screen footer: it is left out there */
+@media (min-width: 1024px) and (max-height: 819px) { .close__word { display: none; } }
+.faq-links { font-size: var(--t-small); }
+/* an offering chip is its link, the whole chip the target */
+.pillar__tags li:has(> a) { padding: 0; transition: border-color .2s, transform .2s; }
+.pillar__tags li:has(> a):hover { border-color: currentColor; transform: translateY(-2px); }
+.pillar__tags a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; padding: 6px 12px; }
+@media (max-width: 639px) { .pillar__tags a { min-height: 44px; padding: 0 14px; } }
+/* a pillar's offering list is in the menu and the pillar tiles on a phone: left out of its FAQ head there, which must stay in two screens */
+@media (max-width: 639px) { .faq-links--wide { display: none; } }
+/* a one-word project name ("DataBreachRights") is wider than a 320px screen at the h1 size */
+@media (max-width: 359px) { .project-hero__text h1 { font-size: 36px; } }
+/* a project's features card on a phone: the names only (the section must stay in one and a half screens) */
+@media (max-width: 639px) {
+  #features .check-more { display: none; }
+  .hero.hero--split .hero__media.hero__live.project-hero__media { min-height: 290px; }
+}

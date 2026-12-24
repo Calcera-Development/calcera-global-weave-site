@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
-import { pageAt, pathOf, type PageKind, comparesFor } from "@/content/pages";
+import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf } from "@/content/pages";
 import { articlesFor, pathOfArticle } from "@/content/articles";
 import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
@@ -204,11 +204,17 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
               <h2 id="faq-h">{page.faq.h2}</h2>
               <p>Anything not covered here, ask us on the consultation call.</p>
               <p><a className="link" href={home("book")}>{MAIN_ACTION}</a></p>
+              {/* links shown at every width: a pillar's offering pages, and the comparison pages for its service (CAL-53) */}
+              {page.kind === "service" && page.level === "pillar" && offeringsOf(page.pillar!).length > 0 && (
+                <p className="faq-links faq-links--wide">Services under {page.name}: {offeringsOf(page.pillar!).map((o, i) => <span key={o.slug}>{i > 0 && ", "}<a className="link" href={pathOf(o)}>{o.name}</a></span>)}</p>
+              )}
+              {page.kind === "service" && comparesFor(page.pillar).length > 0 && (
+                <p className="faq-links">Compare: {comparesFor(page.pillar).map((x, i) => <span key={x.slug}>{i > 0 && ", "}<a className="link" href={pathOf(x)}>{x.name}</a></span>)}</p>
+              )}
               {/* a service page lists its pillar's latest articles (CAL-52) */}
               {page.kind === "service" && articlesFor(page.pillar).length > 0 && (
                 <ul className="facts article-links" aria-label="Articles on this service">
                   {articlesFor(page.pillar).map((x) => <li key={x.slug}><a className="link" href={pathOfArticle(x)}>{x.card}</a></li>)}
-                  {page.level === "pillar" && comparesFor(page.pillar).map((x) => <li key={x.slug}><a className="link" href={pathOf(x)}>{x.name}</a></li>)}
                 </ul>
               )}
             </div>

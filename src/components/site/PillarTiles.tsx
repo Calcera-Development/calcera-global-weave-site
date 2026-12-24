@@ -1,5 +1,5 @@
 import { PILLARS } from "@/components/site/pillars";
-import { pillarPage, pathOf } from "@/content/pages";
+import { pillarPage, pathOf, offeringsOf } from "@/content/pages";
 import { projects } from "@/data/projects";
 
 /* The four pillar tiles, on the home page's #services and the /services hub. A tile links to its pillar's own page once
@@ -18,8 +18,11 @@ const PillarTiles = () => (
             </span>
           </div>
           <p className="muted">{pl.line}</p>
+          {/* the pillar's offering pages as links (so home and /services reach them in the page, not only the menu); its tags where it has none */}
           <ul className="pillar__tags">
-            {pl.tags.map((t) => <li key={t}>{t}</li>)}
+            {offeringsOf(pl.id).length > 0
+              ? offeringsOf(pl.id).map((o) => <li key={o.slug}><a href={pathOf(o)}>{o.name}</a></li>)
+              : pl.tags.map((t) => <li key={t}>{t}</li>)}
           </ul>
           {page ? (
             <a className="link" href={pathOf(page)}>See {page.name.replace(/ \(.*\)$/, "")}</a>
