@@ -1307,6 +1307,8 @@ export const pageAt = (kind: PageKind, slug?: string) => VISIBLE_PAGES.find((p) 
 export const pillarPage = (pillarId: string) => VISIBLE_PAGES.find((p) => p.kind === "service" && p.level === "pillar" && p.pillar === pillarId);
 export const offeringsOf = (pillarId: string) => VISIBLE_PAGES.filter((p) => p.kind === "service" && p.level === "offering" && p.pillar === pillarId);
 export const industryPages = () => VISIBLE_PAGES.filter((p) => p.kind === "industry");
+/** every live comparison page, for the footer */
+export const comparePages = () => VISIBLE_PAGES.filter((p) => p.kind === "compare");
 /** the comparison pages a service pillar's pages link to */
 export const comparesFor = (pillar?: string) => (pillar ? VISIBLE_PAGES.filter((p) => p.kind === "compare" && p.pillar === pillar) : []);
 /** the industry page a project proves, if one is live */

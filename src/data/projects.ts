@@ -29,6 +29,8 @@ export interface ProjectDetail {
     gradient: string;
     tag: string;
     technologies: string[];
+    /** the named platforms the work runs on, for the hero's "Built with" line (a platform on the first screen); the first three technologies when left out */
+    platforms?: string[];
     features: {
         title: string;
         description: string;
@@ -59,6 +61,7 @@ export const projects: ProjectDetail[] = [
         icon: Newspaper,
         gradient: "from-blue-600 to-blue-500",
         tag: "AI / Automation",
+        platforms: ["n8n", "WordPress"],
         technologies: ["Workflow automation", "Large language models", "SEO metadata", "CMS publishing", "Social media automation", "Licensed imagery"],
         features: [
             {
@@ -308,6 +311,7 @@ export const projects: ProjectDetail[] = [
         icon: PhoneCall,
         gradient: "from-blue-600 to-blue-500",
         tag: "AI / Analytics",
+        platforms: ["React", "OpenAI GPT-4", "Supabase"],
         technologies: ["React", "TypeScript", "Python (FastAPI)", "OpenAI GPT-4", "Whisper v3", "Supabase", "Tailwind CSS"],
         features: [
             {
@@ -351,11 +355,12 @@ export const projects: ProjectDetail[] = [
         title: "AI Comic Book",
         category: "AI storybook for kids",
         description: "A playful AI-powered storybook app where children become the main hero.",
-        fullDescription: "AI Comic Book is a revolutionary edutainment platform that turns every child into the protagonist of their own epic adventure. By integrating facial recognition and generative AI, the app allows parents to upload a single photo of their child, which is then magically transformed into a consistent character across a range of beautifully illustrated stories. It's not just a book; it's a personalized digital legacy that encourages reading through deep personal engagement.",
+        fullDescription: "AI Comic Book makes a child the main character of their own illustrated story. A parent uploads one photo of the child, and face matching with generative AI keeps that child the same character across every page of a range of stories, so reading becomes about them.",
         stage: "Live",
         icon: BookOpen,
         gradient: "from-blue-500 to-blue-400",
         tag: "AI / E-commerce",
+        platforms: ["Next.js", "Stable Diffusion XL", "Stripe Connect"],
         technologies: ["Next.js", "Stable Diffusion XL", "FaceSwap API", "Stripe Connect", "React Three Fiber", "Tailwind CSS"],
         features: [
             {
