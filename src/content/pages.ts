@@ -17,7 +17,7 @@ import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import diamondCover from "@/assets/work/diamond-dreams.webp";
 import tcwCover from "@/assets/work/tcw.webp";
 
-export type PageKind = "service" | "industry" | "compare";
+export type PageKind = "service" | "industry" | "compare" | "tool";
 /** a diagram spec for the kit's diagram.js (public/assets/diagrams): any layout it draws (hub, lanes, timeline, ...), with real
     icon names from public/assets/icons or "ui:<lucide name>"; layouts and presets in the tasteskill references/diagrams.md */
 export type Diagram = { layout: string; alt: string; [k: string]: unknown };
@@ -1296,10 +1296,251 @@ export const COMPARE_PAGES: ContentPage[] = [
   },
 ];
 
-/* drafts show in `vite dev` and on Vercel preview deploys only (vite.config.ts sets __SHOW_DRAFTS__) */
-export const VISIBLE_PAGES = [...CONTENT_PAGES, ...INDUSTRY_PAGES, ...COMPARE_PAGES].filter((p) => p.status === "live" || __SHOW_DRAFTS__);
+/* tool pages (site scaling plan, "later": CAL-54): only for tools we have delivered client work with, n8n and WordPress so far,
+   both from DataBreachRights. Each says what we build with the tool, what it joins, and the project that proves it; boards,
+   steps and proof reuse the service pages, so every fact on them is one the site already states. The founder asked for more
+   tools on the best stack (2026-12-24), so the set covers every tool with shipped work behind it (Claude, Figma and React too),
+   at /tools/ rather than the plan's /automation/. Shopify (offered, no project yet) and the CallQA and AI Comic Book stacks
+   (their facts wait on CAL-40) stay out. pillar: the service pages whose FAQ head links them. */
+export const TOOL_PAGES: ContentPage[] = [
+  {
+    kind: "tool",
+    slug: "n8n",
+    status: "live",
+    pillar: "ai",
+    name: "n8n development",
+    crumb: "n8n",
+    title: "n8n development: workflows built and run for you | Calcera Global",
+    description: "n8n developers who build your workflows, join them to your tools through their APIs, and keep them running with retries and a send ledger.",
+    hero: {
+      h1: "n8n development for teams with repeat work",
+      lead: "We build n8n workflows that join news feeds, Claude, Google Sheets and WordPress, then keep them running: we watch each run and fix a failed step.",
+    },
+    heroBoard: svc("workflow-automation").included.board,
+    included: {
+      h2: "What our n8n development includes",
+      lead: "The workflow, what it joins, and the running of it afterwards, so a failed step never needs your team.",
+      board: svc("ai-and-automation").included.board,
+      items: [
+        { icon: "n8n", title: "n8n workflows your team can read", line: "Every step from the trigger to the last action, laid out in n8n." },
+        { icon: "rss", title: "n8n triggers and schedules", line: "A workflow starts on a schedule, a new feed item, an email or a form." },
+        { icon: "google-sheets", title: "An n8n send ledger", line: "A record of what has gone out, so nothing is sent or published twice." },
+        { icon: "claude", title: "Claude steps inside n8n", line: "Claude reads, writes or decides only where a step needs it." },
+        { icon: "wordpress", title: "n8n to WordPress publishing", line: "Articles published with their SEO fields set and a licensed image." },
+        { icon: "github-icon", title: "n8n runs we watch and fix", line: "A failed run retries on the next cycle; we change the workflow as your work changes." },
+      ],
+    },
+    how: { ...svc("workflow-automation").how, h2: "How an n8n project runs" },
+    engage: { h2: "Three ways to buy n8n work", lead: "Most n8n workflows are built, then run by us. One you will run yourselves can be a fixed project.", first: "run" },
+    proof: { ...svc("workflow-automation").proof, h2: "The n8n workflows behind DataBreachRights" },
+    faq: {
+      h2: "Questions about n8n development",
+      items: [
+        { q: "Why n8n for workflow automation?", a: "Every step is laid out where your team can read it, it joins most tools through their own APIs, and it runs on a schedule or a trigger." },
+        { q: "Who runs the n8n workflows once they are built?", a: "We can, watching each run and fixing a failed step, or your team can after a handover." },
+        { q: "What happens when an n8n step fails?", a: "The run tries again on the next cycle, and a ledger of what has gone out stops anything being sent twice." },
+        { q: "How does an n8n project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "tool",
+    slug: "wordpress",
+    status: "live",
+    pillar: "websites",
+    name: "WordPress automation",
+    crumb: "WordPress",
+    title: "WordPress automation: publishing that runs itself | Calcera Global",
+    description: "WordPress automation that writes, sets each article's SEO fields, adds a licensed image and publishes on a schedule, with nothing published twice.",
+    hero: {
+      h1: "WordPress automation for sites that publish often",
+      lead: "Articles written, given their SEO title, description and focus keyword, and published to WordPress on a schedule by n8n, with nothing published twice.",
+    },
+    heroBoard: svc("seo").included.board,
+    included: {
+      h2: "What our WordPress automation includes",
+      lead: "The publishing pipeline and the site it publishes to, looked after together.",
+      board: svc("forward-deployed-engineering").included.board,
+      items: [
+        { icon: "wordpress", title: "Scheduled WordPress publishing", line: "New articles go live on a recurring schedule, with no manual step." },
+        { icon: "google-search-console", title: "WordPress SEO fields set", line: "Each article's SEO title, description and focus keyword, set before it goes live." },
+        { icon: "google-docs", title: "Source credit in every WordPress article", line: "Each rewritten article credits the original outlet." },
+        { icon: "google-sheets", title: "A WordPress publish ledger", line: "A record of what is live, so nothing is published twice." },
+        { icon: "n8n", title: "The n8n workflow behind WordPress", line: "Every step of the publishing laid out where your team can read it." },
+        { icon: "react", title: "The WordPress theme and dashboard", line: "We look after the theme, and built a reporting dashboard beside it." },
+      ],
+    },
+    how: {
+      h2: "How a WordPress automation project runs",
+      lead: "Three stages, each with its own written scope, so you see the result of one before paying for the next.",
+      steps: [
+        { name: "Map what you publish", line: "A call on what you publish, how often and where it comes from, then the plan in writing." },
+        { name: "Build the WordPress pipeline", line: "We build it against your WordPress site and show you each article before it goes live." },
+        { name: "Run the WordPress pipeline", line: "It publishes on its schedule. We watch it and change it when your content plan changes." },
+      ],
+      diagram: { ...svc("workflow-automation").how.diagram, alt: "The tools a WordPress automation project uses: Google Meet and Google Docs to plan it, n8n to build it, and the tools it joins.", center: { label: "Your WordPress site", icon: "/assets/icons/wordpress.svg" } },
+    },
+    engage: { h2: "Three ways to buy WordPress automation", lead: "Publishing pipelines work best built, then run by us. The site work can be a fixed project.", first: "run" },
+    proof: {
+      h2: "The WordPress automation behind DataBreachRights",
+      lead: "DataBreachRights is a legal-help site for people hit by data breaches. Its WordPress site publishes new breach coverage on a schedule, through a pipeline we built and run.",
+      projects: [
+        {
+          id: "databreachrights-news-engine",
+          line: "New articles on WordPress every day, with their SEO fields set.",
+          did: [
+            "Publishes to WordPress on a recurring schedule",
+            "Sets each article's SEO title, description and focus keyword",
+            "Credits the original outlet in every article",
+            "Checks a ledger so nothing is published twice",
+          ],
+        },
+      ],
+    },
+    faq: {
+      h2: "Questions about WordPress automation",
+      items: [
+        { q: "Can WordPress publishing run without a person?", a: "Yes. On DataBreachRights new articles are written, given their SEO fields and published on a schedule, with no manual step." },
+        { q: "Does it work with our WordPress site?", a: "It publishes through WordPress itself, so it works with your site, theme and plugins as they are." },
+        { q: "How is the same article kept from going out twice?", a: "A ledger records what is live, and every run checks it before publishing." },
+        { q: "How does a WordPress automation project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "tool",
+    slug: "claude",
+    status: "live",
+    pillar: "ai",
+    name: "Claude AI agents",
+    crumb: "Claude",
+    title: "Claude AI agents built into your workflows | Calcera Global",
+    description: "AI agents on Claude that read, write and decide inside your n8n workflows, publishing to WordPress and social, with each step watched and kept running.",
+    hero: {
+      h1: "Claude AI agents for work that repeats",
+      lead: "We put Claude where a person used to read, write or decide, inside n8n workflows that publish to WordPress and LinkedIn, and keep it running.",
+    },
+    heroBoard: svc("go-to-market").included.board,
+    included: {
+      h2: "What our Claude agent work includes",
+      lead: "Claude only at the steps that need reading, writing or a decision, inside a workflow that does the rest.",
+      board: svc("ai-agents").included.board,
+      items: [
+        { icon: "claude", title: "Claude writing steps", line: "Original articles and posts, written from the sources you choose." },
+        { icon: "claude", title: "Claude reading and deciding steps", line: "Claude sorts what comes in and decides what happens next." },
+        { icon: "n8n", title: "Claude inside n8n workflows", line: "Every step around Claude laid out in n8n, where your team can read it." },
+        { icon: "wordpress", title: "Claude to WordPress publishing", line: "Articles published with their SEO fields set and a licensed image." },
+        { icon: "linkedin-icon", title: "Claude-planned social posts", line: "Posts planned from each article, then adjusted from how they did." },
+        { icon: "google-sheets", title: "A ledger around every Claude run", line: "A record of what has gone out, so nothing is sent twice." },
+      ],
+    },
+    how: { ...svc("ai-agents").how, h2: "How a Claude agent project runs" },
+    engage: { h2: "Three ways to buy Claude agent work", lead: "Agents work best built, then run by us, so they change as your work changes.", first: "run" },
+    proof: { ...svc("ai-agents").proof, h2: "The Claude agent behind DataBreachRights" },
+    faq: {
+      h2: "Questions about Claude AI agents",
+      items: [
+        { q: "Why build agents on Claude?", a: "It reads and writes well enough to take a step a person used to do, and we use it only at those steps." },
+        { q: "Does every step of the workflow use Claude?", a: "No. Most steps are plain automation in n8n. Claude takes only the steps that need reading, writing or a decision." },
+        { q: "Who watches the agent once it runs?", a: "We do, fixing a failed step and changing it as your work changes, or your team does after a handover." },
+        { q: "How does a Claude agent project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "tool",
+    slug: "figma",
+    status: "live",
+    pillar: "websites",
+    name: "Figma web design",
+    crumb: "Figma",
+    title: "Figma web design: clickable mockups before the build | Calcera Global",
+    description: "Websites and shops designed in Figma: a design system in your brand and a clickable mockup at desktop and phone sizes, changed before any build.",
+    hero: {
+      h1: "Figma web design before any build",
+      lead: "We design each website, shop and web app in Figma first: a design system in your brand and a clickable mockup at desktop and phone sizes.",
+    },
+    heroBoard: svc("ecommerce-development").heroBoard,
+    included: {
+      h2: "What our Figma design work includes",
+      lead: "The system, the screens and the clickable flow, all settled before a line of production code.",
+      board: svc("websites-and-apps").included.board,
+      items: [
+        { icon: "figma", title: "A Figma design system", line: "Type, colour and components set down once, so every page matches." },
+        { icon: "figma", title: "A clickable Figma mockup", line: "Desktop and phone sizes in your brand, clicked through before the build." },
+        { icon: "google-docs", title: "Content before the Figma layout", line: "Who you sell to and what each page does, written before any screen." },
+        { icon: "google-meet", title: "Figma reviews on a call", line: "We walk you through the screens and change them while you watch." },
+        { icon: "react", title: "Figma to a React build", line: "The approved screens built as a fast site your team can edit." },
+        { icon: "google-search-console", title: "Figma pages mapped to searches", line: "A page for each search a buyer makes, planned in the mockup." },
+      ],
+    },
+    how: { ...svc("websites-and-apps").how, h2: "How a Figma design project runs" },
+    engage: { h2: "Three ways to buy design work", lead: "A new site or shop is usually a fixed project, with the Figma mockup as its first stage.", first: "project" },
+    proof: { ...svc("websites-and-apps").proof, h2: "Figma design for Salcatel Printers" },
+    faq: {
+      h2: "Questions about Figma web design",
+      items: [
+        { q: "Why design in Figma before building?", a: "You click through the site at desktop and phone sizes and change it before the build, when a change costs least." },
+        { q: "Do we get the Figma files?", a: "Yes. The design system and the screens are yours, in a Figma file you keep." },
+        { q: "Can you design in our existing brand?", a: "Yes. The design system grows from your own logo, colours and materials." },
+        { q: "How does a design project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "tool",
+    slug: "react",
+    status: "live",
+    pillar: "websites",
+    name: "React development",
+    crumb: "React",
+    title: "React development: web apps, dashboards and shops | Calcera Global",
+    description: "React web apps, dashboards and shop admins, prototyped in Figma first, then built in your GitHub and deployed on Vercel for your team to use.",
+    hero: {
+      h1: "React development for web apps and dashboards",
+      lead: "Web apps, dashboards and shop admins in React, prototyped in Figma first, built in your GitHub and deployed on Vercel.",
+    },
+    heroBoard: svc("web-app-development").included.board,
+    included: {
+      h2: "What our React development includes",
+      lead: "The app your team uses every day, from the clickable prototype to the deployed build.",
+      board: svc("forward-deployed-engineering").included.board,
+      items: [
+        { icon: "react", title: "React web apps", line: "Screens built for how your team really works, not a template." },
+        { icon: "react", title: "React dashboards", line: "Reporting your team follows, beside the site or system it reads." },
+        { icon: "figma", title: "A Figma prototype before the React build", line: "Every screen clicked through before a line of production code." },
+        { icon: "github-icon", title: "React code in your GitHub", line: "The code lives in your repositories, so nothing has to move to us." },
+        { icon: "vercel-icon", title: "React apps deployed on Vercel", line: "Each change deployed and previewed before it goes live." },
+        { icon: "google-docs", title: "React apps written down", line: "How each part works, kept where your team can read it." },
+      ],
+    },
+    how: {
+      ...svc("web-app-development").how,
+      h2: "How a React project runs",
+      steps: [
+        { name: "Scope the React app", line: "A call on who uses it and what they do, then the screens in writing." },
+        { name: "A Figma prototype of the React app", line: "Every screen clicked through and changed before the React build." },
+        { name: "Build the React app in your GitHub", line: "Built and deployed on Vercel, each change previewed before it goes live." },
+      ],
+    },
+    engage: { h2: "Three ways to buy React work", lead: "A new app is usually a fixed project in stages; ongoing work fits engineers in your team.", first: "project" },
+    proof: { ...svc("web-app-development").proof, h2: "React work in our portfolio" },
+    faq: {
+      h2: "Questions about React development",
+      items: [
+        { q: "Why build web apps in React?", a: "It suits screens your team uses every day, and the code stays readable for the next developer." },
+        { q: "Where does the React code live?", a: "In your GitHub, so you own it and your team sees every change." },
+        { q: "Do you prototype a React app before building it?", a: "Yes. Every screen is clicked through in Figma before the React build starts." },
+        { q: "How does a React project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+];
 
-const PREFIX: Record<PageKind, string> = { service: "/services", industry: "/industries", compare: "/compare" };
+/* drafts show in `vite dev` and on Vercel preview deploys only (vite.config.ts sets __SHOW_DRAFTS__) */
+export const VISIBLE_PAGES = [...CONTENT_PAGES, ...INDUSTRY_PAGES, ...COMPARE_PAGES, ...TOOL_PAGES].filter((p) => p.status === "live" || __SHOW_DRAFTS__);
+
+const PREFIX: Record<PageKind, string> = { service: "/services", industry: "/industries", compare: "/compare", tool: "/tools" };
 export const pathOf = (p: ContentPage) => `${PREFIX[p.kind]}/${p.slug}`;
 export const pageAt = (kind: PageKind, slug?: string) => VISIBLE_PAGES.find((p) => p.kind === kind && p.slug === slug);
 
@@ -1307,6 +1548,10 @@ export const pageAt = (kind: PageKind, slug?: string) => VISIBLE_PAGES.find((p) 
 export const pillarPage = (pillarId: string) => VISIBLE_PAGES.find((p) => p.kind === "service" && p.level === "pillar" && p.pillar === pillarId);
 export const offeringsOf = (pillarId: string) => VISIBLE_PAGES.filter((p) => p.kind === "service" && p.level === "offering" && p.pillar === pillarId);
 export const industryPages = () => VISIBLE_PAGES.filter((p) => p.kind === "industry");
+/** every live tool page, for the footer */
+export const toolPages = () => VISIBLE_PAGES.filter((p) => p.kind === "tool");
+/** the tool pages a service pillar's pages link to */
+export const toolsFor = (pillar?: string) => (pillar ? VISIBLE_PAGES.filter((p) => p.kind === "tool" && p.pillar === pillar) : []);
 /** every live comparison page, for the footer */
 export const comparePages = () => VISIBLE_PAGES.filter((p) => p.kind === "compare");
 /** the comparison pages a service pillar's pages link to */

@@ -3,7 +3,7 @@ import { projects } from "@/data/projects";
 import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
-import { pillarPage, industryPages, pathOf, hubVisible, comparePages } from "@/content/pages";
+import { pillarPage, industryPages, pathOf, hubVisible, comparePages, toolPages } from "@/content/pages";
 import { insightsVisible } from "@/content/articles";
 
 /*
@@ -64,6 +64,14 @@ const Closing = () => (
                 <h3>Compare</h3>
                 <ul>
                   {comparePages().map((p) => <li key={p.slug}><a href={pathOf(p)}>{p.name}</a></li>)}
+                </ul>
+              </>
+            )}
+            {toolPages().length > 0 && (
+              <>
+                <h3>Tools</h3>
+                <ul>
+                  {toolPages().map((p) => <li key={p.slug}><a href={pathOf(p)}>{p.crumb ?? p.name}</a></li>)}
                 </ul>
               </>
             )}
