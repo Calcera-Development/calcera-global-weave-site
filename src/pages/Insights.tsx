@@ -1,6 +1,8 @@
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Arrow from "@/components/site/Arrow";
+import Shot from "@/components/site/Shot";
+import { projects } from "@/data/projects";
 import PipelineBoard from "@/components/site/PipelineBoard";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { MAIN_ACTION, home } from "@/components/site/links";
@@ -26,6 +28,24 @@ const Card = ({ a, span }: { a: Article; span: string }) => (
     <p>{a.description}</p>
   </a>
 );
+
+/* the second card style: the article's project as a screenshot in a browser window (or its brand mark), its topic and title;
+   a page draws one card style at most twice, and seven articles need three card rows */
+const ShotCard = ({ a, used }: { a: Article; used: Set<string> }) => {
+  const pr = a.projects.map((id) => projects.find((p) => p.id === id)).find((p) => p?.cover && !used.has(p.id)) ?? projects.find((p) => p.id === a.projects[0]);
+  if (pr) used.add(pr.id);
+  return (
+    <a className="card card--open card--link article-card article-card--shot span-6" href={pathOfArticle(a)}>
+      <div className="panel article-card__shot">
+        {pr?.cover && pr.coverIsMark
+          ? <img className="cover-mark" src={pr.cover} alt="" width={1200} height={750} loading="lazy" />
+          : pr?.cover && <Shot src={pr.cover} alt="" w={1200} h={750} url={pr.liveUrl?.replace(/^https?:\/\//, "")} />}
+      </div>
+      <p className="t-small muted">{a.topic}</p>
+      <h3>{a.card}</h3>
+    </a>
+  );
+};
 
 const Insights = () => {
   useKit("insights");
@@ -77,16 +97,24 @@ const Insights = () => {
           </div>
         </section>
 
-        {/* the rest in one section, two to a row; past two articles it takes two screens (a card layout at most twice a page) */}
+        {/* the rest: two articles a screen. Up to five articles that is one screen of wide cards; past five the section takes two
+            screens (.g2), the first pair as wide cards, the rest as screenshot cards */}
         {list.length > 3 && (
           <section className={list.length > 5 ? "section g2" : "section"} id="more" aria-labelledby="more-h">
             <div className="wrap">
-              <div className="section-head">
-                <h2 id="more-h">{list.length > 5 ? INSIGHTS.moreH2s[1] : INSIGHTS.moreH2s[0]}</h2>
+              <div className="group">
+                <div className="section-head">
+                  <h2 id="more-h">{list.length > 5 ? INSIGHTS.moreH2s[1] : INSIGHTS.moreH2s[0]}</h2>
+                </div>
+                <div className="grid article-cards article-cards--wide">
+                  {list.slice(3, 5).map((a) => <Card key={a.slug} a={a} span="span-6" />)}
+                </div>
               </div>
-              <div className="grid article-cards article-cards--wide">
-                {list.slice(3).map((a) => <Card key={a.slug} a={a} span="span-6" />)}
-              </div>
+              {list.length > 5 && (
+                <div className="grid article-cards article-cards--shots">
+                  {(() => { const used = new Set<string>(); return list.slice(5).map((a) => <ShotCard key={a.slug} a={a} used={used} />); })()}
+                </div>
+              )}
             </div>
           </section>
         )}

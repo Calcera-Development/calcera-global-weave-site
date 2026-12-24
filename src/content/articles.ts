@@ -347,9 +347,9 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    /* drafted 2026-12-24 for the founder's approval, after the headless architecture page (CAL-58) */
+    /* drafted 2026-12-24, approved by the founder the same day; after the headless architecture page (CAL-58) */
     slug: "what-is-headless-architecture",
-    status: "draft",
+    status: "live",
     pillar: "websites",
     topic: "Websites & Apps",
     title: "What headless architecture is, and when a site needs it | Calcera Global",
@@ -410,9 +410,9 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    /* drafted 2026-12-24 for the founder's approval, after the tool pages (CAL-54) */
+    /* drafted 2026-12-24, approved by the founder the same day; after the tool pages (CAL-54) */
     slug: "choosing-a-stack-for-a-small-team",
-    status: "draft",
+    status: "live",
     topic: "Our stack",
     title: "Choosing a website and automation stack for a small team | Calcera Global",
     description: "The stack we build with and why: Figma to design, React to build, WordPress for content, n8n to automate and Claude where a step needs reading or writing.",
