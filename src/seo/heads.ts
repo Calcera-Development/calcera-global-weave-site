@@ -52,7 +52,7 @@ const about: PageHead = {
   path: "/about",
   title: "About Calcera Global: the studio and its founder",
   description:
-    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers it needs to build and run it.",
+    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers to build and run it.",
   ogType: "profile",
   crumbs: [HOME, { name: "About", path: "/about" }],
   priority: 0.8,
@@ -99,8 +99,8 @@ const projectHeads: PageHead[] = projects.map((p) => {
     : undefined;
   return {
     path,
-    title: `${p.title}: ${p.category} | Calcera Global portfolio`,
-    description: `${p.title}: ${p.description}`,
+    title: `${p.title}: ${p.category} | Calcera Global`,
+    description: p.description.length + p.title.length + 2 <= 160 ? `${p.title}: ${p.description}` : p.description,
     ogType: "article",
     image,
     crumbs: [HOME, PORTFOLIO_CRUMB, { name: p.title, path }],
@@ -247,6 +247,16 @@ export const PAGES: PageHead[] = [
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
   legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),
 ];
+
+/* a title search shows whole: at most 60 characters. Past that the brand suffix shortens to "| Calcera", then goes
+   (the brand still reaches search through og:site_name and the Organization JSON-LD) */
+const BRAND = " | Calcera Global";
+function fitTitle(t: string) {
+  if (t.length <= 60 || !t.endsWith(BRAND)) return t;
+  const body = t.slice(0, -BRAND.length);
+  return body.length + 10 <= 60 ? `${body} | Calcera` : body;
+}
+for (const h of PAGES) h.title = fitTitle(h.title);
 
 export const headFor = (path: string): PageHead => {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;

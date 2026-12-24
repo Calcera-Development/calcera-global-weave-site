@@ -40,7 +40,7 @@ export const INDUSTRY_PAGES: ContentPage[] = [
     name: "Legal Services",
     title: "Websites, SEO and AI content for legal services | Calcera Global",
     description:
-      "The digital side of a legal-help site, built and run: the WordPress site, a reporting dashboard, and AI agents that publish news as original, SEO-ready articles.",
+      "The digital side of a legal-help site, built and run: the WordPress site, a reporting dashboard, and AI agents that publish news as SEO-ready articles.",
     hero: {
       h1: "Websites, SEO and AI content for legal services",
       lead: "We build and run the digital side of legal-help sites: the WordPress site, a reporting dashboard, and agents on n8n and Claude that publish the news.",
