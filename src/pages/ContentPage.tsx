@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
-import { pageAt, pathOf, type PageKind } from "@/content/pages";
+import { pageAt, pathOf, type PageKind, comparesFor } from "@/content/pages";
 import { articlesFor, pathOfArticle } from "@/content/articles";
 import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
@@ -78,6 +78,35 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
             </div>
           </div>
         </section>
+
+        {page.compare && (
+          /* a comparison page's table (CAL-53): the options as columns, the questions buyers weigh as rows */
+          <section className="section" id="compare" aria-labelledby="compare-h">
+            <div className="wrap grid">
+              <div className="span-6 section-head">
+                <h2 id="compare-h">{page.compare.h2}</h2>
+                <p>{page.compare.lead}</p>
+              </div>
+              <div className="span-6 panel compare-panel">
+                <div className="compare-tools" aria-hidden="true">
+                  {page.compare.icons.map((ic) => <img key={ic} src={`/assets/icons/${ic}.svg`} alt="" width={36} height={36} loading="lazy" />)}
+                </div>
+                <div className="ui ui-panel compare-table-wrap">
+                  <table className="compare-table">
+                    <thead>
+                      <tr><th scope="col"><span className="sr-only">Question</span></th>{page.compare.cols.map((c, i) => <th key={c} scope="col" className={i === page.compare!.cols.length - 1 ? "is-ours" : undefined}>{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {page.compare.rows.map((r) => (
+                        <tr key={r.label}><th scope="row">{r.label}</th>{r.cells.map((c, i) => <td key={i} data-col={page.compare!.cols[i]} className={i === r.cells.length - 1 ? "is-ours" : undefined}>{c}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="section g2" id="included" aria-labelledby="included-h">
           <div className="wrap">
@@ -179,6 +208,7 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
               {page.kind === "service" && articlesFor(page.pillar).length > 0 && (
                 <ul className="facts article-links" aria-label="Articles on this service">
                   {articlesFor(page.pillar).map((x) => <li key={x.slug}><a className="link" href={pathOfArticle(x)}>{x.card}</a></li>)}
+                  {page.level === "pillar" && comparesFor(page.pillar).map((x) => <li key={x.slug}><a className="link" href={pathOf(x)}>{x.name}</a></li>)}
                 </ul>
               )}
             </div>

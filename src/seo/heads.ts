@@ -155,7 +155,7 @@ const servicesHub: PageHead[] = hubVisible
   : [];
 const contentCrumbs = (c: ContentPage): Crumb[] => {
   const self = { name: c.crumb ?? c.name, path: pathOf(c) };
-  if (c.kind === "industry") return [HOME, self];
+  if (c.kind === "industry" || c.kind === "compare") return [HOME, self];
   if (c.level === "offering" && c.pillar) {
     const pp = pillarPage(c.pillar);
     return [HOME, SERVICES, pp ? { name: pp.name, path: pathOf(pp) } : { name: pillarName(c.pillar) ?? "Services", path: `/#${c.pillar}` }, self];
