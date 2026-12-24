@@ -4,6 +4,7 @@ import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
 import { pillarPage, industryPages, pathOf, hubVisible } from "@/content/pages";
+import { insightsVisible } from "@/content/articles";
 
 /*
   footer.closing: the dealt close (close-word) and the dealt footer (footer-dark) in one last screen.
@@ -55,6 +56,7 @@ const Closing = () => (
             <ul>
               <li><a href="/about">About</a></li>
               <li><a href="/projects">Portfolio</a></li>
+              {insightsVisible() && <li><a href="/insights">Insights</a></li>}
               <li><a href={home("book")}>Contact</a></li>
             </ul>
           </div>

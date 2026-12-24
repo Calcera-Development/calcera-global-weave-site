@@ -4,6 +4,7 @@ import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
 import { pillarPage, offeringsOf, industryPages, pathOf, hubVisible } from "@/content/pages";
+import { insightsVisible } from "@/content/articles";
 
 /*
   nav-mega, set as a floating rounded bar on a laptop (the client asked for a header like surge.global's):
@@ -107,6 +108,7 @@ const Nav = () => (
             </div>
           </div>
         )}
+        {insightsVisible() && <div className="nav__item"><a className="nav__link" href="/insights">Insights</a></div>}
         <div className="nav__item"><a className="nav__link" href="/about">About</a></div>
       </nav>
       <div className="nav__actions">

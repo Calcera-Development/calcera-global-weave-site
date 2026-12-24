@@ -447,3 +447,26 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
    on top of each other on a phone, and the hero clips the board's: only the one on .hero__media shows there, inside its
    corner, and index.html makes it pause and play the board too */
 @media (max-width: 639px) { .hero__media .fit > button.loop-pause.loop-pause { display: none; } }
+
+/* Insights (CAL-52): an article section's board or checklist panel fills its screen beside the words; the article cards'
+   tool icons sit in an inset panel; on a phone an article's crumbs drop the page's own name, which would wrap */
+.article-text p + p { margin-top: var(--s-4); }
+@media (min-width: 1024px) { .article-visual { min-height: 560px; } }
+/* a phone: every article section runs past its screen, so the gaps between them match */
+@media (max-width: 639px) { .article-visual { min-height: 480px; } }
+.article-check.result-card { position: static; transform: none; width: min(100%, 520px); }
+.article-check .result-card__list li { align-items: flex-start; }
+.article-cards { margin-top: var(--s-7); }
+.article-card__icons { display: flex; align-items: center; justify-content: center; gap: var(--s-5); }
+.article-card__icons { --p-h: 220px; flex: 0 0 auto; }
+.article-cards--wide .article-card__icons { --p-h: 300px; }
+.article-card__icons img { width: 44px; height: 44px; }
+@media (max-width: 639px) {
+  .article-card__icons, .article-cards--wide .article-card__icons { --p-h: 160px; }
+  /* its three cards run past a screen and a half: exactly two screens, so the next heading stays off its second */
+  #articles:has(.article-cards) { --h: 2; }
+}
+.article-links { margin-top: var(--s-5); }
+/* a phone: the FAQ column has no room for them (they push its section past a screen and a half); the article links to the page */
+@media (max-width: 639px) { .article-links { display: none; } }
+@media (max-width: 639px) { .article-hero .crumbs li:last-child { display: none; } }
