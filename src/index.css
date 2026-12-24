@@ -438,3 +438,7 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   a.card:active, a.menu-card:active, .btn:active, .tab:active,
   a.card:active :is(.shot, .cover-mark, .result-card), a.menu-card:active img { transform: none; }
 }
+
+/* the hero's two pause buttons (its moving ground's, on .hero__media itself, and its board's) land on top of each other on a
+   phone: only the board's shows there, and index.html makes it pause and play the ground too */
+@media (max-width: 639px) { .hero__media > button.loop-pause.loop-pause { display: none; } }
