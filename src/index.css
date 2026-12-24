@@ -539,3 +539,10 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 @media (max-width: 639px) { #pillars .pillar__tags { padding-top: 4px; } }
 /* the same on the home page's services section; the chips' type a step smaller on a phone, so a tile's four fit in two rows */
 @media (max-width: 639px) { #services .pillar__tags { padding-top: 4px; } .pillar__tags li:has(> a) { font-size: 12.5px; } .pillar__tags a { padding: 0 9px; } }
+/* /insights on a phone: the first three cards' icon panels a little taller, so the cards fill the section's two screens
+   (empty space under them made the gap to the next section twice the others) */
+@media (max-width: 639px) { #articles .article-card__icons { --p-h: 205px; } }
+/* /insights past five articles: the second section takes two screens (.g2); its wide cards' icon panels shorter on a
+   laptop so two rows fit, and on a phone the cards show their topic and title only, so four fit in two screens */
+@media (min-width: 1024px) { #more.g2 .article-card__icons { --p-h: 150px; } }
+@media (max-width: 639px) { #more.g2 .article-card > p { display: none; } #more.g2 .article-card__icons { --p-h: 200px; } }

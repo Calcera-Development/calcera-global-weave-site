@@ -77,11 +77,12 @@ const Insights = () => {
           </div>
         </section>
 
+        {/* the rest in one section, two to a row; past two articles it takes two screens (a card layout at most twice a page) */}
         {list.length > 3 && (
-          <section className="section" id="more" aria-labelledby="more-h">
+          <section className={list.length > 5 ? "section g2" : "section"} id="more" aria-labelledby="more-h">
             <div className="wrap">
               <div className="section-head">
-                <h2 id="more-h">{INSIGHTS.moreH2}</h2>
+                <h2 id="more-h">{list.length > 5 ? INSIGHTS.moreH2s[1] : INSIGHTS.moreH2s[0]}</h2>
               </div>
               <div className="grid article-cards article-cards--wide">
                 {list.slice(3).map((a) => <Card key={a.slug} a={a} span="span-6" />)}
