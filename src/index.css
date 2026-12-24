@@ -245,7 +245,11 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
    cutting a step in half; it drops its last, queued step and keeps the height to show the rest whole */
 @media (max-width: 639px) {
   .hero__live .ui-pipe__step:last-child { display: none; }
-  .hero.hero--split .hero__media.hero__live { min-height: 290px; }
+  /* 40px under the board for the pause button (index.css below), inside the panel's corner */
+  .hero.hero--split .hero__media.hero__live { min-height: 306px; }
+  /* a service or industry page's hero has crumbs and a longer h1 over it: its board shows three steps, in a shorter panel */
+  .hero.hero--split .hero__media.hero__live.content-hero__media { min-height: 268px; margin-top: 16px; }
+  .content-hero__media.hero__live .ui-pipe__step:nth-last-child(2) { display: none; }
 }
 
 /* #services on a laptop: the hub panel fills its screen, so no blank opens between it and the service tiles' screen */
@@ -439,6 +443,7 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   a.card:active :is(.shot, .cover-mark, .result-card), a.menu-card:active img { transform: none; }
 }
 
-/* the hero's two pause buttons (its moving ground's, on .hero__media itself, and its board's) land on top of each other on a
-   phone: only the board's shows there, and index.html makes it pause and play the ground too */
-@media (max-width: 639px) { .hero__media > button.loop-pause.loop-pause { display: none; } }
+/* the hero's two pause buttons (its moving ground's, on .hero__media itself, and its board's, under the board in .fit) land
+   on top of each other on a phone, and the hero clips the board's: only the one on .hero__media shows there, inside its
+   corner, and index.html makes it pause and play the board too */
+@media (max-width: 639px) { .hero__media .fit > button.loop-pause.loop-pause { display: none; } }

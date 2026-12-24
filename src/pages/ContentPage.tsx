@@ -59,8 +59,13 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                 </div>
               </div>
               {page.heroBoard ? (
-                <div className="hero__media panel included__board content-hero__media span-6 start-7" data-ui-loop>
-                  <PipelineBoard b={page.heroBoard} />
+                /* the home hero's markup: the kit's fit wrapper scales the board to the panel, so a phone shows it whole */
+                <div className="hero__media hero__live panel content-hero__media span-6 start-7">
+                  <div className="stage">
+                    <div className="at-rise fit" style={{ ["--fit-max" as string]: "600px", ["--ax" as string]: "max(24px, 50% - 300px)", ["--ay" as string]: "max(32px, 50% - 150px)", ["--ay-sm" as string]: "8px" }} data-ui-loop>
+                      <PipelineBoard b={page.heroBoard} />
+                    </div>
+                  </div>
                 </div>
               ) : (page.heroShot || lead?.cover) && (
                 <div className="hero__media panel content-hero__media span-6 start-7">
