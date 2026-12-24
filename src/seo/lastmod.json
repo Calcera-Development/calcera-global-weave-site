@@ -32,11 +32,19 @@
     "date": "2026-12-24"
   },
   "/insights": {
-    "hash": "c563a9c909d20a27",
+    "hash": "98e003fb744f75ca",
     "date": "2026-12-24"
   },
   "/insights/ai-agents-and-n8n-automation-for-small-teams": {
     "hash": "899b97c53b49be64",
+    "date": "2026-12-24"
+  },
+  "/insights/ai-call-quality-checks-for-customer-service": {
+    "hash": "1807f2c4bf556e00",
+    "date": "2026-12-24"
+  },
+  "/insights/building-an-ai-web-app-that-takes-payments": {
+    "hash": "5c60428b5f047b43",
     "date": "2026-12-24"
   },
   "/insights/choosing-a-stack-for-a-small-team": {
@@ -104,11 +112,11 @@
     "date": "2026-12-24"
   },
   "/services/ai-agents": {
-    "hash": "c1d1e18a88d16bcb",
+    "hash": "f9c3cda151ac18c5",
     "date": "2026-12-24"
   },
   "/services/ai-and-automation": {
-    "hash": "351d5ce0d6c024bc",
+    "hash": "a65484f56feabb13",
     "date": "2026-12-24"
   },
   "/services/content-and-social": {
@@ -116,7 +124,7 @@
     "date": "2026-12-24"
   },
   "/services/ecommerce-development": {
-    "hash": "af328b6566ba7fa6",
+    "hash": "1f76c061957ed706",
     "date": "2026-12-24"
   },
   "/services/forward-deployed-engineering": {
@@ -128,7 +136,7 @@
     "date": "2026-12-24"
   },
   "/services/headless-architecture": {
-    "hash": "9e1d33b528afdefd",
+    "hash": "719dd95e8dfeaa28",
     "date": "2026-12-24"
   },
   "/services/seo": {
@@ -136,19 +144,19 @@
     "date": "2026-12-24"
   },
   "/services/web-app-development": {
-    "hash": "6e612de336f3ddbc",
+    "hash": "dc22a66c50fc739d",
     "date": "2026-12-24"
   },
   "/services/websites-and-apps": {
-    "hash": "71b234c3a2b57448",
+    "hash": "1475c34e3f349e48",
     "date": "2026-12-24"
   },
   "/services/websites-that-convert": {
-    "hash": "fe9ad561e8e5681f",
+    "hash": "55bf219c5abaa0c2",
     "date": "2026-12-24"
   },
   "/services/workflow-automation": {
-    "hash": "047e75adb5a8439c",
+    "hash": "4f8bcf50c2fa0c0d",
     "date": "2026-12-24"
   },
   "/terms-of-service": {
