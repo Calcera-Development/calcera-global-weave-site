@@ -408,3 +408,33 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   #work .pf-cards .card:not(.pf-wide) .panel > .result-card--sm .result-card__list { display: none; }
   #work .pf-filter .tabs { gap: var(--s-2); }
 }
+
+/* Tap feedback (founder, 2026-12-24): a touch screen gets no hover, so a press answers the finger instead.
+   Cards shrink a little and their picture zooms in a touch; buttons press in and darken; links, menu items and
+   filters get a soft tint under the finger (in place of Safari's grey box). About 0.1 s in, 0.2 s out. Under
+   reduced motion only the colour changes. iOS shows :active only once the page listens for touches (index.html). */
+@media (hover: none), (pointer: coarse) {
+  html { -webkit-tap-highlight-color: transparent; }
+  a.card, a.menu-card { transition: transform .2s var(--m-ease, ease); }
+  a.card :is(.shot, .cover-mark, .result-card), a.menu-card img { transition: transform .2s var(--m-ease, ease); }
+  a.card:active, a.menu-card:active { transform: scale(.98); transition-duration: .1s; }
+  a.card:active :is(.shot, .cover-mark, .result-card), a.menu-card:active img { transform: scale(1.03); transition-duration: .1s; }
+  a.card:active .shot.at-low { transform: translateY(-4px) scale(1.03); }
+  .btn { transition: transform .2s var(--m-ease, ease), background-color .2s var(--m-ease, ease), color .2s var(--m-ease, ease); }
+  .btn:active { transform: translateY(1px) scale(.97); transition-duration: .1s; }
+  .btn--primary:active { background: color-mix(in oklab, var(--action, var(--accent)) 82%, #000); }
+  .btn--secondary:active { background: color-mix(in oklab, var(--ink) 12%, var(--bg)); }
+  :is(.link, .crumbs a, .nav a:not(.btn), .menu-offers a, .menu-col a, footer a:not(.btn), .tab) {
+    transition: background-color .2s var(--m-ease, ease), box-shadow .2s var(--m-ease, ease); border-radius: 6px;
+  }
+  :is(.link, .crumbs a, .nav a:not(.btn), .menu-offers a, .menu-col a, footer a:not(.btn)):active {
+    background-color: color-mix(in oklab, var(--ink) 9%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--ink) 9%, transparent); transition-duration: .1s;
+  }
+  .tab:active { background-color: color-mix(in oklab, var(--ink) 10%, transparent); transform: scale(.97); transition-duration: .1s; }
+  .tab[aria-pressed="true"]:active { background: color-mix(in oklab, var(--ink) 85%, var(--bg)); }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce), (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  a.card:active, a.menu-card:active, .btn:active, .tab:active,
+  a.card:active :is(.shot, .cover-mark, .result-card), a.menu-card:active img { transform: none; }
+}
