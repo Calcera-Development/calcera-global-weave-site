@@ -41,7 +41,7 @@ export type Article = {
 export const ARTICLES: Article[] = [
   {
     slug: "service-as-software",
-    status: "draft",
+    status: "live",
     topic: "Service as software",
     title: "Service as software: buying an outcome, not hours | Calcera Global",
     description: "What service as software means: a firm builds the system that produces the outcome you want, then keeps it running, and you buy the outcome rather than hours.",
@@ -105,7 +105,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "ai-agents-and-n8n-automation-for-small-teams",
-    status: "draft",
+    status: "live",
     pillar: "ai",
     topic: "AI & Automation",
     title: "AI agents and n8n automation for small teams | Calcera Global",
@@ -165,7 +165,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "websites-that-convert",
-    status: "draft",
+    status: "live",
     pillar: "websites",
     topic: "Websites & Apps",
     title: "Websites that convert: one job for every page | Calcera Global",
@@ -225,7 +225,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "go-to-market-for-b2b-services",
-    status: "draft",
+    status: "live",
     pillar: "gtm",
     topic: "Go-To-Market",
     title: "Go-To-Market for B2B services: positioning before pages | Calcera Global",
@@ -286,7 +286,7 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "what-is-forward-deployed-engineering",
-    status: "draft",
+    status: "live",
     pillar: "fde",
     topic: "Forward Deployed Engineering",
     title: "What forward deployed engineering is, and when it fits | Calcera Global",
