@@ -56,5 +56,21 @@ const llms = [`# Calcera Global`, ``, `> ${home.description}`, ``,
   `## Company`, ``, ...live.filter((h) => !GROUPS.some(([, pre]) => h.path === pre || h.path.startsWith(pre + "/")) && h.path !== "/").map(line), ``].join("\n");
 writeFileSync(join(dist, "llms.txt"), llms);
 
+/* the Content-Security-Policy in vercel.json allows inline scripts by hash only: every page's inline scripts must be
+   listed there, or browsers refuse them. A changed or new inline script fails the build with the hash to add. */
+{
+  const { createHash } = await import("node:crypto");
+  const { readdirSync } = await import("node:fs");
+  const csp = JSON.parse(readFileSync(join(root, "vercel.json"), "utf8")).headers.flatMap((b) => b.headers).find((h) => h.key === "Content-Security-Policy").value;
+  const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith(".html") ? [join(d, e.name)] : []));
+  const missing = new Set();
+  for (const f of walk(dist))
+    for (const m of readFileSync(f, "utf8").matchAll(/<script(?![^>]*\b(?:src|type="application\/(?:ld\+)?json"))[^>]*>([\s\S]*?)<\/script>/g)) {
+      const h = `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`;
+      if (!csp.includes(h)) missing.add(`${h} (in ${f.slice(dist.length)})`);
+    }
+  if (missing.size) { console.error(`prerender: inline scripts not allowed by the CSP in vercel.json, add their hashes to script-src:\n${[...missing].join("\n")}`); process.exit(1); }
+}
+
 rmSync(ssr, { recursive: true, force: true });
 console.log(`prerender: ${n} pages, 404.html and sitemap.xml (${PAGES.filter((h) => !h.noindex).length} URLs)`);
