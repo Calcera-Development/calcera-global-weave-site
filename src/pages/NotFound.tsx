@@ -21,7 +21,7 @@ const NotFound = () => {
             <p className="t-lead">The link may be old, or the page may have moved. The home page and the portfolio are one click away.</p>
             <div className="btn-row">
               <a className="btn btn--primary" href="/">Go to the home page<Arrow /></a>
-              <a className="btn btn--secondary" href={home("work")}>See the portfolio</a>
+              <a className="btn btn--secondary" href="/projects">See the portfolio</a>
             </div>
           </div>
         </section>

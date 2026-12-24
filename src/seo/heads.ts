@@ -5,6 +5,8 @@
   A new page adds its path here and to PAGES; the sitemap is generated from PAGES.
 */
 import { projects } from "@/data/projects";
+import { PORTFOLIO } from "@/content/portfolio";
+import { ARTICLES, INSIGHTS, visibleArticles, pathOfArticle } from "@/content/articles";
 import { VISIBLE_PAGES, SERVICES_HUB, hubVisible, pathOf, pillarPage, pillarName, type ContentPage } from "@/content/pages";
 
 export const SITE = "https://www.calcera.global";
@@ -50,7 +52,7 @@ const about: PageHead = {
   path: "/about",
   title: "About Calcera Global: the studio and its founder",
   description:
-    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers it needs to build and run it.",
+    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers to build and run it.",
   ogType: "profile",
   crumbs: [HOME, { name: "About", path: "/about" }],
   priority: 0.8,
@@ -65,6 +67,31 @@ const legal = (path: string, name: string, title: string, description: string): 
   priority: 0.2,
 });
 
+/* the Portfolio index (CAL-50): every project, filtered by service (src/pages/Portfolio.tsx) */
+const PORTFOLIO_CRUMB: Crumb = { name: "Portfolio", path: "/projects" };
+const portfolioHead: PageHead = {
+  path: "/projects",
+  title: "Portfolio: websites, Go-To-Market and AI projects | Calcera Global",
+  description: "Client projects by Calcera Global, each marked with its real stage: websites, search and campaigns, AI agents and automation, filtered by service.",
+  crumbs: [HOME, PORTFOLIO_CRUMB],
+  priority: 0.8,
+  jsonLd: [
+    {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Calcera Global portfolio",
+      url: abs("/projects"),
+      publisher: { "@id": ORG_ID },
+      hasPart: projects.map((p) => ({ "@type": "CreativeWork", name: p.title, url: abs(`/projects/${p.id}`) })),
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: PORTFOLIO.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ],
+};
+
 const projectHeads: PageHead[] = projects.map((p) => {
   const path = `/projects/${p.id}`;
   const image = p.cover
@@ -72,11 +99,11 @@ const projectHeads: PageHead[] = projects.map((p) => {
     : undefined;
   return {
     path,
-    title: `${p.title}: ${p.category} | Calcera Global portfolio`,
-    description: `${p.title}: ${p.description}`,
+    title: `${p.title}: ${p.category} | Calcera Global`,
+    description: p.description.length + p.title.length + 2 <= 160 ? `${p.title}: ${p.description}` : p.description,
     ogType: "article",
     image,
-    crumbs: [HOME, { name: "Portfolio", path: "/#work" }, { name: p.title, path }],
+    crumbs: [HOME, PORTFOLIO_CRUMB, { name: p.title, path }],
     priority: 0.7,
     jsonLd: [
       {
@@ -128,7 +155,7 @@ const servicesHub: PageHead[] = hubVisible
   : [];
 const contentCrumbs = (c: ContentPage): Crumb[] => {
   const self = { name: c.crumb ?? c.name, path: pathOf(c) };
-  if (c.kind === "industry") return [HOME, self];
+  if (c.kind === "industry" || c.kind === "compare" || c.kind === "tool") return [HOME, self];
   if (c.level === "offering" && c.pillar) {
     const pp = pillarPage(c.pillar);
     return [HOME, SERVICES, pp ? { name: pp.name, path: pathOf(pp) } : { name: pillarName(c.pillar) ?? "Services", path: `/#${c.pillar}` }, self];
@@ -161,6 +188,46 @@ const contentHeads: PageHead[] = VISIBLE_PAGES.map((c) => {
   };
 });
 
+/* Insights (CAL-52): the index and one head per article. A draft is noindex (left out of the sitemap); the index is
+   noindex until one article is live. */
+const INSIGHTS_CRUMB: Crumb = { name: "Insights", path: "/insights" };
+const insightsLive = ARTICLES.some((a) => a.status === "live");
+const insightsHeads: PageHead[] = visibleArticles().length
+  ? [
+      {
+        path: "/insights",
+        title: INSIGHTS.title,
+        description: INSIGHTS.description,
+        crumbs: [HOME, INSIGHTS_CRUMB],
+        noindex: !insightsLive,
+        priority: 0.7,
+        jsonLd: [{
+          "@context": "https://schema.org", "@type": "CollectionPage", name: INSIGHTS.h1, description: INSIGHTS.description, url: abs("/insights"), publisher: { "@id": ORG_ID },
+          hasPart: visibleArticles().map((a) => ({ "@type": "Article", headline: a.h1, url: abs(pathOfArticle(a)) })),
+        }],
+      },
+      ...visibleArticles().map((a): PageHead => {
+        const lead = projects.find((p) => p.id === a.projects[0]);
+        const image = lead?.cover && !lead.coverIsMark ? { url: `${SITE}${lead.cover}`, width: 1200, height: 750, alt: `${lead.title}, a project behind this article` } : undefined;
+        return {
+          path: pathOfArticle(a),
+          title: a.title,
+          description: a.description,
+          ogType: "article",
+          image,
+          crumbs: [HOME, INSIGHTS_CRUMB, { name: a.card, path: pathOfArticle(a) }],
+          noindex: a.status !== "live",
+          priority: 0.6,
+          jsonLd: [{
+            "@context": "https://schema.org", "@type": "Article", headline: a.h1, description: a.description, url: abs(pathOfArticle(a)),
+            mainEntityOfPage: abs(pathOfArticle(a)), author: { "@id": ORG_ID }, publisher: { "@id": ORG_ID },
+            ...(image ? { image: image.url } : {}), about: a.topic,
+          }],
+        };
+      }),
+    ]
+  : [];
+
 export const NOT_FOUND: PageHead = {
   path: "/404",
   title: "Page not found | Calcera Global",
@@ -174,10 +241,22 @@ export const PAGES: PageHead[] = [
   about,
   ...servicesHub,
   ...contentHeads,
+  portfolioHead,
   ...projectHeads,
+  ...insightsHeads,
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
   legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),
 ];
+
+/* a title search shows whole: at most 60 characters. Past that the brand suffix shortens to "| Calcera", then goes
+   (the brand still reaches search through og:site_name and the Organization JSON-LD) */
+const BRAND = " | Calcera Global";
+function fitTitle(t: string) {
+  if (t.length <= 60 || !t.endsWith(BRAND)) return t;
+  const body = t.slice(0, -BRAND.length);
+  return body.length + 10 <= 60 ? `${body} | Calcera` : body;
+}
+for (const h of PAGES) h.title = fitTitle(h.title);
 
 export const headFor = (path: string): PageHead => {
   const clean = path.length > 1 ? path.replace(/\/+$/, "") : path;

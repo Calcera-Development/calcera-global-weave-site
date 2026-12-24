@@ -17,6 +17,10 @@ export interface ProjectDetail {
     liveUrl?: string;
     liveUrlLabel?: string;
     stage?: ProjectStage;
+    /** the services (pillar ids in src/components/site/pillars.ts) the work shows: the Portfolio page filters by them */
+    pillars: string[];
+    /** the client's industry, shown on its Portfolio card */
+    industry: string;
     /** Real screenshot of the work, 16:10. */
     cover?: string;
     /** the cover is a brand mark, not a screenshot: shown whole and centred, never in a browser window */
@@ -25,6 +29,8 @@ export interface ProjectDetail {
     gradient: string;
     tag: string;
     technologies: string[];
+    /** the named platforms the work runs on, for the hero's "Built with" line (a platform on the first screen); the first three technologies when left out */
+    platforms?: string[];
     features: {
         title: string;
         description: string;
@@ -42,6 +48,8 @@ export interface ProjectDetail {
 export const projects: ProjectDetail[] = [
     {
         id: "databreachrights-news-engine",
+        pillars: ["websites", "gtm", "ai", "fde"],
+        industry: "Legal services",
         title: "DataBreachRights",
         category: "AI content and marketing automation",
         description: "An automated pipeline that turns breaking data-breach news into original articles, backed by ongoing marketing consulting and autonomous social media marketing.",
@@ -53,6 +61,7 @@ export const projects: ProjectDetail[] = [
         icon: Newspaper,
         gradient: "from-blue-600 to-blue-500",
         tag: "AI / Automation",
+        platforms: ["n8n", "WordPress"],
         technologies: ["Workflow automation", "Large language models", "SEO metadata", "CMS publishing", "Social media automation", "Licensed imagery"],
         features: [
             {
@@ -99,6 +108,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "salcatel-printers",
+        pillars: ["websites", "gtm"],
+        industry: "Manufacturing and print",
         title: "Salcatel Printers",
         category: "B2B website MVP",
         description: "A fast, search-ready website for a 30-year print and packaging house, built to turn procurement searches into quote requests.",
@@ -145,6 +156,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "sneaker-seeker",
+        pillars: ["websites"],
+        industry: "Retail and e-commerce",
         title: "Sneaker Seeker",
         category: "E-commerce storefront and admin",
         description: "A storefront and back office for a Colombo sneaker and streetwear reseller, from product page to inventory to order status.",
@@ -192,6 +205,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "diamond-dreams",
+        pillars: ["websites", "gtm"],
+        industry: "Jewellery",
         title: "Diamond Dreams",
         category: "Website mockup and proposal",
         description: "A brand, wholesale and franchise website concept for a Sri Lankan jeweller known for its Floating Diamond setting.",
@@ -238,6 +253,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "the-car-wash",
+        pillars: ["websites", "gtm"],
+        industry: "Car care",
         title: "TCW The Car Wash",
         category: "Website proposal",
         description: "A phone-first website plan for a two-branch car care business, built to show it does far more than wash cars.",
@@ -284,6 +301,8 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "callqa-insight",
+        pillars: ["ai"],
+        industry: "Customer service",
         title: "CallQA Insight",
         category: "AI customer service QA",
         description: "An AI-driven web platform that analyzes and scores customer service calls.",
@@ -292,6 +311,7 @@ export const projects: ProjectDetail[] = [
         icon: PhoneCall,
         gradient: "from-blue-600 to-blue-500",
         tag: "AI / Analytics",
+        platforms: ["React", "OpenAI GPT-4", "Supabase"],
         technologies: ["React", "TypeScript", "Python (FastAPI)", "OpenAI GPT-4", "Whisper v3", "Supabase", "Tailwind CSS"],
         features: [
             {
@@ -330,14 +350,17 @@ export const projects: ProjectDetail[] = [
     },
     {
         id: "ai-comic-book",
+        pillars: ["ai"],
+        industry: "Children's books",
         title: "AI Comic Book",
         category: "AI storybook for kids",
         description: "A playful AI-powered storybook app where children become the main hero.",
-        fullDescription: "AI Comic Book is a revolutionary edutainment platform that turns every child into the protagonist of their own epic adventure. By integrating facial recognition and generative AI, the app allows parents to upload a single photo of their child, which is then magically transformed into a consistent character across a range of beautifully illustrated stories. It's not just a book; it's a personalized digital legacy that encourages reading through deep personal engagement.",
+        fullDescription: "AI Comic Book makes a child the main character of their own illustrated story. A parent uploads one photo of the child, and face matching with generative AI keeps that child the same character across every page of a range of stories, so reading becomes about them.",
         stage: "Live",
         icon: BookOpen,
         gradient: "from-blue-500 to-blue-400",
         tag: "AI / E-commerce",
+        platforms: ["Next.js", "Stable Diffusion XL", "Stripe Connect"],
         technologies: ["Next.js", "Stable Diffusion XL", "FaceSwap API", "Stripe Connect", "React Three Fiber", "Tailwind CSS"],
         features: [
             {

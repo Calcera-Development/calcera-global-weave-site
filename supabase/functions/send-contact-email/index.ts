@@ -1,10 +1,54 @@
 /// <reference lib="deno.ns" />
 import { serve } from "std/http/server.ts";
+import { createClient } from "supabase-js";
 
-const corsHeaders = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+/*
+  The booking form's mail function. Hardened (CAL-63): only calcera.global, its Vercel previews and local dev may call it
+  from a browser; every field is checked for type and length; a filled spam trap is dropped quietly; one address may
+  send 5 requests an hour and one email address gets 3 auto-replies a day, so the function cannot be used to send
+  mail to strangers; and the browser only ever hears success or a plain error, never a provider's reply.
+*/
+const ALLOWED_ORIGIN = /^https:\/\/(www\.)?calcera\.global$|^https:\/\/calcera-global-weave-site-[a-z0-9-]+-calcera-devs-projects\.vercel\.app$|^http:\/\/localhost:\d+$/;
+let corsHeaders: Record<string, string> = {};
+const corsFor = (req: Request) => {
+  const origin = req.headers.get("origin") ?? "";
+  return {
+    "Access-Control-Allow-Origin": ALLOWED_ORIGIN.test(origin) ? origin : "https://www.calcera.global",
+    "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
+    "Access-Control-Allow-Methods": "POST, OPTIONS",
+    "Vary": "Origin",
+  };
 };
+
+const LIMITS = { name: 100, email: 254, contact: 40, message: 4000 } as const;
+const PER_IP_PER_HOUR = 5;
+const REPLIES_PER_EMAIL_PER_DAY = 3;
+const ENDPOINT = "send-contact-email";
+
+const SUPABASE_URL = Deno.env.get("SUPABASE_URL");
+const SUPABASE_SERVICE_ROLE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+const db = SUPABASE_URL && SUPABASE_SERVICE_ROLE_KEY ? createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY) : null;
+
+/* identifiers are stored hashed: the table never holds a visitor's IP or email address */
+const digest = async (v: string) =>
+  Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`calcera:${v}`))), (b) => b.toString(16).padStart(2, "0")).join("");
+
+/* how many sends this identifier made in the window; null when the table cannot be read (the send then goes ahead) */
+async function recent(identifier: string, hours: number): Promise<number | null> {
+  if (!db) return null;
+  const since = new Date(Date.now() - hours * 3600_000).toISOString();
+  const { count, error } = await db.from("rate_limits").select("id", { count: "exact", head: true })
+    .eq("identifier", identifier).eq("endpoint", ENDPOINT).gte("created_at", since);
+  if (error) { console.error("rate_limits read failed:", error.message); return null; }
+  return count ?? 0;
+}
+async function record(identifier: string, type: "ip" | "email") {
+  if (!db) return;
+  const { error } = await db.from("rate_limits").insert({ identifier, identifier_type: type, endpoint: ENDPOINT });
+  if (error) console.error("rate_limits write failed:", error.message);
+}
+const json = (status: number, body: Record<string, unknown>) =>
+  new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json", ...corsHeaders } });
 
 // Environment variables - trim quotes and handle fallbacks
 const RESEND_API_KEY = (Deno.env.get("RESEND_API_KEY") || Deno.env.get("VITE_RESEND_API_KEY"))?.trim().replace(/^["']|["']$/g, "");
@@ -32,22 +76,34 @@ const TWILIO_PHONE_NUMBER = Deno.env.get("TWILIO_PHONE_NUMBER");
 const WHATSAPP_TO_NUMBER = Deno.env.get("WHATSAPP_TO_NUMBER");
 
 const handler = async (req: Request): Promise<Response> => {
-  console.log(`Email function invoked: ${req.method}`);
+  corsHeaders = corsFor(req);
   if (req.method === "OPTIONS") {
     return new Response(null, { headers: corsHeaders });
   }
+  if (req.method !== "POST") return json(405, { error: "Method not allowed." });
+  const origin = req.headers.get("origin");
+  if (origin && !ALLOWED_ORIGIN.test(origin)) return json(403, { error: "Not allowed." });
 
   if (!RESEND_API_KEY) {
     console.error("RESEND_API_KEY not set.");
     return new Response(
-      JSON.stringify({ error: "Email service is not configured. Please set RESEND_API_KEY." }),
+      JSON.stringify({ error: "The mail service is not available." }),
       { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
     );
   }
 
   try {
-    const body = await req.json();
-    const { name, contact, email, message } = body;
+    const body = await req.json().catch(() => null);
+    if (!body || typeof body !== "object") return json(400, { error: "Invalid request." });
+    const field = (k: keyof typeof LIMITS) => (typeof body[k] === "string" ? body[k].trim() : "");
+    const name = field("name").replace(/[\r\n]+/g, " "), contact = field("contact"), email = field("email").toLowerCase(), message = field("message");
+
+    // the spam trap: a person never fills it; a bot that does is told it worked and nothing is sent
+    if (typeof body.website === "string" && body.website.trim() !== "") return json(200, { success: true });
+
+    for (const k of Object.keys(LIMITS) as (keyof typeof LIMITS)[]) {
+      if (field(k).length > LIMITS[k]) return json(400, { error: `The ${k} is too long.` });
+    }
 
     if (!name || !contact || !email || !message) {
       return new Response(
@@ -62,6 +118,15 @@ const handler = async (req: Request): Promise<Response> => {
         { status: 400, headers: { "Content-Type": "application/json", ...corsHeaders } }
       );
     }
+
+    const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
+    const ipId = await digest(`ip:${ip}`), emailId = await digest(`email:${email}`);
+    const byIp = await recent(ipId, 1);
+    if (byIp !== null && byIp >= PER_IP_PER_HOUR) return json(429, { error: "Too many requests. Try again later." });
+    const byEmail = await recent(emailId, 24);
+    const sendReply = byEmail === null || byEmail < REPLIES_PER_EMAIL_PER_DAY;
+    await record(ipId, "ip");
+    await record(emailId, "email");
 
     // 1. Send Email to Team
     const teamEmailResponse = await fetch("https://api.resend.com/emails", {
@@ -117,7 +182,7 @@ const handler = async (req: Request): Promise<Response> => {
     });
 
     // 2. Send Confirmation Email to Customer
-    const customerEmailResponse = await fetch("https://api.resend.com/emails", {
+    const customerEmailResponse = sendReply ? await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -189,21 +254,16 @@ const handler = async (req: Request): Promise<Response> => {
           </div>
         `,
       }),
-    });
+    }) : null;
 
     const teamResult = await teamEmailResponse.json();
-    const customerResult = await customerEmailResponse.json();
+    const customerResult = customerEmailResponse ? await customerEmailResponse.json() : null;
 
-    if (!teamEmailResponse.ok || !customerEmailResponse.ok) {
-      console.error("Resend API error:", { teamResult, customerResult });
-      return new Response(
-        JSON.stringify({
-          error: "Failed to send one or more emails.",
-          team: teamResult.message,
-          customer: customerResult.message
-        }),
-        { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-      );
+    // the lead reaching the team is what matters; a failed auto-reply is logged, not shown
+    if (customerEmailResponse && !customerEmailResponse.ok) console.error("Resend auto-reply error:", customerResult?.message);
+    if (!teamEmailResponse.ok) {
+      console.error("Resend API error:", teamResult?.message);
+      return json(502, { error: "The message could not be sent." });
     }
 
     // 3. Send WhatsApp Notification to Team (Twilio)
@@ -231,7 +291,7 @@ const handler = async (req: Request): Promise<Response> => {
 
         whatsAppResult = await twilioResponse.json();
         if (!twilioResponse.ok) {
-          console.error("Twilio WhatsApp error:", whatsAppResult);
+          console.error("Twilio WhatsApp error:", whatsAppResult?.message);
         } else {
           console.log("WhatsApp notification sent successfully.");
         }
@@ -242,21 +302,10 @@ const handler = async (req: Request): Promise<Response> => {
       console.warn("Twilio credentials missing, skipping WhatsApp notification.");
     }
 
-    return new Response(
-      JSON.stringify({
-        success: true,
-        teamId: teamResult.id,
-        customerId: customerResult.id,
-        whatsApp: whatsAppResult
-      }),
-      { status: 200, headers: { "Content-Type": "application/json", ...corsHeaders } }
-    );
+    return json(200, { success: true });
   } catch (error: any) {
-    console.error("Unhandled error in send-contact-email function:", error);
-    return new Response(
-      JSON.stringify({ error: error.message || "Internal server error." }),
-      { status: 500, headers: { "Content-Type": "application/json", ...corsHeaders } }
-    );
+    console.error("Unhandled error in send-contact-email function:", error?.message);
+    return json(500, { error: "Internal server error." });
   }
 };
 

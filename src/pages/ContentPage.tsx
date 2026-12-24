@@ -10,7 +10,8 @@ import { MAIN_ACTION, home } from "@/components/site/links";
 import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
-import { pageAt, pathOf, type PageKind } from "@/content/pages";
+import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf, toolsFor } from "@/content/pages";
+import { articlesFor, pathOfArticle } from "@/content/articles";
 import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
@@ -59,7 +60,16 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   <a className="btn btn--secondary" href="#proof">See the work behind it</a>
                 </div>
               </div>
-              {(page.heroShot || lead?.cover) && (
+              {page.heroBoard ? (
+                /* the home hero's markup: the kit's fit wrapper scales the board to the panel, so a phone shows it whole */
+                <div className="hero__media hero__live panel content-hero__media span-6 start-7">
+                  <div className="stage">
+                    <div className="at-rise fit" style={{ ["--fit-max" as string]: "600px", ["--ax" as string]: "max(24px, 50% - 300px)", ["--ay" as string]: "max(32px, 50% - 150px)", ["--ay-sm" as string]: "8px" }} data-ui-loop>
+                      <PipelineBoard b={page.heroBoard} />
+                    </div>
+                  </div>
+                </div>
+              ) : (page.heroShot || lead?.cover) && (
                 <div className="hero__media panel content-hero__media span-6 start-7">
                   {page.heroShot
                     ? <Shot src={page.heroShot.src} alt={page.heroShot.alt} w={page.heroShot.w} h={page.heroShot.h} url={page.heroShot.url} eager />
@@ -69,6 +79,35 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
             </div>
           </div>
         </section>
+
+        {page.compare && (
+          /* a comparison page's table (CAL-53): the options as columns, the questions buyers weigh as rows */
+          <section className="section" id="compare" aria-labelledby="compare-h">
+            <div className="wrap grid">
+              <div className="span-6 section-head">
+                <h2 id="compare-h">{page.compare.h2}</h2>
+                <p>{page.compare.lead}</p>
+              </div>
+              <div className="span-6 panel compare-panel">
+                <div className="compare-tools" aria-hidden="true">
+                  {page.compare.icons.map((ic) => <img key={ic} src={`/assets/icons/${ic}.svg`} alt="" width={36} height={36} loading="lazy" />)}
+                </div>
+                <div className="ui ui-panel compare-table-wrap">
+                  <table className="compare-table">
+                    <thead>
+                      <tr><th scope="col"><span className="sr-only">Question</span></th>{page.compare.cols.map((c, i) => <th key={c} scope="col" className={i === page.compare!.cols.length - 1 ? "is-ours" : undefined}>{c}</th>)}</tr>
+                    </thead>
+                    <tbody>
+                      {page.compare.rows.map((r) => (
+                        <tr key={r.label}><th scope="row">{r.label}</th>{r.cells.map((c, i) => <td key={i} data-col={page.compare!.cols[i]} className={i === r.cells.length - 1 ? "is-ours" : undefined}>{c}</td>)}</tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </section>
+        )}
 
         <section className="section g2" id="included" aria-labelledby="included-h">
           <div className="wrap">
@@ -139,7 +178,12 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   )}
                   <p><a className="link" href={`/projects/${firstP.id}`}>See {firstP.title} in our portfolio</a></p>
                 </div>
-                {firstP.cover && (
+                {firstP.cover && firstP.coverIsMark && (
+                  <div className="panel shot-frame shot-frame--mark span-6 start-7">
+                    <img className="cover-mark" src={firstP.cover} alt={`The ${firstP.title} brand mark`} width={1200} height={750} loading="lazy" />
+                  </div>
+                )}
+                {firstP.cover && !firstP.coverIsMark && (
                   <div className="panel shot-frame span-6 start-7">
                     <Shot src={firstP.cover} alt={`${firstP.title}: ${first.line}`} w={1200} h={750} url={firstP.liveUrl?.replace(/^https?:\/\//, "")} />
                   </div>
@@ -161,6 +205,22 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
               <h2 id="faq-h">{page.faq.h2}</h2>
               <p>Anything not covered here, ask us on the consultation call.</p>
               <p><a className="link" href={home("book")}>{MAIN_ACTION}</a></p>
+              {/* links shown at every width: a pillar's offering pages, and the comparison pages for its service (CAL-53) */}
+              {page.kind === "service" && page.level === "pillar" && offeringsOf(page.pillar!).length > 0 && (
+                <p className="faq-links faq-links--wide">Services under {page.name}: {offeringsOf(page.pillar!).map((o, i) => <span key={o.slug}>{i > 0 && ", "}<a className="link" href={pathOf(o)}>{o.name}</a></span>)}</p>
+              )}
+              {page.kind === "service" && toolsFor(page.pillar).length > 0 && (
+                <p className="faq-links faq-links--wide">Tools we build with: {toolsFor(page.pillar).map((x, i) => <span key={x.slug}>{i > 0 && ", "}<a className="link" href={pathOf(x)}>{x.crumb ?? x.name}</a></span>)}</p>
+              )}
+              {page.kind === "service" && comparesFor(page.pillar).length > 0 && (
+                <p className="faq-links">Compare: {comparesFor(page.pillar).map((x, i) => <span key={x.slug}>{i > 0 && ", "}<a className="link" href={pathOf(x)}>{x.name}</a></span>)}</p>
+              )}
+              {/* a service page lists its pillar's latest articles (CAL-52) */}
+              {page.kind === "service" && articlesFor(page.pillar).length > 0 && (
+                <ul className="facts article-links" aria-label="Articles on this service">
+                  {articlesFor(page.pillar).map((x) => <li key={x.slug}><a className="link" href={pathOfArticle(x)}>{x.card}</a></li>)}
+                </ul>
+              )}
             </div>
             <div className="faq span-6 start-7">
               {page.faq.items.map((f) => (

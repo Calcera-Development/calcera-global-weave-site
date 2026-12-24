@@ -2,7 +2,7 @@ import { serve } from "std/http/server.ts";
 import { createClient } from "supabase-js";
 
 const corsHeaders = {
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": "https://www.calcera.global", // CAL-63: not called by the site; was "*"
     "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 

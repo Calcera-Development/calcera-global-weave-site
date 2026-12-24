@@ -9,12 +9,14 @@ import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
 import NotFound from "./NotFound";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
+import { PILLARS } from "@/components/site/pillars";
+import { pillarPage, pathOf, industryOf } from "@/content/pages";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
 
 /*
   A portfolio project: hero split (its stage, name, what was built, the cover in a browser window, or a card of its results when there is no screenshot),
-  what it does (the project's own features as a numbered grid) with the problem and how it was solved under it,
+  what it does (its solution beside its features as a checklist card), the problem it solved (the page's moment),
   then the shared close and footer.
 */
 const ProjectDetail = () => {
@@ -25,6 +27,7 @@ const ProjectDetail = () => {
   usePageHead(head);
 
   if (!project) return <NotFound />;
+  const ind = industryOf(project.id);
 
   const lead =
     project.liveUrl && project.liveUrlLabel && project.fullDescription.includes(project.liveUrlLabel)
@@ -46,15 +49,29 @@ const ProjectDetail = () => {
                 <Breadcrumbs crumbs={head.crumbs} />
                 <p className="hero__kicker"><span className="dot" aria-hidden="true" />{project.stage} · {project.category}</p>
                 <h1 id="project-h">{project.title}</h1>
-                <p className="hero__lead project-lead">{lead}</p>
+                <p className="hero__lead project-lead project-lead--full">{lead}</p>
+                <p className="hero__lead project-lead project-lead--short">{project.description}</p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "project_page" })}>{MAIN_ACTION}<Arrow /></a>
                   {project.liveUrl ? (
                     <a className="btn btn--secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit the live site</a>
                   ) : (
-                    <a className="btn btn--secondary" href={home("work")}>See the whole portfolio</a>
+                    <a className="btn btn--secondary" href="/projects">See the whole portfolio</a>
                   )}
                 </div>
+                  {/* the services this project shows, each a link to its page (their pages link back from #proof) */}
+                  <p className="t-small project-services">
+                    <span>Services in this project: </span>
+                    {project.pillars.map((id, i) => {
+                      const pl = PILLARS.find((x) => x.id === id);
+                      const pp = pillarPage(id);
+                      if (!pl) return null;
+                      const name = pl.name.replace(/ \(.*\)$/, "");
+                      return <span key={id}>{i > 0 && ", "}{pp ? <a className="link" href={pathOf(pp)}>{name}</a> : name}</span>;
+                    })}
+                    {ind && <span>. Industry: <a className="link" href={pathOf(ind)}>{ind.name}</a></span>}
+                    <span>. Built with {(project.platforms ?? project.technologies.slice(0, 3)).join(", ")}.</span>
+                  </p>
               </div>
               <div className="hero__media hero__live panel project-hero__media span-6 start-7">
                 {project.cover && project.coverIsMark ? (
@@ -80,36 +97,48 @@ const ProjectDetail = () => {
           </div>
         </section>
 
+        {/* what it does: the solution beside its features as a checklist card on the lit panel */}
         <section className="section" id="features" aria-labelledby="features-h">
-          <div className="wrap">
-            <div className="grid grid--top">
-              <div className="span-6 section-head">
-                <h2 id="features-h">What {project.title} does</h2>
-              </div>
-              <ul className="pillar__tags span-5 start-7 project-stack" aria-label="Built with">
-                {project.technologies.map((t) => <li key={t}>{t}</li>)}
-              </ul>
-            </div>
-            <ol className="grid svc">
-              {project.features.map((f, i) => (
-                <li key={f.title} className={project.features.length === 4 ? "span-3" : "span-4"}>
-                  <span className="svc__top"><span className="svc__n">{String(i + 1).padStart(2, "0")}</span></span>
-                  <h3 className="t-card">{f.title}</h3>
-                  <p className="muted">{f.description}</p>
-                </li>
-              ))}
-            </ol>
-            <div className="grid grid--top story">
-            <div className="span-5 section-head">
-              <h3 className="t-h3" id="story-h">The problem we solved</h3>
-              <p className="t-lead">{project.challenge}</p>
-            </div>
-            <div className="span-6 start-7 stack-6">
+          <div className="wrap grid grid--top">
+            <div className="span-5 section-head article-text">
+              <h2 id="features-h">What {project.title} does</h2>
               <p>{project.solution}</p>
-              <ul className="facts">
-                {project.impact.map((item) => <li key={item}>{item}</li>)}
-              </ul>
+              <p>Built with {project.technologies.join(", ")}.</p>
             </div>
+            <div className="panel included__board article-visual span-6 start-7">
+              <div className="ui ui-panel result-card article-check" role="img" aria-label={`${project.title} features: ${project.features.map((f) => f.title).join("; ")}`}>
+                    <div className="result-card__head">
+                      <span className="ui-avatar" data-tone="4">{project.title.slice(0, 2)}</span>
+                      <span className="result-card__name">{project.title} features</span>
+                      <span className="ui-chip ui-chip--ink ui-chip--live">{project.stage}</span>
+                    </div>
+                    <ul className="result-card__list">
+                      {project.features.map((f) => <li key={f.title}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" /></svg><span><b>{f.title}</b><span className="check-more"><br />{f.description}</span></span></li>)}
+                    </ul>
+                  </div>
+            </div>
+          </div>
+        </section>
+
+        {/* the problem it solved, with what it delivers (or, where the hero already lists that, what it is built with); the page's moment */}
+        <section className="section ground-surface" id="story" aria-labelledby="story-h" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}'>
+          <div className="wrap grid grid--top">
+            <div className="span-5 section-head article-text">
+              <h2 id="story-h">The problem {project.title} solved</h2>
+              <p>{project.challenge}</p>
+              <p><a className="link" href="/projects">See the whole portfolio</a></p>
+            </div>
+            <div className="panel included__board article-visual span-6 start-7">
+              <div className="ui ui-panel result-card article-check" role="img" aria-label={`${project.title}: ${(project.cover ? project.impact : project.technologies).join("; ")}`}>
+                    <div className="result-card__head">
+                      <span className="ui-avatar" data-tone="4">{project.title.slice(0, 2)}</span>
+                      <span className="result-card__name">{project.cover ? "What it delivers" : "What it is built with"}</span>
+                      <span className="ui-chip ui-chip--ink ui-chip--live">{project.stage}</span>
+                    </div>
+                    <ul className="result-card__list">
+                      {(project.cover ? project.impact : project.technologies).map((x) => <li key={x}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" /></svg>{x}</li>)}
+                    </ul>
+                  </div>
             </div>
           </div>
         </section>

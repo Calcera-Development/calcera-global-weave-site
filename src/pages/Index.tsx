@@ -97,7 +97,7 @@ const Index = () => {
               </div>
               <div className="hero__media hero__live span-6 start-7" data-visual data-fx="grain-gradient" data-fx-seed="7">
                 <div className="stage">
-                  <div className="at-rise fit" style={{ ["--fit-max" as string]: "600px", ["--ax" as string]: "max(24px, 50% - 300px)", ["--ay" as string]: "max(32px, 50% - 150px)", ["--ay-sm" as string]: "24px" }} data-ui-loop>
+                  <div className="at-rise fit" style={{ ["--fit-max" as string]: "600px", ["--ax" as string]: "max(24px, 50% - 300px)", ["--ay" as string]: "max(32px, 50% - 150px)", ["--ay-sm" as string]: "10px" }} data-ui-loop>
                     <PipelineBoard b={HERO_BOARD} />
                   </div>
                 </div>

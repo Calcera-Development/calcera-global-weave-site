@@ -36,6 +36,16 @@
   </style>
   <meta name="site-kind" content="software">
   <meta name="page-type" content="software">
+  <!-- Phone motion (founder, 2026-12-24): the kit's scripts hold every loop still under 640px by asking
+       matchMedia('(max-width: 639px)'). The founder wants the boards, diagram pulses and moment to play on phones too,
+       so a script that asks exactly that query is told "not a phone", except the moments (the kit marks the
+       line-carries-colour moment unsafe on a phone; run there, it breaks the section's layout). CSS media queries are untouched (layout is the
+       same), and prefers-reduced-motion still stops everything. The kit's files are not edited. -->
+  <script>(function(){var mm=window.matchMedia&&window.matchMedia.bind(window);if(!mm)return;var P=/^\(\s*max-width:\s*639px\s*\)$/;var no=function(){};window.matchMedia=function(q){var m=mm(q);if(!P.test(String(q).trim())||/\/moments\//.test(String(new Error().stack)))return m;return{matches:false,media:m.media,onchange:null,addEventListener:no,removeEventListener:no,addListener:no,removeListener:no,dispatchEvent:function(){return false}};};})();</script>
+  <!-- Tap feedback (founder, 2026-12-24): iOS Safari shows :active only once the page listens for touches; and a tap on a
+       running agent board restarts its run, as the pointer entering its card does on a laptop (the kit ignores touch there). On a phone the hero's
+       ground button also pauses its board, whose own button is hidden there (src/index.css). -->
+  <script>document.addEventListener('touchstart',function(){},{passive:true});document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.hero__media > .loop-pause');if(!b||!matchMedia('(max-width: 639.5px)').matches)return;var g=b.parentElement.querySelector('.fit > .loop-pause');if(g)setTimeout(function(){if(g.classList.contains('is-paused')!==b.classList.contains('is-paused'))g.click();});});document.addEventListener('pointerup',function(e){if(e.pointerType!=='touch'||!e.target.closest||e.target.closest('a,button'))return;var p=e.target.closest('[data-ui-loop]');var b=p&&p.querySelector('[data-ui]');if(b&&b.__ui&&b.__ui.restart&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))b.__ui.restart();});</script>
   <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
   <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
   <link rel="modulepreload" href="/assets/moments/moments.js">
@@ -79,6 +89,7 @@
         "image": "https://www.calcera.global/og-image.png",
         "@id": "https://www.calcera.global/#organization",
         "url": "https://www.calcera.global",
+        "sameAs": ["https://www.linkedin.com/company/calcera.global/", "https://www.instagram.com/calcera.global"],
         "telephone": "+94778989982",
         "address": {
           "@type": "PostalAddress",
@@ -118,7 +129,7 @@
             {
               "@type": "Service",
               "name": "Websites & Apps",
-              "description": "Websites That Convert, Web Development, Web Apps, E-Commerce Solutions and UI/UX Design."
+              "description": "Websites That Convert, Web Development, Web Apps, E-Commerce Solutions, Headless Architecture and UI/UX Design."
             },
             {
               "@type": "Service",

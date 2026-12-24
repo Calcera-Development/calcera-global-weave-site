@@ -5,6 +5,7 @@ import { MAIN_ACTION, home } from "./links";
 import { PILLARS } from "./pillars";
 import { trackEvent } from "@/lib/analytics";
 import { pillarPage, offeringsOf, industryPages, pathOf, hubVisible } from "@/content/pages";
+import { insightsVisible } from "@/content/articles";
 
 /*
   nav-mega, set as a floating rounded bar on a laptop (the client asked for a header like surge.global's):
@@ -66,7 +67,7 @@ const Nav = () => (
           </div>
         </div>
         <div className="nav__item">
-          <a className="nav__link" href={home("work")}>
+          <a className="nav__link" href="/projects">
             Portfolio{" "}
             <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </a>
@@ -108,6 +109,7 @@ const Nav = () => (
             </div>
           </div>
         )}
+        {insightsVisible() && <div className="nav__item"><a className="nav__link" href="/insights">Insights</a></div>}
         <div className="nav__item"><a className="nav__link" href="/about">About</a></div>
       </nav>
       <div className="nav__actions">

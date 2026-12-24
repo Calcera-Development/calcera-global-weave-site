@@ -245,7 +245,11 @@ a.card:hover .panel > .cover-mark { transform: scale(1.03); }
    cutting a step in half; it drops its last, queued step and keeps the height to show the rest whole */
 @media (max-width: 639px) {
   .hero__live .ui-pipe__step:last-child { display: none; }
-  .hero.hero--split .hero__media.hero__live { min-height: 290px; }
+  /* 40px under the board for the pause button (index.css below), inside the panel's corner */
+  .hero.hero--split .hero__media.hero__live { min-height: 306px; }
+  /* a service or industry page's hero has crumbs and a longer h1 over it: its board shows three steps, in a shorter panel */
+  .hero.hero--split .hero__media.hero__live.content-hero__media { min-height: 268px; margin-top: 16px; }
+  .content-hero__media.hero__live .ui-pipe__step:nth-last-child(2) { display: none; }
 }
 
 /* #services on a laptop: the hub panel fills its screen, so no blank opens between it and the service tiles' screen */
@@ -359,15 +363,27 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 .included__board .ui-pipe { width: min(100%, 600px); }
 @media (max-width: 1023px) { .included__board { margin-top: var(--s-6); padding: var(--s-4); min-height: 0; } }
 /* a phone: the breadcrumb sits closer to the h1, so the split hero keeps to one screen */
-@media (max-width: 639px) { .crumbs { margin-bottom: var(--s-2); } }
+@media (max-width: 639px) {
+  .crumbs { margin-bottom: var(--s-2); }
+  /* a four-step trail (Home / Services / pillar / offering) keeps to one line on a phone: the page's own step goes, the h1 says it */
+  .crumbs li:nth-child(4):last-child { display: none; }
+}
 
 /* #engage: the three ways to buy the work (src/components/site/Engagements.tsx) */
 .engage { list-style: none; padding: 0; margin-top: var(--s-6); }
 .engage .pillar { align-content: start; }
 .engage .engage__fits { font-weight: 600; font-size: var(--t-small); margin-top: auto; }
-/* /services #pillars on a phone: the kit lays a .g2 .wrap out as a flex column; the tiles share what the two screens leave */
+/* /services #pillars on a phone: the hub is where a buyer picks a service, so its tiles keep their line, icons and the link
+   to the service's page (the home page hides them to stay two screens); no stretching, so no tile is left half empty */
+@media (max-width: 767px) {
+  #pillars .pillar > .muted { display: block; }
+  #pillars .pillar > .link { display: inline-flex; }
+  #pillars .pillar__ics { display: flex; }
+}
+/* the hub diagram repeats the tiles' icons on a phone, so it goes, and the section grows from one screen with its tiles */
 @media (max-width: 639px) {
-  main > #pillars.g2 > .wrap > .pillars { flex: 1 0 auto; grid-auto-rows: 1fr; }
+  #pillars { --hm: 1; }
+  #pillars .svc-hub { display: none; }
 }
 /* #proof with project cards (.g2) on a phone: the lead project's big screenshot goes, the cards below carry screenshots of
    their own, so the section stays two screens */
@@ -376,3 +392,159 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   main > #proof.g2 > .wrap > :is(.group, .proof-cards) { flex: 1 0 auto; min-height: auto; }
   main > #proof.g2 > .wrap > .proof-cards { grid-auto-rows: 1fr; }
 }
+
+/* /projects (CAL-50): the service filter beside the head, then the cards; a pressed filter reads as the kit's selected tab */
+#work .pf-filter { display: grid; gap: var(--s-3); align-content: end; }
+#work .pf-filter .tab[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+#work .pf-filter__note { margin: 0; min-height: 1.5em; }
+#work .card .panel > .result-card--sm { left: 8%; right: 8%; padding: var(--s-4); gap: var(--s-3); }
+#work .card .panel > .result-card--sm .result-card__list li { padding: var(--s-2) 0; }
+/* a project page names the services it shows under its h2 */
+.project-services { margin: var(--s-4) 0 0; }
+@media (max-width: 639px) { .project-services { display: none; } }
+/* the featured card spans two columns: its panel keeps the row's height, so its window is wider, not taller */
+#work .pf-cards .card.pf-wide .panel { aspect-ratio: 5 / 2; }
+@media (max-width: 1023px) { #work .pf-cards .card.pf-wide { grid-column: span 12; } #work .pf-cards .card.span-3 { grid-column: span 6; } }
+@media (max-width: 639px) {
+  #work .pf-cards .card.pf-wide .panel { aspect-ratio: 5 / 4; }
+  /* a half-width card has no room for the list: its initials and name stand for it */
+  #work .pf-cards .card:not(.pf-wide) .panel > .result-card--sm { padding: var(--s-3); gap: 0; }
+  #work .pf-cards .card:not(.pf-wide) .panel > .result-card--sm .result-card__list { display: none; }
+  #work .pf-filter .tabs { gap: var(--s-2); }
+}
+
+/* Tap feedback (founder, 2026-12-24): a touch screen gets no hover, so a press answers the finger instead.
+   Cards shrink a little and their picture zooms in a touch; buttons press in and darken; links, menu items and
+   filters get a soft tint under the finger (in place of Safari's grey box). About 0.1 s in, 0.2 s out. Under
+   reduced motion only the colour changes. iOS shows :active only once the page listens for touches (index.html). */
+@media (hover: none), (pointer: coarse) {
+  html { -webkit-tap-highlight-color: transparent; }
+  a.card, a.menu-card { transition: transform .2s var(--m-ease, ease); }
+  a.card :is(.shot, .cover-mark, .result-card), a.menu-card img { transition: transform .2s var(--m-ease, ease); }
+  a.card:active, a.menu-card:active { transform: scale(.98); transition-duration: .1s; }
+  a.card:active :is(.shot, .cover-mark, .result-card), a.menu-card:active img { transform: scale(1.03); transition-duration: .1s; }
+  a.card:active .shot.at-low { transform: translateY(-4px) scale(1.03); }
+  .btn { transition: transform .2s var(--m-ease, ease), background-color .2s var(--m-ease, ease), color .2s var(--m-ease, ease); }
+  .btn:active { transform: translateY(1px) scale(.97); transition-duration: .1s; }
+  .btn--primary:active { background: color-mix(in oklab, var(--action, var(--accent)) 82%, #000); }
+  .btn--secondary:active { background: color-mix(in oklab, var(--ink) 12%, var(--bg)); }
+  :is(.link, .crumbs a, .nav a:not(.btn), .menu-offers a, .menu-col a, footer a:not(.btn), .tab) {
+    transition: background-color .2s var(--m-ease, ease), box-shadow .2s var(--m-ease, ease); border-radius: 6px;
+  }
+  :is(.link, .crumbs a, .nav a:not(.btn), .menu-offers a, .menu-col a, footer a:not(.btn)):active {
+    background-color: color-mix(in oklab, var(--ink) 9%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--ink) 9%, transparent); transition-duration: .1s;
+  }
+  .tab:active { background-color: color-mix(in oklab, var(--ink) 10%, transparent); transform: scale(.97); transition-duration: .1s; }
+  .tab[aria-pressed="true"]:active { background: color-mix(in oklab, var(--ink) 85%, var(--bg)); }
+}
+@media (hover: none) and (prefers-reduced-motion: reduce), (pointer: coarse) and (prefers-reduced-motion: reduce) {
+  a.card:active, a.menu-card:active, .btn:active, .tab:active,
+  a.card:active :is(.shot, .cover-mark, .result-card), a.menu-card:active img { transform: none; }
+}
+
+/* the hero's two pause buttons (its moving ground's, on .hero__media itself, and its board's, under the board in .fit) land
+   on top of each other on a phone, and the hero clips the board's: only the one on .hero__media shows there, inside its
+   corner, and index.html makes it pause and play the board too */
+@media (max-width: 639px) { .hero__media .fit > button.loop-pause.loop-pause { display: none; } }
+
+/* Insights (CAL-52): an article section's board or checklist panel fills its screen beside the words; the article cards'
+   tool icons sit in an inset panel; on a phone an article's crumbs drop the page's own name, which would wrap */
+.article-text p + p { margin-top: var(--s-4); }
+@media (min-width: 1024px) { .article-visual { min-height: 560px; } }
+/* a phone: every article section runs past its screen, so the gaps between them match */
+@media (max-width: 639px) { .article-visual { min-height: 480px; } }
+.article-check.result-card { position: static; transform: none; width: min(100%, 520px); }
+.article-check .result-card__list li { align-items: flex-start; }
+.article-cards { margin-top: var(--s-7); }
+.article-card__icons { display: flex; align-items: center; justify-content: center; gap: var(--s-5); }
+.article-card__icons { --p-h: 220px; flex: 0 0 auto; }
+.article-cards--wide .article-card__icons { --p-h: 300px; }
+.article-card__icons img { width: 44px; height: 44px; }
+@media (max-width: 639px) {
+  .article-card__icons, .article-cards--wide .article-card__icons { --p-h: 160px; }
+  /* its three cards run past a screen and a half: exactly two screens, so the next heading stays off its second */
+  #articles:has(.article-cards) { --h: 2; }
+}
+.article-links { margin-top: var(--s-5); }
+/* a phone: the FAQ column has no room for them (they push its section past a screen and a half); the article links to the page */
+@media (max-width: 639px) { .article-links { display: none; } }
+@media (max-width: 639px) { .article-hero .crumbs li:last-child { display: none; } }
+/* an article hero's contents list: its sections as links, under the buttons (hidden on a phone, where the hero has no room) */
+.article-toc { margin-top: var(--s-7); }
+.article-toc ol { list-style: none; margin: var(--s-3) 0 0; padding: 0; display: grid; gap: var(--s-2); counter-reset: toc; }
+.article-toc li { counter-increment: toc; display: flex; gap: var(--s-3); font-size: var(--t-small); }
+.article-toc li::before { content: counter(toc, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 1023px) { .article-toc { display: none; } }
+
+/* a phone hero's screenshot: its panel is too short for the window to run off its foot cleanly (a sliver of the next row
+   showed), so the window sits whole in the panel's middle, rounded on every corner, the page shown from its top */
+@media (max-width: 639px) {
+  .hero__media > .shot { top: 50%; bottom: auto; translate: 0 -50%; border-radius: 10px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+  .hero__media > .shot img { max-height: 170px; object-fit: cover; object-position: top; }
+}
+
+/* a comparison page's table (CAL-53): a white sheet on the lit panel beside the head, the tools the option we offer
+   works in as real icons above it; the last column, that option, is marked */
+.compare-panel { padding: var(--s-6); border-radius: var(--r-lg); min-height: 0; }
+.compare-table-wrap { padding: var(--s-2) var(--s-5); overflow-x: auto; margin-top: var(--s-5); }
+.compare-table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+.compare-table th, .compare-table td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-3) var(--s-3) 0; border-top: 1px solid var(--line); }
+.compare-table thead th { border-top: 0; font-weight: 500; color: var(--ink); }
+.compare-table tbody th { font-weight: 500; width: 24%; }
+.compare-table .is-ours { color: var(--ink); font-weight: 500; }
+.compare-table thead .is-ours { color: var(--accent); }
+.compare-tools { display: flex; gap: var(--s-3); }
+.compare-tools img { width: 36px; height: 36px; padding: 10px; box-sizing: content-box; border-radius: 14px; background: #fff; box-shadow: 0 6px 16px -8px rgba(21,23,28,.3); }
+@media (max-width: 1023px) { .compare-panel { margin-top: var(--s-6); } }
+@media (max-width: 639px) {
+  .compare-panel { padding: var(--s-4); }
+  .compare-table-wrap { padding: 0 var(--s-4); }
+  .compare-table thead { display: none; }
+  .compare-table tr { display: grid; grid-template-columns: 1fr; padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+  .compare-table tr:first-child { border-top: 0; }
+  .compare-table tbody th, .compare-table td { width: auto; border-top: 0; padding: var(--s-1) 0; }
+  .compare-table td::before { content: attr(data-col); display: block; color: var(--muted); font-weight: 400; }
+}
+
+/* a project page's hero lead: the full description on laptops, the one-line description on a phone, where the hero must end
+   inside the first screen */
+.project-lead--short { display: none; }
+@media (max-width: 639px) { .project-lead--full { display: none; } .project-lead--short { display: block; } }
+.article-check .result-card__list b { font-weight: 500; color: var(--ink); }
+#features .project-stack { margin-top: var(--s-5); }
+
+/* the footer's big wordmark: the kit sizes it by the width alone, but on a laptop the footer is one screen tall, so on a
+   1440x900 screen it ran into the brand row and the Services label under it (founder: "check footer", 2026-12-24). It is
+   capped by the height too */
+@media (min-width: 1024px) { .close__word { font-size: min(14.5vw, 216px, 16svh); } }
+/* the footer wordmark on a short laptop screen (under 820px tall) has no room in the one-screen footer: it is left out there */
+@media (min-width: 1024px) and (max-height: 819px) { .close__word { display: none; } }
+.faq-links { font-size: var(--t-small); }
+/* an offering chip is its link, the whole chip the target */
+.pillar__tags li:has(> a) { padding: 0; transition: border-color .2s, transform .2s; }
+.pillar__tags li:has(> a):hover { border-color: currentColor; transform: translateY(-2px); }
+.pillar__tags a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; padding: 6px 12px; }
+@media (max-width: 639px) { .pillar__tags a { min-height: 44px; padding: 0 14px; } }
+/* a pillar's offering list is in the menu and the pillar tiles on a phone: left out of its FAQ head there, which must stay in two screens */
+@media (max-width: 639px) { .faq-links--wide { display: none; } }
+/* a one-word project name ("DataBreachRights") is wider than a 320px screen at the h1 size */
+@media (max-width: 359px) { .project-hero__text h1 { font-size: 36px; } }
+/* a project's features card on a phone: the names only (the section must stay in one and a half screens) */
+@media (max-width: 639px) {
+  #features .check-more { display: none; }
+  .hero.hero--split .hero__media.hero__live.project-hero__media { min-height: 290px; }
+}
+/* /services on a phone: the Websites tile's offering chips (four, with Headless) take the pillars section past two screens */
+@media (max-width: 639px) { #pillars .pillar__tags { padding-top: 4px; } }
+/* the same on the home page's services section; the chips' type a step smaller on a phone, so a tile's four fit in two rows */
+@media (max-width: 639px) { #services .pillar__tags { padding-top: 4px; } .pillar__tags li:has(> a) { font-size: 12.5px; } .pillar__tags a { padding: 0 9px; } }
+/* /insights on a phone: the first three cards' icon panels a little taller, so the cards fill the section's two screens
+   (empty space under them made the gap to the next section twice the others) */
+@media (max-width: 639px) { #articles .article-card__icons { --p-h: 205px; } }
+/* /insights past five articles: the second section takes two screens (.g2), its second screen screenshot cards */
+.article-card__shot { position: relative; overflow: hidden; border-radius: var(--r-lg); height: var(--p-h, 300px); flex: 0 0 auto; }
+.article-card__shot .cover-mark { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 15%; }
+@media (min-width: 1024px) { .article-cards--shots .article-card__shot { --p-h: 520px; } }
+@media (max-width: 639px) { .article-card__shot { --p-h: 200px; } .article-cards--shots .shot { left: 16px; right: 16px; top: 20px; } }
+@media (max-width: 639px) { #more.g2 .article-card__icons { --p-h: 140px; } }

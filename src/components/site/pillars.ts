@@ -8,10 +8,10 @@ export const PILLARS: Pillar[] = [
   {
     id: "websites",
     name: "Websites & Apps",
-    short: "Websites, web apps and online shops",
+    short: "Websites, web apps, online shops and headless builds",
     line: "Sites that convert, and the apps your team and customers use every day.",
     icons: ["vercel-icon", "react", "shopify", "figma"],
-    tags: ["Websites That Convert", "Web Development", "Web Apps", "E-Commerce Solutions", "UI/UX Design"],
+    tags: ["Websites That Convert", "Web Development", "Web Apps", "E-Commerce Solutions", "Headless Architecture", "UI/UX Design"],
     project: "salcatel-printers",
   },
   {
