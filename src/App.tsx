@@ -26,6 +26,7 @@ export const AppRoutes = () => (
       <Route path="/services" element={<ServicesHub />} />
       <Route path="/services/:slug" element={<ContentPage kind="service" />} />
       <Route path="/industries/:slug" element={<ContentPage kind="industry" />} />
+      <Route path="/compare/:slug" element={<ContentPage kind="compare" />} />
       {/* Insights articles: one entry each in src/content/articles.ts */}
       <Route path="/insights" element={<Insights />} />
       <Route path="/insights/:slug" element={<ArticlePage />} />

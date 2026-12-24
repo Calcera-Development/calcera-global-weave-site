@@ -17,7 +17,7 @@ import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import diamondCover from "@/assets/work/diamond-dreams.webp";
 import tcwCover from "@/assets/work/tcw.webp";
 
-export type PageKind = "service" | "industry";
+export type PageKind = "service" | "industry" | "compare";
 /** a diagram spec for the kit's diagram.js (public/assets/diagrams): any layout it draws (hub, lanes, timeline, ...), with real
     icon names from public/assets/icons or "ui:<lucide name>"; layouts and presets in the tasteskill references/diagrams.md */
 export type Diagram = { layout: string; alt: string; [k: string]: unknown };
@@ -62,6 +62,8 @@ export type ContentPage = {
   /** how the work is bought (founder, 2026-12-24: engagement shapes, never prices); the items come from ENGAGEMENTS */
   engage: { h2: string; lead: string; first: EngagementId };
   faq: { h2: string; items: { q: string; a: string }[] };
+  /** a comparison page's table (CAL-53): the options as columns, one row per question a buyer weighs; its own screen after the hero */
+  compare?: { h2: string; lead: string; icons: string[]; cols: string[]; rows: { label: string; cells: string[] }[] };
 };
 
 /* The ways a client can buy the work (founder decision, 2026-12-24: shapes only, no figures). Every service page shows all
@@ -1186,10 +1188,118 @@ export const CONTENT_PAGES: ContentPage[] = [
   },
 ];
 
-/* drafts show in `vite dev` and on Vercel preview deploys only (vite.config.ts sets __SHOW_DRAFTS__) */
-export const VISIBLE_PAGES = [...CONTENT_PAGES, ...INDUSTRY_PAGES].filter((p) => p.status === "live" || __SHOW_DRAFTS__);
+/* comparison pages (site scaling plan, "later": CAL-53): buyers searching these are close to a decision. On the shared
+   template, with a comparison table after the hero; their boards and diagrams are the matching service page's, so every
+   fact on them is one the site already states. pillar: the service pages whose FAQ column links them. */
+const svc = (slug: string) => CONTENT_PAGES.find((p) => p.slug === slug)!;
+export const COMPARE_PAGES: ContentPage[] = [
+  {
+    kind: "compare",
+    slug: "agency-vs-in-house",
+    status: "live",
+    pillar: "websites",
+    name: "Agency vs in-house team",
+    title: "Agency vs in-house team for websites and marketing | Calcera Global",
+    description: "Agency, in-house team or service as software: how each one handles your website, SEO and content, who runs the work after launch, and when each fits.",
+    hero: {
+      h1: "Agency vs in-house team for websites",
+      lead: "An agency hands the work back; an in-house team must be hired. A third way builds it in Figma, WordPress and n8n, then keeps it running.",
+    },
+    heroBoard: svc("websites-and-apps").included.board,
+    compare: {
+      h2: "Agency, in-house team or service as software",
+      lead: "The questions buyers weigh before choosing, answered for each option.",
+      icons: ["figma", "wordpress", "google-search-console", "n8n"],
+      cols: ["An agency", "An in-house team", "Service as software (Calcera)"],
+      rows: [
+        { label: "What you pay for", cells: ["Hours or a project fee", "Salaries, tools and training", "An outcome, in written stages"] },
+        { label: "Who runs it after launch", cells: ["You, once it is handed back", "Your team", "We do, or your team after a handover"] },
+        { label: "Where the work lives", cells: ["Often in the agency's accounts", "In your accounts", "In your accounts and tools"] },
+        { label: "Skills on hand", cells: ["The agency's team", "Whoever you can hire", "Design, SEO, AI and engineering"] },
+        { label: "Seeing the result early", cells: ["At agreed reviews", "Day to day", "A clickable mockup before the build"] },
+        { label: "When it fits", cells: ["One-off campaigns", "Work that never stops", "Work that repeats and must keep running"] },
+      ],
+    },
+    included: {
+      h2: "What the service as software option includes",
+      lead: "The strategy, the site, and the search and content work that keep it found, built in stages and run in your accounts.",
+      board: svc("go-to-market").included.board,
+      items: [
+        { icon: "google-docs", title: "A written website content strategy", line: "Who you sell to and what each page does, before any layout." },
+        { icon: "figma", title: "A clickable website mockup", line: "Desktop and phone sizes in your brand, changed before the build." },
+        { icon: "react", title: "A website your team edits", line: "Facts and copy in data files, edited without a developer." },
+        { icon: "google-search-console", title: "Website SEO pages for each search", line: "Clean URLs, structured data and a sitemap, mapped to buyers' searches." },
+        { icon: "wordpress", title: "Website content that keeps publishing", line: "Articles and posts on a schedule, each with its SEO fields set." },
+        { icon: "n8n", title: "n8n automations we keep running", line: "Workflows we watch, fix and change as your work changes." },
+      ],
+    },
+    how: { ...svc("websites-and-apps").how, h2: "How a website and marketing project runs" },
+    engage: { h2: "Three ways to buy website and marketing work", lead: "A fixed project fits a new site. Search, content and automations work best built, then run by us.", first: "project" },
+    proof: {
+      h2: "Website and marketing work we run for clients",
+      lead: "Salcatel Printers had three decades on press and no website that showed it. We wrote its content strategy, designed it and built the MVP of its first proper website.",
+      projects: [
+        { id: "salcatel-printers", line: "A search-ready website that turns procurement searches into quote requests.", did: ["The brand and content strategy", "A design system and a page for each capability", "A quote form that asks for the service, quantity and deadline"] },
+      ],
+    },
+    faq: {
+      h2: "Questions about agencies and in-house teams",
+      items: [
+        { q: "Is an agency or an in-house team better for a website?", a: "An agency suits a one-off build you will run yourself. An in-house team suits work that never stops, if you can hire for every skill it needs. Service as software suits work that must keep running without a team to hire." },
+        { q: "Who owns the website and its accounts?", a: "You do. We build in your accounts and tools, so nothing has to move when the work ends." },
+        { q: "Can we take the work in-house later?", a: "Yes. We write down how everything works and train your team on it before we hand it over." },
+        { q: "How does a project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "compare",
+    slug: "fde-vs-staff-augmentation",
+    status: "live",
+    pillar: "fde",
+    name: "FDE vs staff augmentation",
+    title: "Forward Deployed Engineering vs staff augmentation | Calcera Global",
+    description: "Forward Deployed Engineering or staff augmentation: what each one is tied to, who shapes the work, how it ends, and which fits your engineering need.",
+    hero: {
+      h1: "Forward Deployed Engineering vs staff augmentation",
+      lead: "Staff augmentation adds people to your team for the hours you set. Forward Deployed Engineers work in your GitHub and tools on one outcome agreed in writing.",
+    },
+    heroBoard: svc("workflow-automation").included.board,
+    compare: {
+      h2: "Staff augmentation or Forward Deployed Engineering",
+      lead: "The questions engineering leads weigh before choosing, answered for each option.",
+      icons: ["github-icon", "google-meet", "n8n", "react"],
+      cols: ["Staff augmentation", "Forward Deployed Engineering"],
+      rows: [
+        { label: "What it is tied to", cells: ["Hours and tasks you set", "One outcome, agreed in writing"] },
+        { label: "Who shapes the work", cells: ["Your team", "Our engineers, with your team"] },
+        { label: "Where the work happens", cells: ["In your systems", "In your systems and on your team calls"] },
+        { label: "Who owns the code", cells: ["You do", "You do: we build in your repositories"] },
+        { label: "How it ends", cells: ["When the contract hours run out", "When the outcome lands, with a handover"] },
+        { label: "What is written down", cells: ["Whatever your team asks for", "The scope, each decision and how each system works"] },
+        { label: "When it fits", cells: ["A gap in a team that already knows the plan", "An outcome that needs shaping and building"] },
+      ],
+    },
+    included: { ...svc("forward-deployed-engineering").included, h2: "What Forward Deployed Engineering includes", lead: "Engineers who join your calls and build in your systems, with the work written down and handed over." },
+    how: { ...svc("forward-deployed-engineering").how, h2: "How a Forward Deployed Engineering engagement runs" },
+    engage: { h2: "Three ways to buy engineering work", lead: "Most engineering work is embedded engineers on one outcome. Systems we build can also be run by us once they land.", first: "embed" },
+    proof: { ...svc("forward-deployed-engineering").proof, h2: "Forward Deployed Engineering for DataBreachRights" },
+    faq: {
+      h2: "Questions about FDE and staff augmentation",
+      items: [
+        { q: "Is Forward Deployed Engineering the same as staff augmentation?", a: "No. Staff augmentation adds people for hours you set. Forward Deployed Engineers are tied to one outcome agreed in writing, and stay until it lands." },
+        { q: "When is staff augmentation the better choice?", a: "When your team already knows what to build and only needs more hands for a while." },
+        { q: "Do the engineers work in our systems?", a: "Yes: your code, your accounts and your tools, so your team sees everything as it is built." },
+        { q: "How does an engineering engagement start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+];
 
-const PREFIX: Record<PageKind, string> = { service: "/services", industry: "/industries" };
+/* drafts show in `vite dev` and on Vercel preview deploys only (vite.config.ts sets __SHOW_DRAFTS__) */
+export const VISIBLE_PAGES = [...CONTENT_PAGES, ...INDUSTRY_PAGES, ...COMPARE_PAGES].filter((p) => p.status === "live" || __SHOW_DRAFTS__);
+
+const PREFIX: Record<PageKind, string> = { service: "/services", industry: "/industries", compare: "/compare" };
 export const pathOf = (p: ContentPage) => `${PREFIX[p.kind]}/${p.slug}`;
 export const pageAt = (kind: PageKind, slug?: string) => VISIBLE_PAGES.find((p) => p.kind === kind && p.slug === slug);
 
@@ -1197,6 +1307,8 @@ export const pageAt = (kind: PageKind, slug?: string) => VISIBLE_PAGES.find((p) 
 export const pillarPage = (pillarId: string) => VISIBLE_PAGES.find((p) => p.kind === "service" && p.level === "pillar" && p.pillar === pillarId);
 export const offeringsOf = (pillarId: string) => VISIBLE_PAGES.filter((p) => p.kind === "service" && p.level === "offering" && p.pillar === pillarId);
 export const industryPages = () => VISIBLE_PAGES.filter((p) => p.kind === "industry");
+/** the comparison pages a service pillar's pages link to */
+export const comparesFor = (pillar?: string) => (pillar ? VISIBLE_PAGES.filter((p) => p.kind === "compare" && p.pillar === pillar) : []);
 /** the industry page a project proves, if one is live */
 export const industryOf = (projectId: string) => industryPages().find((p) => p.proof.projects.some((x) => x.id === projectId));
 export const pillarName = (pillarId?: string) => PILLARS.find((p) => p.id === pillarId)?.name;

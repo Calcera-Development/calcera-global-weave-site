@@ -476,3 +476,33 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 .article-toc li { counter-increment: toc; display: flex; gap: var(--s-3); font-size: var(--t-small); }
 .article-toc li::before { content: counter(toc, decimal-leading-zero); color: var(--muted); font-variant-numeric: tabular-nums; }
 @media (max-width: 1023px) { .article-toc { display: none; } }
+
+/* a phone hero's screenshot: its panel is too short for the window to run off its foot cleanly (a sliver of the next row
+   showed), so the window sits whole in the panel's middle, rounded on every corner, the page shown from its top */
+@media (max-width: 639px) {
+  .hero__media > .shot { top: 50%; bottom: auto; translate: 0 -50%; border-radius: 10px; border-bottom: 1px solid color-mix(in oklab, var(--ink) 10%, transparent); }
+  .hero__media > .shot img { max-height: 170px; object-fit: cover; object-position: top; }
+}
+
+/* a comparison page's table (CAL-53): a white sheet on the lit panel beside the head, the tools the option we offer
+   works in as real icons above it; the last column, that option, is marked */
+.compare-panel { padding: var(--s-6); border-radius: var(--r-lg); min-height: 0; }
+.compare-table-wrap { padding: var(--s-2) var(--s-5); overflow-x: auto; margin-top: var(--s-5); }
+.compare-table { width: 100%; border-collapse: collapse; font-size: var(--t-small); }
+.compare-table th, .compare-table td { text-align: left; vertical-align: top; padding: var(--s-3) var(--s-3) var(--s-3) 0; border-top: 1px solid var(--line); }
+.compare-table thead th { border-top: 0; font-weight: 500; color: var(--ink); }
+.compare-table tbody th { font-weight: 500; width: 24%; }
+.compare-table .is-ours { color: var(--ink); font-weight: 500; }
+.compare-table thead .is-ours { color: var(--accent); }
+.compare-tools { display: flex; gap: var(--s-3); }
+.compare-tools img { width: 36px; height: 36px; padding: 10px; box-sizing: content-box; border-radius: 14px; background: #fff; box-shadow: 0 6px 16px -8px rgba(21,23,28,.3); }
+@media (max-width: 1023px) { .compare-panel { margin-top: var(--s-6); } }
+@media (max-width: 639px) {
+  .compare-panel { padding: var(--s-4); }
+  .compare-table-wrap { padding: 0 var(--s-4); }
+  .compare-table thead { display: none; }
+  .compare-table tr { display: grid; grid-template-columns: 1fr; padding: var(--s-3) 0; border-top: 1px solid var(--line); }
+  .compare-table tr:first-child { border-top: 0; }
+  .compare-table tbody th, .compare-table td { width: auto; border-top: 0; padding: var(--s-1) 0; }
+  .compare-table td::before { content: attr(data-col); display: block; color: var(--muted); font-weight: 400; }
+}
