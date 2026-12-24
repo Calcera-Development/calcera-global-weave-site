@@ -9,7 +9,7 @@ import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { projects } from "@/data/projects";
-import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf } from "@/content/pages";
+import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf, toolsFor } from "@/content/pages";
 import { articlesFor, pathOfArticle } from "@/content/articles";
 import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
@@ -207,6 +207,9 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
               {/* links shown at every width: a pillar's offering pages, and the comparison pages for its service (CAL-53) */}
               {page.kind === "service" && page.level === "pillar" && offeringsOf(page.pillar!).length > 0 && (
                 <p className="faq-links faq-links--wide">Services under {page.name}: {offeringsOf(page.pillar!).map((o, i) => <span key={o.slug}>{i > 0 && ", "}<a className="link" href={pathOf(o)}>{o.name}</a></span>)}</p>
+              )}
+              {page.kind === "service" && toolsFor(page.pillar).length > 0 && (
+                <p className="faq-links faq-links--wide">Tools we build with: {toolsFor(page.pillar).map((x, i) => <span key={x.slug}>{i > 0 && ", "}<a className="link" href={pathOf(x)}>{x.crumb ?? x.name}</a></span>)}</p>
               )}
               {page.kind === "service" && comparesFor(page.pillar).length > 0 && (
                 <p className="faq-links">Compare: {comparesFor(page.pillar).map((x, i) => <span key={x.slug}>{i > 0 && ", "}<a className="link" href={pathOf(x)}>{x.name}</a></span>)}</p>
