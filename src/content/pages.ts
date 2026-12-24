@@ -11,6 +11,7 @@
   "Case Studies", and nothing that leads with Colombo.
 */
 import { PILLARS } from "@/components/site/pillars";
+import { INDUSTRY_PAGES } from "./industries";
 import type { Board } from "@/components/site/PipelineBoard";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import diamondCover from "@/assets/work/diamond-dreams.webp";
@@ -1186,7 +1187,7 @@ export const CONTENT_PAGES: ContentPage[] = [
 ];
 
 /* drafts show in `vite dev` and on Vercel preview deploys only (vite.config.ts sets __SHOW_DRAFTS__) */
-export const VISIBLE_PAGES = CONTENT_PAGES.filter((p) => p.status === "live" || __SHOW_DRAFTS__);
+export const VISIBLE_PAGES = [...CONTENT_PAGES, ...INDUSTRY_PAGES].filter((p) => p.status === "live" || __SHOW_DRAFTS__);
 
 const PREFIX: Record<PageKind, string> = { service: "/services", industry: "/industries" };
 export const pathOf = (p: ContentPage) => `${PREFIX[p.kind]}/${p.slug}`;
@@ -1196,4 +1197,6 @@ export const pageAt = (kind: PageKind, slug?: string) => VISIBLE_PAGES.find((p) 
 export const pillarPage = (pillarId: string) => VISIBLE_PAGES.find((p) => p.kind === "service" && p.level === "pillar" && p.pillar === pillarId);
 export const offeringsOf = (pillarId: string) => VISIBLE_PAGES.filter((p) => p.kind === "service" && p.level === "offering" && p.pillar === pillarId);
 export const industryPages = () => VISIBLE_PAGES.filter((p) => p.kind === "industry");
+/** the industry page a project proves, if one is live */
+export const industryOf = (projectId: string) => industryPages().find((p) => p.proof.projects.some((x) => x.id === projectId));
 export const pillarName = (pillarId?: string) => PILLARS.find((p) => p.id === pillarId)?.name;
