@@ -9,7 +9,7 @@ import { projects } from "@/data/projects";
 import NotFound from "./NotFound";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { PILLARS } from "@/components/site/pillars";
-import { pillarPage, pathOf } from "@/content/pages";
+import { pillarPage, pathOf, industryOf } from "@/content/pages";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
 
@@ -26,6 +26,7 @@ const ProjectDetail = () => {
   usePageHead(head);
 
   if (!project) return <NotFound />;
+  const ind = industryOf(project.id);
 
   const lead =
     project.liveUrl && project.liveUrlLabel && project.fullDescription.includes(project.liveUrlLabel)
@@ -66,6 +67,7 @@ const ProjectDetail = () => {
                       const name = pl.name.replace(/ \(.*\)$/, "");
                       return <span key={id}>{i > 0 && ", "}{pp ? <a className="link" href={pathOf(pp)}>{name}</a> : name}</span>;
                     })}
+                    {ind && <span>. Industry: <a className="link" href={pathOf(ind)}>{ind.name}</a></span>}
                   </p>
               </div>
               <div className="hero__media hero__live panel project-hero__media span-6 start-7">
