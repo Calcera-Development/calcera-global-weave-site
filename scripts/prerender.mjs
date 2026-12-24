@@ -29,9 +29,21 @@ const page = (head, body) => {
 
 const fileFor = (path) => (path === "/" ? join(dist, "index.html") : join(dist, `${path.slice(1)}.html`));
 
+/* the sitemap's <lastmod>: a page's date moves only when what it says changes (its title, description or rendered body),
+   never on a plain rebuild, or search engines learn to ignore the field. src/seo/lastmod.json keeps each page's hash and
+   date; the build updates it, so commit it with the change that moved it. */
+const { createHash: hashOf } = await import("node:crypto");
+const LASTMOD = join(root, "src/seo/lastmod.json");
+const today = new Date().toISOString().slice(0, 10);
+const lastmod = (() => { try { return JSON.parse(readFileSync(LASTMOD, "utf8")); } catch { return {}; } })();
+const seen = {};
+
 let n = 0;
 for (const head of PAGES) {
-  const html = page(head, render(head.path));
+  const body = render(head.path);
+  const hash = hashOf("sha256").update(`${head.title}\n${head.description}\n${body}`).digest("hex").slice(0, 16);
+  seen[head.path] = lastmod[head.path]?.hash === hash ? lastmod[head.path] : { hash, date: today };
+  const html = page(head, body);
   const file = fileFor(head.path);
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, html);
@@ -39,9 +51,9 @@ for (const head of PAGES) {
 }
 writeFileSync(join(dist, "404.html"), page(NOT_FOUND, render("/404-not-a-page")));
 
-const today = new Date().toISOString().slice(0, 10);
+writeFileSync(LASTMOD, JSON.stringify(Object.fromEntries(Object.keys(seen).sort().map((k) => [k, seen[k]])), null, 2) + "\n");
 const urls = PAGES.filter((h) => !h.noindex)
-  .map((h) => `  <url><loc>${h.path === "/" ? `${SITE}/` : SITE + h.path}</loc><lastmod>${today}</lastmod><priority>${(h.priority ?? 0.5).toFixed(1)}</priority></url>`)
+  .map((h) => `  <url><loc>${h.path === "/" ? `${SITE}/` : SITE + h.path}</loc><lastmod>${seen[h.path].date}</lastmod><priority>${(h.priority ?? 0.5).toFixed(1)}</priority></url>`)
   .join("\n");
 writeFileSync(join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`);
 
