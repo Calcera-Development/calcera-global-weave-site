@@ -398,3 +398,7 @@ export const projects: ProjectDetail[] = [
         ]
     }
 ];
+
+/* a project's results as the site prints them (CAL-40: the founder confirmed every figure, 2026-12-24); a line naming a
+   year is left out, since the site states no dates */
+export const shownImpact = (p: ProjectDetail) => p.impact.filter((x) => !/\b(19|20)\d{2}\b/.test(x));

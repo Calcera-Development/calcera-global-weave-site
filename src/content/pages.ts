@@ -11,7 +11,7 @@
   "Case Studies", and nothing that leads with Colombo.
 */
 import { PILLARS } from "@/components/site/pillars";
-import { INDUSTRY_PAGES } from "./industries";
+import { INDUSTRY_PAGES, CALLQA_PIPELINE } from "./industries";
 import type { Board } from "@/components/site/PipelineBoard";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import diamondCover from "@/assets/work/diamond-dreams.webp";
@@ -1392,6 +1392,27 @@ export const COMPARE_PAGES: ContentPage[] = [
    tools on the best stack (2026-12-24), so the set covers every tool with shipped work behind it (Claude, Figma and React too),
    at /tools/ rather than the plan's /automation/. Shopify (offered, no project yet) and the CallQA and AI Comic Book stacks
    (their facts wait on CAL-40) stay out. pillar: the service pages whose FAQ head links them. */
+/* AI Comic Book's pipeline (CAL-40: its facts confirmed by the founder, 2026-12-24), for the Next.js and Stripe tool pages */
+const COMIC_PIPELINE: Board = {
+  label: "The AI Comic Book pipeline at work: a parent uploads one photo, a model learns the child's likeness, Stable Diffusion XL draws the pages, they are made print-ready, and Stripe takes the order",
+  repo: "ai-comic-book", ref: "story-builder", run: "Every story", total: "Every story", agent: "Story agent", sha: "one photo",
+  steps: [
+    { step: "upload", name: "Photo upload", icon: "nextjs", cmd: "one photo of the child", state: "done", time: "Done" },
+    { step: "likeness", name: "Learn the likeness", icon: "ui-image", cmd: "a model for this child", state: "done", time: "Done" },
+    { step: "draw", name: "Draw the pages", icon: "ui-image", cmd: "Stable Diffusion XL", state: "done", time: "Done" },
+    { step: "print", name: "Print-ready pages", icon: "ui-printer", cmd: "300 DPI", state: "run", time: "Working", end: "Done" },
+    { step: "order", name: "Order", icon: "stripe", cmd: "Stripe Connect", state: "wait", end: "Paid" },
+  ],
+  log: [
+    ["upload", "<b>$</b>photo uploaded by the parent"],
+    ["likeness", "<b>$</b>likeness model trained on the photo"],
+    ["draw", "<b>$</b>story pages drawn, the child the same on each"],
+    ["print", "<b>$</b>pages rendered at 300 DPI", true],
+    ["order", "<b>$</b>printed copy ordered"],
+    ["order", "payment taken through Stripe Connect"],
+  ],
+};
+
 export const TOOL_PAGES: ContentPage[] = [
   {
     kind: "tool",
@@ -1622,6 +1643,172 @@ export const TOOL_PAGES: ContentPage[] = [
         { q: "Where does the React code live?", a: "In your GitHub, so you own it and your team sees every change." },
         { q: "Do you prototype a React app before building it?", a: "Yes. Every screen is clicked through in Figma before the React build starts." },
         { q: "How does a React project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    /* CAL-40 unblocked it: CallQA Insight's facts confirmed (2026-12-24) */
+    kind: "tool",
+    slug: "supabase",
+    status: "live",
+    pillar: "websites",
+    name: "Supabase development",
+    crumb: "Supabase",
+    title: "Supabase development: backends for web apps | Calcera Global",
+    description: "Supabase backends for web apps and AI tools: the database, sign-in, storage and functions behind the screens, as built for CallQA Insight.",
+    hero: {
+      h1: "Supabase development for web apps and AI tools",
+      lead: "The database, sign-in, storage and functions behind a React web app, on Supabase, as CallQA Insight runs beside the GPT-4 steps that score each call.",
+    },
+    heroBoard: CALLQA_PIPELINE,
+    included: {
+      h2: "What our Supabase development includes",
+      lead: "The backend a web app or AI tool reads and writes, set up so your team can follow it.",
+      board: svc("web-app-development").included.board,
+      items: [
+        { icon: "supabase", title: "A Supabase database for your app", line: "Tables shaped around the records your team works with." },
+        { icon: "supabase", title: "Supabase sign-in and access rules", line: "Who can see and change each record, set at the database." },
+        { icon: "supabase", title: "Supabase storage for files", line: "Recordings, documents and images kept beside their records." },
+        { icon: "supabase", title: "Supabase edge functions", line: "Server steps such as sending email, kept off the browser." },
+        { icon: "react", title: "React screens on a Supabase backend", line: "The dashboards and admins your team uses, reading the data live." },
+        { icon: "openai", title: "AI results stored in Supabase", line: "Transcripts, scores and other AI output saved where the app reads them." },
+      ],
+    },
+    how: { ...svc("web-app-development").how, h2: "How a Supabase project runs" },
+    engage: { h2: "Three ways to buy Supabase work", lead: "A new backend is usually a fixed project in stages; ongoing work fits engineers in your team.", first: "project" },
+    proof: {
+      h2: "The Supabase backend behind CallQA Insight",
+      lead: "CallQA Insight scores every call in a busy contact centre. Its backend runs on Supabase.",
+      projects: [
+        {
+          id: "callqa-insight",
+          line: "Every call transcribed, scored and stored, for 100% call coverage.",
+          did: [
+            "Built its backend on Supabase",
+            "Built the React dashboard that reads them",
+            "Score each call with GPT-4 against the centre's call scripts",
+            "Flag compliance breaches to managers as calls come in",
+          ],
+        },
+      ],
+    },
+    faq: {
+      h2: "Questions about Supabase development",
+      items: [
+        { q: "Why build a backend on Supabase?", a: "It gives a web app its database, sign-in, storage and server functions in one place, on Postgres your team can read." },
+        { q: "Can Supabase hold AI results?", a: "Yes. CallQA Insight runs on Supabase beside the Whisper and GPT-4 steps that transcribe and score each call." },
+        { q: "Who can see the data in a Supabase app?", a: "Only who the access rules allow. We set them at the database, table by table." },
+        { q: "How does a Supabase project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "tool",
+    slug: "nextjs",
+    status: "live",
+    pillar: "websites",
+    name: "Next.js development",
+    crumb: "Next.js",
+    title: "Next.js development: web apps that sell | Calcera Global",
+    description: "Next.js web apps with AI, payments and print built in, from the screens to the checkout, as built for AI Comic Book's personalised storybooks.",
+    hero: {
+      h1: "Next.js development for AI web apps",
+      lead: "Web apps in Next.js with the AI, payments and orders built in, as AI Comic Book turns one photo of a child into their own story.",
+    },
+    heroBoard: COMIC_PIPELINE,
+    included: {
+      h2: "What our Next.js development includes",
+      lead: "The app your customers use, with the steps behind it wired in.",
+      board: svc("web-app-development").included.board,
+      items: [
+        { icon: "nextjs", title: "Next.js web apps", line: "Screens rendered fast on the server, then interactive in the browser." },
+        { icon: "nextjs", title: "Next.js photo uploads", line: "Customers upload what the app needs, such as one photo of a child." },
+        { icon: "ui-image", title: "AI image steps in a Next.js app", line: "Images generated for each customer, the same character on every page." },
+        { icon: "stripe", title: "Stripe payments in Next.js", line: "Checkout and payouts through Stripe, inside the app." },
+        { icon: "ui-printer", title: "Print-ready output from Next.js", line: "Pages rendered at 300 DPI for a printed copy." },
+        { icon: "github-icon", title: "Next.js code in your GitHub", line: "The code lives in your repositories, so nothing has to move to us." },
+      ],
+    },
+    how: { ...svc("web-app-development").how, h2: "How a Next.js project runs" },
+    engage: { h2: "Three ways to buy Next.js work", lead: "A new app is usually a fixed project in stages; ongoing work fits engineers in your team.", first: "project" },
+    proof: {
+      h2: "The Next.js app behind AI Comic Book",
+      lead: "AI Comic Book makes a child the hero of their own illustrated story. Its app runs on Next.js.",
+      projects: [
+        {
+          id: "ai-comic-book",
+          line: "Over 50,000 custom stories generated in its first year.",
+          did: [
+            "Built the Next.js app parents upload a photo in",
+            "Keep the child the same character on every page",
+            "Render the pages at 300 DPI for print",
+            "Take orders and payments through Stripe Connect",
+          ],
+        },
+      ],
+    },
+    faq: {
+      h2: "Questions about Next.js development",
+      items: [
+        { q: "Why build a web app in Next.js?", a: "It renders pages on the server, so they are fast and searchable, then runs as an app in the browser." },
+        { q: "Can a Next.js app run AI steps?", a: "Yes. AI Comic Book's app trains a model on one photo and draws every page of the story with it." },
+        { q: "Can a Next.js app take payments?", a: "Yes. AI Comic Book takes orders and payments through Stripe Connect inside the app." },
+        { q: "How does a Next.js project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
+      ],
+    },
+  },
+  {
+    kind: "tool",
+    slug: "stripe",
+    status: "live",
+    pillar: "websites",
+    name: "Stripe integration",
+    crumb: "Stripe",
+    title: "Stripe integration for web apps and shops | Calcera Global",
+    description: "Stripe checkout, payments and payouts built into web apps and online shops, from the order to the confirmation, as built for AI Comic Book's printed stories.",
+    hero: {
+      h1: "Stripe integration for web apps and online shops",
+      lead: "Stripe checkout and payouts built into the app or shop itself, as AI Comic Book takes orders for printed copies of each child's story.",
+    },
+    heroBoard: svc("ecommerce-development").heroBoard,
+    included: {
+      h2: "What our Stripe integration includes",
+      lead: "Payments where the customer already is, and every order traced to its record.",
+      board: COMIC_PIPELINE,
+      items: [
+        { icon: "stripe", title: "Stripe checkout in your app or shop", line: "Customers pay without leaving the page they ordered on." },
+        { icon: "stripe", title: "Stripe Connect payouts", line: "Payments split and paid out to the right accounts." },
+        { icon: "stripe", title: "Stripe orders tied to your records", line: "Each payment matched to its order, so status stays right." },
+        { icon: "nextjs", title: "Stripe in Next.js apps", line: "Checkout wired into the app's own screens." },
+        { icon: "react", title: "Stripe in online shops", line: "A storefront's cart and checkout, paid through Stripe." },
+        { icon: "ui-printer", title: "Stripe orders that start fulfilment", line: "A paid order sets off what happens next, such as a print run." },
+      ],
+    },
+    how: { ...svc("ecommerce-development").how, h2: "How a Stripe integration project runs" },
+    engage: { h2: "Three ways to buy Stripe integration work", lead: "A checkout is usually a fixed project in stages, built into the app or shop it serves.", first: "project" },
+    proof: {
+      h2: "The Stripe payments behind AI Comic Book",
+      lead: "AI Comic Book sells printed copies of each child's story. Its orders are paid through Stripe Connect.",
+      projects: [
+        {
+          id: "ai-comic-book",
+          line: "A 70% repeat purchase rate for its seasonal story packs.",
+          did: [
+            "Take orders and payments through Stripe Connect",
+            "Built the Next.js app the orders are placed in",
+            "Render each story at 300 DPI for its printed copy",
+            "Keep the child the same character on every page",
+          ],
+        },
+      ],
+    },
+    faq: {
+      h2: "Questions about Stripe integration",
+      items: [
+        { q: "Can Stripe run inside our own app?", a: "Yes. AI Comic Book takes its orders through Stripe Connect inside its Next.js app." },
+        { q: "Can Stripe pay out to more than one account?", a: "Yes. Stripe Connect splits payments and pays them out to the right accounts." },
+        { q: "Do you build the shop as well as the payments?", a: "Yes. Our e-commerce work covers the storefront, cart and checkout, and the admin to run it." },
+        { q: "How does a Stripe integration project start?", a: "Book a consultation. We reply by email to set a call, then send a written proposal split into stages." },
       ],
     },
   },

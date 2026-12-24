@@ -548,3 +548,5 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 @media (min-width: 1024px) { .article-cards--shots .article-card__shot { --p-h: 520px; } }
 @media (max-width: 639px) { .article-card__shot { --p-h: 200px; } .article-cards--shots .shot { left: 16px; right: 16px; top: 20px; } }
 @media (max-width: 639px) { #more.g2 .article-card__icons { --p-h: 140px; } }
+/* the footer's Tools group: short names two to a row (eight tools in one column ran the footer past one screen) */
+.footer__col ul.footer__pairs { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s-4); }

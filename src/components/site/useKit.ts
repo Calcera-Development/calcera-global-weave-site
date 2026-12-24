@@ -9,7 +9,8 @@ import { useEffect } from "react";
 const KIT = ["/assets/system.js", "/assets/motion/motion.js", "/assets/layout/layout.js"];
 /* the Content-Security-Policy (vercel.json) allows no inline script that is not hashed, so a swapped-in page re-runs the
    kit and mounts its diagrams through import() of the same files: the browser keeps one copy of each module */
-const load = (src: string) => import(/* @vite-ignore */ src);
+/* a full URL, so the Vite dev server leaves it alone: it adds ?import to a bare path, which fails for a file in /public */
+const load = (src: string) => import(/* @vite-ignore */ new URL(src, window.location.origin).href);
 
 /* diagrams draw once the page has painted: mount.js alone can run before React has put the [data-diagram] boxes in;
    each mounts once, from the JSON inside it, marked so a second run of the effect leaves it alone */

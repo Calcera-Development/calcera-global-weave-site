@@ -5,7 +5,7 @@ import Shot from "@/components/site/Shot";
 import Arrow from "@/components/site/Arrow";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
-import { projects } from "@/data/projects";
+import { projects, shownImpact } from "@/data/projects";
 import NotFound from "./NotFound";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { PILLARS } from "@/components/site/pillars";
@@ -128,14 +128,14 @@ const ProjectDetail = () => {
               <p><a className="link" href="/projects">See the whole portfolio</a></p>
             </div>
             <div className="panel included__board article-visual span-6 start-7">
-              <div className="ui ui-panel result-card article-check" role="img" aria-label={`${project.title}: ${(project.cover ? project.impact : project.technologies).join("; ")}`}>
+              <div className="ui ui-panel result-card article-check" role="img" aria-label={`${project.title}: ${shownImpact(project).join("; ")}`}>
                     <div className="result-card__head">
                       <span className="ui-avatar" data-tone="4">{project.title.slice(0, 2)}</span>
-                      <span className="result-card__name">{project.cover ? "What it delivers" : "What it is built with"}</span>
+                      <span className="result-card__name">What it delivers</span>
                       <span className="ui-chip ui-chip--ink ui-chip--live">{project.stage}</span>
                     </div>
                     <ul className="result-card__list">
-                      {(project.cover ? project.impact : project.technologies).map((x) => <li key={x}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" /></svg>{x}</li>)}
+                      {shownImpact(project).map((x) => <li key={x}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" /></svg>{x}</li>)}
                     </ul>
                   </div>
             </div>

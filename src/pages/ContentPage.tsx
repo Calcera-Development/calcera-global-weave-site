@@ -8,7 +8,7 @@ import PipelineBoard from "@/components/site/PipelineBoard";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
-import { projects } from "@/data/projects";
+import { projects, shownImpact } from "@/data/projects";
 import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf, toolsFor } from "@/content/pages";
 import { articlesFor, pathOfArticle } from "@/content/articles";
 import Engagements from "@/components/site/Engagements";
@@ -177,6 +177,21 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   )}
                   <p><a className="link" href={`/projects/${firstP.id}`}>See {firstP.title} in our portfolio</a></p>
                 </div>
+                {/* a project with no screenshot shows its results, as its own page does */}
+                {!firstP.cover && (
+                  <div className="panel included__board article-visual span-6 start-7">
+                    <div className="ui ui-panel result-card article-check" role="img" aria-label={`${firstP.title}: ${shownImpact(firstP).join("; ")}`}>
+                      <div className="result-card__head">
+                        <span className="ui-avatar" data-tone="4">{firstP.title.slice(0, 2)}</span>
+                        <span className="result-card__name">What it delivers</span>
+                        <span className="ui-chip ui-chip--ink ui-chip--live">{firstP.stage}</span>
+                      </div>
+                      <ul className="result-card__list">
+                        {shownImpact(firstP).map((x) => <li key={x}><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4.5 8.2 2.3 2.3 4.7-5" /></svg>{x}</li>)}
+                      </ul>
+                    </div>
+                  </div>
+                )}
                 {firstP.cover && firstP.coverIsMark && (
                   <div className="panel shot-frame shot-frame--mark span-6 start-7">
                     <img className="cover-mark" src={firstP.cover} alt={`The ${firstP.title} brand mark`} width={1200} height={750} loading="lazy" />
