@@ -31,11 +31,12 @@ const Card = ({ a, span }: { a: Article; span: string }) => (
 
 /* the second card style: the article's project as a screenshot in a browser window (or its brand mark), its topic and title;
    a page draws one card style at most twice, and seven articles need three card rows */
-const ShotCard = ({ a, used }: { a: Article; used: Set<string> }) => {
-  const pr = a.projects.map((id) => projects.find((p) => p.id === id)).find((p) => p?.cover && !used.has(p.id)) ?? projects.find((p) => p.id === a.projects[0]);
+const ShotCard = ({ a, used, span }: { a: Article; used: Set<string>; span: string }) => {
+  /* only the article's own projects (an article with none screenshotted goes in the list beside these cards) */
+  const pr = a.projects.map((id) => projects.find((p) => p.id === id)).find((p) => p?.cover && !used.has(p.id));
   if (pr) used.add(pr.id);
   return (
-    <a className="card card--open card--link article-card article-card--shot span-6" href={pathOfArticle(a)}>
+    <a className={`card card--open card--link article-card article-card--shot ${span}`} href={pathOfArticle(a)}>
       <div className="panel article-card__shot">
         {pr?.cover && pr.coverIsMark
           ? <img className="cover-mark" src={pr.cover} alt="" width={1200} height={750} loading="lazy" />
@@ -112,7 +113,30 @@ const Insights = () => {
               </div>
               {list.length > 5 && (
                 <div className="grid article-cards article-cards--shots">
-                  {(() => { const used = new Set<string>(); return list.slice(5).map((a) => <ShotCard key={a.slug} a={a} used={used} />); })()}
+                  {(() => {
+                    /* articles whose projects have a screenshot as screenshot cards; the rest (no screenshot to show) as a list beside them */
+                    const used = new Set<string>();
+                    const rest = list.slice(5);
+                    const hasShot = (x: Article) => x.projects.some((id) => projects.find((p) => p.id === id)?.cover);
+                    const shots = rest.filter(hasShot), plain = rest.filter((x) => !hasShot(x));
+                    if (!plain.length) return shots.map((x) => <ShotCard key={x.slug} a={x} used={used} span="span-6" />);
+                    return (
+                      <>
+                        {shots.map((x) => <ShotCard key={x.slug} a={x} used={used} span={shots.length > 1 ? "span-3" : "span-6"} />)}
+                        <ul className={`article-list ${shots.length ? "span-6" : "span-12"}`}>
+                          {plain.map((x) => (
+                            <li key={x.slug}>
+                              <a className="card card--open card--link article-list__item" href={pathOfArticle(x)}>
+                                <p className="t-small muted">{x.topic}</p>
+                                <h3>{x.card}</h3>
+                                <p className="article-list__lead">{x.lead}</p>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    );
+                  })()}
                 </div>
               )}
             </div>

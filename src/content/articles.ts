@@ -469,16 +469,16 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    /* drafted 2026-12-24 for the founder's approval, after the customer-service page (CAL-64); CallQA's figures confirmed in CAL-40 */
+    /* approved by the founder 2026-12-24 (CAL-65); written after the customer-service page (CAL-64); CallQA's figures confirmed in CAL-40 */
     slug: "ai-call-quality-checks-for-customer-service",
-    status: "draft",
+    status: "live",
     pillar: "ai",
     topic: "AI & Automation",
     title: "AI call quality checks: scoring every customer service call | Calcera Global",
     description: "How AI checks every customer service call: Whisper transcribes it, GPT-4 scores it against your scripts, and managers see each agent's calls, not a sample.",
     h1: "AI call quality checks on every customer call",
     lead: "A QA team listening by hand hears 1-2% of calls. CallQA Insight transcribes every call with Whisper and scores it with GPT-4.",
-    card: "AI call quality checks for every call",
+    card: "CallQA Insight: AI checks on every call",
     icons: ["openai", "supabase", "react"],
     service: { path: "/industries/customer-service", name: "See AI call checks" },
     projects: ["callqa-insight"],
@@ -535,16 +535,16 @@ export const ARTICLES: Article[] = [
     ],
   },
   {
-    /* drafted 2026-12-24 for the founder's approval, after the Next.js and Stripe pages (CAL-64); AI Comic Book's figures confirmed in CAL-40 */
+    /* approved by the founder 2026-12-24 (CAL-65); written after the Next.js and Stripe pages (CAL-64); AI Comic Book's figures confirmed in CAL-40 */
     slug: "building-an-ai-web-app-that-takes-payments",
-    status: "draft",
+    status: "live",
     pillar: "websites",
     topic: "Websites & Apps",
     title: "Building an AI web app that takes payments | Calcera Global",
     description: "How an AI web app goes from one upload to a paid order: Next.js for the app, a model trained per customer, print-ready output and Stripe Connect payments.",
     h1: "Building an AI web app that takes payments",
     lead: "AI Comic Book turns one photo of a child into their own story, printed at 300 DPI and paid through Stripe, in one Next.js app.",
-    card: "Building an AI web app that takes payments",
+    card: "AI Comic Book: an AI web app that takes payments",
     icons: ["nextjs", "stripe", "react"],
     service: { path: "/tools/nextjs", name: "See Next.js development" },
     projects: ["ai-comic-book"],
