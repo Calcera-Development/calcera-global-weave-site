@@ -45,17 +45,16 @@ Whole-site redesign (PR #3, merged and live on calcera.global 2026-12-19; PM tas
 
 - All pages (About, ProjectDetail, Privacy, Terms, 404) are rebuilt in kit classes; the old Tailwind/shadcn page components (`components/sections/*`, `layout/HeaderNav`, `layout/Footer`, `ContactForm`) are deleted. `src/components/ui/*` (shadcn) is still in the repo but imported by nothing; it can go in a later cleanup.
 - Design gate on the built `dist/`: **GATE: PASS** (2026-12-19, after the DBR section and Title Case services) with five waivers in `.taste-skill/waivers.json` (the cap): the real phone number, the line-carries-colour moment's own panel, the hub diagram's labels read as buttons, the hub's still frame settling on phones (kit behaviour), and project names as card titles. On phones the pillar tiles show only their name and tags, so #services stays exactly two screens; adding tags there will push it over.
-- Live DataBreachRights bug spotted while capturing screenshots: its "Data Breaches in the U.S. in 2025" counter shows 0 in a headless capture.
 
 - Confirm what the "test automated push"/"test git push and vercel deployment" commits (`069675d`, `1e3294f`, `97a8753`) were verifying, and whether that setup is still in the state those commits left it in.
 - Supabase and Resend are both out of the website (CAL-69, founder 2026-12-25). The booking form opens the visitor's own email app with the request written out to hello@calcera.global, and offers a copy button; there is no server function, key or stored data. The page cannot know whether a visitor pressed send, so requests that stop there are not seen. The old Supabase project (Celcera-Global-Public-Site) was exported to the founder's Downloads folder and permanently deleted, and the `VITE_SUPABASE_*` variables are gone from Vercel.
 - **Analytics (added 2026-11-24, not yet live):** Vercel Web Analytics is wired in code but must be switched on in the Vercel dashboard (Project → Analytics → Enable), or nothing is recorded. Custom events (see below) are only collected on Vercel Pro or higher; page views work on Hobby.
 - Privacy Policy doesn't mention analytics yet. Vercel Analytics is cookieless and stores no personal data, but a one-line disclosure is good practice for UK/EU visitors.
 - The Resend and DeepSeek keys in the git history were deleted at the providers by the founder (CAL-42, 2026-12-25). The site uses neither, and the env file is untracked and ignored.
-- Direct pushes to `main` currently deploy straight to production with no PR/review step. Worth branch-protecting `main` before handing work to anyone else.
+- `main` has no branch protection and a push to it deploys straight to production (checked 2026-12-25). Proposed rule in CAL-75.
 
-- The live Sneaker Seeker demo (development.calcera.global) shows broken hero/product images: they point at a placeholder image service that isn't returning images. Its portfolio cover uses the brand mark instead of a screenshot until that's fixed (in the sneaker-seeker repo, not here); `coverIsMark: true` in `projects.ts` shows a mark whole and centred on its panel, never cropped in a browser window.
-- CallQA Insight and AI Comic Book still have no cover screenshots, and their impact stats (e.g. "95% reduction", "50,000 stories") aren't backed by a source in this repo. Confirm or soften them.
+- The live Sneaker Seeker demo (development.calcera.global) shows broken home banners (checked 2026-12-25, CAL-74). The fix is on that repo's `main` since 2026-12-07, but Vercel refuses to deploy it ("Cannot deploy from a private GitHub organization repository on the Hobby plan"). Until it is live, the portfolio cover uses the brand mark: `coverIsMark: true` in `projects.ts` shows a mark whole and centred on its panel, never cropped in a browser window.
+- CallQA Insight and AI Comic Book still have no cover screenshots (CAL-73, waiting on the founder). Their figures are confirmed (CAL-40).
 
 ## 4. Recent work log
 
