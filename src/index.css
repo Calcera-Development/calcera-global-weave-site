@@ -622,3 +622,27 @@ main.flow > section.section.client-review { padding-top: calc(var(--nav) + var(-
 .client-review .form__status:empty { position: absolute; }
 .review-terms { text-decoration: underline; text-underline-offset: 2px; }
 @media (max-width: 1023px) { .client-review .book-panel { margin-top: var(--s-6); } }
+
+/* client reviews (CAL-78): the words lead, set still. A section is as tall as its words, so one short review leaves no blank screen */
+main > section.section.reviews { height: auto; min-height: 0; padding-block: clamp(64px, 8vw, 120px); }
+main > section.section.reviews > .wrap { height: auto; }
+.review { display: grid; gap: var(--s-4); align-content: start; }
+.review blockquote { white-space: pre-line; overflow-wrap: anywhere; }
+.review--lead { gap: var(--s-5); }
+.review--lead blockquote { font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(24px, 2.6vw, 38px); line-height: 1.25; letter-spacing: -0.02em; text-wrap: pretty; }
+.review--long blockquote { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.4; letter-spacing: -0.01em; }
+.review--side blockquote, .review--line blockquote { font-size: var(--t-lead); line-height: 1.5; }
+.review figcaption { display: grid; gap: 2px; justify-items: start; font-size: var(--t-small); line-height: 1.45; }
+.review__name { font-weight: 600; }
+.review figcaption .link { margin-top: var(--s-2); }
+.review__stars { display: flex; gap: 2px; }
+.review__stars svg { width: 20px; height: 20px; fill: transparent; stroke: #b26a00; stroke-width: 1.5; stroke-linejoin: round; }
+.review__stars .is-on { fill: #f5a524; }
+.reviews__side { display: grid; gap: var(--s-6); align-content: start; }
+.reviews__side .review + .review { padding-top: var(--s-6); border-top: 1px solid var(--line); }
+.review--line { margin-top: var(--s-7); padding-top: var(--s-6); border-top: 1px solid var(--line); }
+@media (min-width: 1024px) {
+  .review--line { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); column-gap: calc(100% / 12); }
+  .review--line .review__stars { grid-column: 1 / -1; }
+}
+@media (max-width: 1023px) { .reviews__side { margin-top: var(--s-6); padding-top: var(--s-6); border-top: 1px solid var(--line); } }

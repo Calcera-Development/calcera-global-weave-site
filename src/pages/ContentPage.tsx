@@ -2,6 +2,7 @@ import { useParams } from "react-router-dom";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
+import ReviewQuote from "@/components/site/ReviewQuote";
 import Arrow from "@/components/site/Arrow";
 import WorkCard from "@/components/site/WorkCard";
 import PipelineBoard from "@/components/site/PipelineBoard";
@@ -12,6 +13,7 @@ import { useKit } from "@/components/site/useKit";
 import { projects, shownImpact } from "@/data/projects";
 import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf, toolsFor } from "@/content/pages";
 import { articlesFor, pathOfArticle } from "@/content/articles";
+import { reviewFor } from "@/content/reviews";
 import Engagements from "@/components/site/Engagements";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
@@ -43,6 +45,7 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
   const lead = byId(page.heroProject ?? page.proof.projects[0]?.id);
   const [first, ...more] = page.proof.projects;
   const firstP = first && byId(first.id);
+  const review = page.kind === "service" ? reviewFor(page.proof.projects.map((x) => x.id)) : undefined;
 
   return (
     <>
@@ -204,6 +207,7 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                   </div>
                 )}
               </div>
+              {review && <ReviewQuote review={review} size="line" link={review.project !== firstP.id} />}
               </div>
               {more.length > 0 && (
                 <div className="grid work-cards proof-cards">
