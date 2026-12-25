@@ -502,7 +502,11 @@ export const ARTICLES: Article[] = [
           "The call checks start with the audio. Each call is cleaned of background noise, then transcribed by a fine-tuned Whisper model.",
           "Every call becomes text the next step can read, with no one listening to it first.",
         ],
-        board: "ai-agents",
+        points: [
+          "Background noise cleaned from the audio.",
+          "Speech turned to text by a fine-tuned Whisper model.",
+          "Text the next step can read.",
+        ],
       },
       {
         h2: "Score each call against your own call scripts",
@@ -520,7 +524,11 @@ export const ARTICLES: Article[] = [
           "The scores land in a dashboard built in React, with each agent's calls and the team's trends over time.",
           "Managers see where training is needed as soon as calls show it, not at the next review.",
         ],
-        board: "web-app-development",
+        points: [
+          "Each agent's calls in one place.",
+          "The team's trends over time.",
+          "Training needs shown as soon as calls show them.",
+        ],
       },
       {
         h2: "What every-call checks changed for CallQA Insight",
@@ -568,7 +576,11 @@ export const ARTICLES: Article[] = [
           "A story only works if the child looks the same from the first page to the last. That was the hard part.",
           "The app trains a temporary model on the parent's photo, then Stable Diffusion XL draws every page with it, in the story's style.",
         ],
-        board: "web-app-development",
+        points: [
+          "A temporary model trained on the parent's photo.",
+          "Every page drawn with that model.",
+          "The same child from the first page to the last.",
+        ],
       },
       {
         h2: "Make the AI web app's output ready to print",
@@ -584,7 +596,11 @@ export const ARTICLES: Article[] = [
         body: [
           "The order is paid where it was made. Stripe Connect takes the payment inside the app, so the parent never leaves the story to buy it.",
         ],
-        board: "stripe#hero",
+        points: [
+          "Payment taken through Stripe Connect.",
+          "The order paid inside the app.",
+          "No leaving the story to buy it.",
+        ],
       },
       {
         h2: "What the AI web app has done for AI Comic Book",
