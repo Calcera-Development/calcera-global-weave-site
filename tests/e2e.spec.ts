@@ -160,3 +160,50 @@ test.describe("booking form", () => {
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
   });
 });
+
+/* the save is always a stand-in answer, on a live run too: a test never writes a real review */
+test.describe("client review page", () => {
+  test("is hidden: noindex, not in the sitemap, linked from no page", async ({ page }) => {
+    const res = await page.goto("/client-review");
+    expect(res!.status()).toBe(200);
+    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
+    for (const f of ["dist/sitemap.xml", "dist/llms.txt", "dist/robots.txt", ...paths.map((p) => (p === "/" ? "dist/index.html" : `dist${p}.html`))])
+      expect(readFileSync(f, "utf8"), f).not.toContain("client-review");
+  });
+  for (const width of [1440, 820, 390, 320])
+    test(`fits at ${width}`, async ({ page }) => {
+      const bad = watch(page);
+      await page.setViewportSize({ width, height: 800 });
+      await page.goto("/client-review", { waitUntil: "load" });
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+      expect(bad).toEqual([]);
+    });
+  test("an empty form marks every field and sends nothing", async ({ page }) => {
+    let sent = 0;
+    await page.route("**/api/review", (r) => { sent++; return r.fulfill({ json: { success: true } }); });
+    await page.goto("/client-review", { waitUntil: "networkidle" });
+    await page.getByRole("button", { name: "Send your review" }).click();
+    for (const f of ["name", "company", "rating", "review"]) await expect(page.locator(`#r-${f}-err`)).toBeVisible();
+    await expect(page.locator("#r-title")).not.toHaveAttribute("aria-invalid", "true");
+    await page.locator(".rating__star").nth(3).click();
+    await expect(page.locator("#r-rating-err")).toBeHidden();
+    await expect(page.locator('.rating [aria-invalid="true"]')).toHaveCount(0);
+    expect(sent).toBe(0);
+  });
+  test("a failed save keeps the words, and a good one says thanks", async ({ page }) => {
+    let ok = false, body: Record<string, string> = {};
+    await page.route("**/api/review", (r) => { body = r.request().postDataJSON(); return r.fulfill(ok ? { json: { success: true } } : { status: 502, json: {} }); });
+    await page.goto("/client-review", { waitUntil: "networkidle" });
+    await page.fill("#r-name", "Test Person"); await page.fill("#r-company", "Test & Co"); await page.fill("#r-title", "Director"); await page.fill("#r-review", "Good work.");
+    await page.locator(".rating__star").nth(2).click();
+    await page.keyboard.press("ArrowRight");
+    await expect(page.locator(".rating__text")).toHaveText("4 out of 5");
+    await page.getByRole("button", { name: "Send your review" }).click();
+    await expect(page.getByText("Not saved.")).toBeVisible();
+    await expect(page.locator("#r-review")).toHaveValue("Good work.");
+    ok = true;
+    await page.getByRole("button", { name: "Send your review" }).click();
+    await expect(page.getByRole("heading", { name: "Thank you, your review is saved" })).toBeFocused();
+    expect(body).toEqual({ name: "Test Person", company: "Test & Co", title: "Director", rating: "4", review: "Good work.", fax: "" });
+  });
+});

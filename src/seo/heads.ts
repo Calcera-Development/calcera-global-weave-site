@@ -246,6 +246,8 @@ export const PAGES: PageHead[] = [
   ...insightsHeads,
   legal("/privacy-policy", "Privacy policy", "Privacy policy | Calcera Global", "How Calcera Global collects, uses and protects the details you send through calcera.global."),
   legal("/terms-of-service", "Terms of service", "Terms of service | Calcera Global", "The terms that apply when you use calcera.global or work with Calcera Global."),
+  /* sent to clients by link only: noindex keeps it out of search, the sitemap and llms.txt */
+  { path: "/client-review", title: "Write a review | Calcera Global", description: "Tell us how your project with Calcera Global went: a star rating and a few lines in your own words.", noindex: true },
 ];
 
 /* a title search shows whole: at most 60 characters. Past that the brand suffix shortens to "| Calcera", then goes
