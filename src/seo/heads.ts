@@ -39,9 +39,9 @@ const breadcrumbLd = (crumbs: Crumb[]) => ({
 
 const home: PageHead = {
   path: "/",
-  title: "Calcera Global: Service as software for growing firms",
+  title: "Calcera Global: Service as software for enterprise teams",
   description:
-    "Service as software: websites that convert, Go-To-Market, AI agents and Forward Deployed Engineering. Calcera Global builds the outcome and keeps it running.",
+    "Outcome as a Service for enterprise teams: you agree the outcome, we build the websites, Go-To-Market, AI agents and engineering on AWS, Azure or Google Cloud.",
   priority: 1,
   jsonLd: [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`, url: abs("/"), name: "Calcera Global", publisher: { "@id": ORG_ID } },
@@ -50,9 +50,9 @@ const home: PageHead = {
 
 const about: PageHead = {
   path: "/about",
-  title: "About Calcera Global: the studio and its founder",
+  title: "About Calcera: service as software for enterprise teams",
   description:
-    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers to build and run it.",
+    "Outcome as a Service for enterprise teams: you agree the outcome, Calcera Global builds it on AWS, Azure or Google Cloud and keeps it running.",
   ogType: "profile",
   crumbs: [HOME, { name: "About", path: "/about" }],
   priority: 0.8,

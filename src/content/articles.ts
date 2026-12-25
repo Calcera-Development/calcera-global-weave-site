@@ -35,6 +35,8 @@ export type Article = {
   service: { path: string; name: string };
   /** the projects it draws on, by id: the first one's screenshot is the hero's */
   projects: string[];
+  /** the hero's pipeline board when the first project has no screenshot, as an ArticleSection board ref */
+  heroBoard?: string;
   sections: ArticleSection[];
 };
 
@@ -108,11 +110,11 @@ export const ARTICLES: Article[] = [
     status: "live",
     pillar: "ai",
     topic: "AI & Automation",
-    title: "AI agents and n8n automation for small teams | Calcera Global",
-    description: "How small teams use AI agents built on n8n and Claude to take repeat work off their hands: what an agent does, which work fits, and what keeps it safe.",
-    h1: "AI agents and n8n automation for small teams",
-    lead: "Small teams lose their week to work that follows the same steps each time. An agent built on n8n and Claude takes those steps off their hands.",
-    card: "AI agents and n8n automation for small teams",
+    title: "AI agents and n8n automation for operations teams | Calcera Global",
+    description: "How operations teams use AI agents built on n8n and Claude to take repeat work off their hands: what an agent does, which work fits, and what keeps it safe.",
+    h1: "AI agents and n8n automation for operations teams",
+    lead: "Operations teams lose their week to work that follows the same steps each time. An agent built on n8n and Claude takes those steps off their hands.",
+    card: "AI agents and n8n automation for operations teams",
     icons: ["n8n", "claude", "google-gmail"],
     service: { path: "/services/ai-and-automation", name: "See AI & Automation" },
     projects: ["databreachrights-news-engine"],
@@ -355,7 +357,7 @@ export const ARTICLES: Article[] = [
     title: "What headless architecture is, and when a site needs it | Calcera Global",
     description: "Headless architecture explained: a front end built on its own that reads your CMS or commerce backend through its API, when it is worth it, and when it is not.",
     h1: "What headless architecture is, and when a site needs it",
-    lead: "A headless site is two parts: a React front end on Vercel, and WordPress, Shopify or your own backend behind it, joined only by an API.",
+    lead: "A headless site is two parts: a React front end on your cloud, and WordPress, Shopify or your own backend behind it, joined only by an API.",
     card: "Headless architecture for websites, and when it pays",
     icons: ["react", "wordpress", "shopify"],
     service: { path: "/services/headless-architecture", name: "See Headless Architecture" },
@@ -369,7 +371,7 @@ export const ARTICLES: Article[] = [
         ],
         points: [
           "The backend: WordPress for content, Shopify or your own for a shop.",
-          "The front end: React, rendered on the server, deployed on Vercel.",
+          "The front end: React, rendered on the server, deployed to AWS, Azure or Google Cloud.",
           "Between them: the backend's API, and nothing else.",
         ],
       },
@@ -414,11 +416,11 @@ export const ARTICLES: Article[] = [
     slug: "choosing-a-stack-for-a-small-team",
     status: "live",
     topic: "Our stack",
-    title: "Choosing a website and automation stack for a small team | Calcera Global",
+    title: "Choosing a website and automation stack that scales | Calcera Global",
     description: "The stack we build with and why: Figma to design, React to build, WordPress for content, n8n to automate and Claude where a step needs reading or writing.",
-    h1: "Choosing a website and automation stack for a small team",
-    lead: "Five tools cover most of a small team's work: Figma, React, WordPress, n8n, and Claude where a step needs judgement.",
-    card: "Choosing a stack for a small team",
+    h1: "Choosing a website and automation stack that scales",
+    lead: "Five tools cover most of the work: Figma, React, WordPress, n8n, and Claude where a step needs judgement.",
+    card: "Choosing a stack that scales",
     icons: ["figma", "n8n", "claude"],
     service: { path: "/services", name: "See all our services" },
     projects: ["databreachrights-news-engine", "salcatel-printers"],
@@ -434,7 +436,7 @@ export const ARTICLES: Article[] = [
       {
         h2: "React, for the screens your team and customers use",
         body: [
-          "We build front ends, web apps and dashboards in React, in your GitHub, deployed on Vercel. The code stays readable for whoever works on it next.",
+          "We build front ends, web apps and dashboards in React, in your GitHub, deployed to AWS, Azure or Google Cloud. The code stays readable for whoever works on it next.",
           "The dashboard DataBreachRights' team uses to follow its reporting is one of them.",
         ],
         board: "web-app-development",
@@ -463,6 +465,135 @@ export const ARTICLES: Article[] = [
           "On DataBreachRights all five tools work together, from the site to the posts that go out after each article.",
         ],
         board: "ai-agents",
+      },
+    ],
+  },
+  {
+    /* approved by the founder 2026-12-24 (CAL-65); written after the customer-service page (CAL-64); CallQA's figures confirmed in CAL-40 */
+    slug: "ai-call-quality-checks-for-customer-service",
+    status: "live",
+    pillar: "ai",
+    topic: "AI & Automation",
+    title: "AI call quality checks: scoring every customer service call | Calcera Global",
+    description: "How AI checks every customer service call: Whisper transcribes it, GPT-4 scores it against your scripts, and managers see each agent's calls, not a sample.",
+    h1: "AI call quality checks on every customer call",
+    lead: "A QA team listening by hand hears 1-2% of calls. CallQA Insight transcribes every call with Whisper and scores it with GPT-4.",
+    card: "CallQA Insight: AI checks on every call",
+    icons: ["openai", "supabase", "react"],
+    service: { path: "/industries/customer-service", name: "See AI call checks" },
+    projects: ["callqa-insight"],
+    heroBoard: "customer-service#hero",
+    sections: [
+      {
+        h2: "Why manual call checks miss most calls",
+        body: [
+          "A QA team can only listen to so many calls. In the busy contact centre CallQA Insight was built for, that was 1-2% of them.",
+          "The rest went unheard, so reviews rested on a few calls each, and compliance risks went unnoticed.",
+        ],
+        points: [
+          "Most calls never reviewed at all.",
+          "Agent reviews based on a handful of calls.",
+          "Compliance breaches found late, or not at all.",
+        ],
+      },
+      {
+        h2: "Transcribe every call with Whisper",
+        body: [
+          "The call checks start with the audio. Each call is cleaned of background noise, then transcribed by a fine-tuned Whisper model.",
+          "Every call becomes text the next step can read, with no one listening to it first.",
+        ],
+        board: "ai-agents",
+      },
+      {
+        h2: "Score each call against your own call scripts",
+        body: ["GPT-4 reads each transcript and scores it on several points at once, against the centre's own call scripts rather than a generic checklist."],
+        points: [
+          "Compliance with what the script requires.",
+          "Quality points the team sets.",
+          "The customer's mood from start to finish of the call.",
+          "An alert to a manager on a breach or an urgent call.",
+        ],
+      },
+      {
+        h2: "A call quality dashboard managers coach from",
+        body: [
+          "The scores land in a dashboard built in React, with each agent's calls and the team's trends over time.",
+          "Managers see where training is needed as soon as calls show it, not at the next review.",
+        ],
+        board: "web-app-development",
+      },
+      {
+        h2: "What every-call checks changed for CallQA Insight",
+        body: ["Scoring every call changed the numbers the team works to."],
+        points: [
+          "A 95% reduction in manual QA labour cost.",
+          "Every customer call covered, not a sample.",
+          "Average CSAT up 12% within three months.",
+          "Training gaps found the moment calls show them.",
+        ],
+      },
+    ],
+  },
+  {
+    /* approved by the founder 2026-12-24 (CAL-65); written after the Next.js and Stripe pages (CAL-64); AI Comic Book's figures confirmed in CAL-40 */
+    slug: "building-an-ai-web-app-that-takes-payments",
+    status: "live",
+    pillar: "websites",
+    topic: "Websites & Apps",
+    title: "Building an AI web app that takes payments | Calcera Global",
+    description: "How an AI web app goes from one upload to a paid order: Next.js for the app, a model trained per customer, print-ready output and Stripe Connect payments.",
+    h1: "Building an AI web app that takes payments",
+    lead: "AI Comic Book turns one photo of a child into their own story, printed at 300 DPI and paid through Stripe, in one Next.js app.",
+    card: "AI Comic Book: an AI web app that takes payments",
+    icons: ["nextjs", "stripe", "react"],
+    service: { path: "/tools/nextjs", name: "See Next.js development" },
+    projects: ["ai-comic-book"],
+    heroBoard: "nextjs#hero",
+    sections: [
+      {
+        h2: "Start the AI web app from what the customer makes",
+        body: [
+          "Personalised books used to change only the character's name. AI Comic Book makes a child the hero of the story, drawn as themselves on every page.",
+          "So the app starts with the one thing a parent brings: a single photo of the child.",
+        ],
+        points: [
+          "One photo uploaded in the Next.js app.",
+          "A range of stories to put the child in.",
+          "Choices along the way that change how the story ends.",
+        ],
+      },
+      {
+        h2: "Keep the AI output the same on every page",
+        body: [
+          "A story only works if the child looks the same from the first page to the last. That was the hard part.",
+          "The app trains a temporary model on the parent's photo, then Stable Diffusion XL draws every page with it, in the story's style.",
+        ],
+        board: "web-app-development",
+      },
+      {
+        h2: "Make the AI web app's output ready to print",
+        body: ["A screen can forgive what a printed page cannot, so every page is rendered for print from the start."],
+        points: [
+          "Pages rendered at 300 DPI.",
+          "Printed copies made through print partners.",
+          "AR features that bring the characters to life on the printed book.",
+        ],
+      },
+      {
+        h2: "Take payments inside the web app with Stripe",
+        body: [
+          "The order is paid where it was made. Stripe Connect takes the payment inside the app, so the parent never leaves the story to buy it.",
+        ],
+        board: "stripe#hero",
+      },
+      {
+        h2: "What the AI web app has done for AI Comic Book",
+        body: ["The numbers from AI Comic Book's first year in the hands of parents."],
+        points: [
+          "Over 50,000 custom stories generated in year one.",
+          "A 4.9 out of 5 average rating on the App Store.",
+          "A 70% repeat purchase rate for seasonal story packs.",
+        ],
       },
     ],
   },

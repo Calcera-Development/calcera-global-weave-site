@@ -71,7 +71,8 @@ const Closing = () => (
             {toolPages().length > 0 && (
               <>
                 <h3>Tools</h3>
-                <ul>
+                {/* short names, two to a row, so the footer keeps to one screen as tool pages are added */}
+                <ul className="footer__pairs">
                   {toolPages().map((p) => <li key={p.slug}><a href={pathOf(p)}>{p.crumb ?? p.name}</a></li>)}
                 </ul>
               </>

@@ -101,7 +101,7 @@ a.card:hover .shot, .shot-frame:hover .shot { transform: translateY(-4px); }
 .panel.svc-hub { border-radius: var(--r-lg); --p-h: 600px; height: var(--p-h); display: grid; place-items: center; }
 .svc-hub .dg { width: 100%; height: 100%; }
 @media (max-width: 1023px) { .panel.svc-hub { --p-h: 380px; margin-top: var(--s-6); } }
-@media (max-width: 639px) { .panel.svc-hub { --p-h: 236px; margin-top: 4px; } }
+@media (max-width: 639px) { .panel.svc-hub { --p-h: 236px; margin-top: 4px; } .panel.svc-hub.about-hub { --p-h: 320px; } }
 
 /* legal pages: each numbered part spaced as its own block */
 .prose__body > section + section { margin-top: var(--s-7); }
@@ -548,3 +548,18 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 @media (min-width: 1024px) { .article-cards--shots .article-card__shot { --p-h: 520px; } }
 @media (max-width: 639px) { .article-card__shot { --p-h: 200px; } .article-cards--shots .shot { left: 16px; right: 16px; top: 20px; } }
 @media (max-width: 639px) { #more.g2 .article-card__icons { --p-h: 140px; } }
+/* the footer's Tools group: short names two to a row (eight tools in one column ran the footer past one screen) */
+.footer__col ul.footer__pairs { display: grid; grid-template-columns: repeat(2, max-content); column-gap: var(--s-4); }
+/* /insights past seven articles: screenshot cards two to half a row on laptops, and the articles with no screenshot as a list
+   beside them (four screenshot cards ran past the section's two screens, and read as copies of one card) */
+@media (min-width: 1024px) { .article-cards--shots:has(.span-3) .article-card__shot { --p-h: 360px; } }
+.article-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--s-6); }
+.article-list__item { display: block; padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.article-list__item h3 { margin-top: var(--s-2); }
+.article-list__lead { margin-top: var(--s-3); color: var(--muted); }
+@media (max-width: 639px) {
+  .article-list { gap: var(--s-4); }
+  .article-list__lead { display: none; }
+  #more.g2 .article-cards--shots .article-card__shot { --p-h: 128px; }
+  #more.g2 .article-card__icons { --p-h: 120px; }
+}

@@ -95,3 +95,47 @@ Articles live now:
 - https://www.calcera.global/insights/what-is-forward-deployed-engineering
 - https://www.calcera.global/insights/what-is-headless-architecture
 - https://www.calcera.global/insights/choosing-a-stack-for-a-small-team
+
+### The posts, ready to go (company page; one every two or three days, newest topics first)
+
+**1. Headless architecture**
+> A headless site is two parts: a React front end, and WordPress, Shopify or your own backend behind it, joined only by an API. Your team keeps editing where it always has, and the front end can be as fast as you need.
+>
+> When that is worth it, and when a plain fast site does the job for less:
+> https://www.calcera.global/insights/what-is-headless-architecture
+
+**2. Choosing a stack**
+> Five tools cover most of a small team's website and automation work: Figma to see the site before it is built, React for the screens people use, WordPress for the content your team edits, n8n for the work that repeats, and Claude only where a step needs judgement.
+>
+> What each one is for:
+> https://www.calcera.global/insights/choosing-a-stack-for-a-small-team
+
+**3. Service as software**
+> Most firms sell their time and hand the result back for you to run. Service as software sells the result: the outcome is agreed first, then the system that produces it is built and kept running.
+>
+> What that means in practice:
+> https://www.calcera.global/insights/service-as-software
+
+**4. AI agents and n8n**
+> Most steps in a workflow are plain automation. An AI agent should take only the few that need reading, writing or a decision, with a run log your team can check.
+>
+> How we build AI agents and n8n automation for small teams:
+> https://www.calcera.global/insights/ai-agents-and-n8n-automation-for-small-teams
+
+**5. Websites that convert**
+> A website that wins enquiries is planned before it is designed. Each page answers one search and ends in one action: a quote, an enquiry or an order.
+>
+> How to plan one:
+> https://www.calcera.global/insights/websites-that-convert
+
+**6. Go-To-Market for B2B services**
+> Positioning before pages: a B2B services firm that knows who it is for and how it sounds writes better pages, content and posts, and they all point the same way.
+>
+> The Go-To-Market plan, step by step:
+> https://www.calcera.global/insights/go-to-market-for-b2b-services
+
+**7. Forward deployed engineering**
+> Forward deployed engineers join your team, work in your systems on one outcome agreed in writing, and stay until it lands. Not hours, not a ticket queue.
+>
+> What it is, and when it fits:
+> https://www.calcera.global/insights/what-is-forward-deployed-engineering
