@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { Analytics } from "@vercel/analytics/react";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -40,9 +41,12 @@ export const AppRoutes = () => (
 );
 
 const App = () => (
-  <BrowserRouter>
-    <AppRoutes />
-  </BrowserRouter>
+  <>
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+    <Analytics />
+  </>
 );
 
 export default App;

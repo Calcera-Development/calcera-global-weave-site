@@ -7,6 +7,7 @@ import WorkCard from "@/components/site/WorkCard";
 import PipelineBoard from "@/components/site/PipelineBoard";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { MAIN_ACTION, home } from "@/components/site/links";
+import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { projects, shownImpact } from "@/data/projects";
 import { pageAt, pathOf, type PageKind, comparesFor, offeringsOf, toolsFor } from "@/content/pages";
@@ -55,7 +56,7 @@ const ContentPage = ({ kind }: { kind: PageKind }) => {
                 <h1 id="page-h">{page.hero.h1}</h1>
                 <p className="hero__lead">{page.hero.lead}</p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "content_page" })}>{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href="#proof">See the work behind it</a>
                 </div>
               </div>

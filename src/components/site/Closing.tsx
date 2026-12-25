@@ -2,6 +2,7 @@ import calceraLogo from "@/assets/calcera-logo.png";
 import { projects } from "@/data/projects";
 import Arrow from "./Arrow";
 import { MAIN_ACTION, home } from "./links";
+import { trackEvent } from "@/lib/analytics";
 import { PILLARS } from "./pillars";
 import { pillarPage, industryPages, pathOf, hubVisible, comparePages, toolPages } from "@/content/pages";
 import { insightsVisible } from "@/content/articles";
@@ -20,7 +21,7 @@ const Closing = () => (
             <h2 id="close-h">Tell us what you want to build</h2>
             <p className="t-lead">One email with what you want to build is enough to start.</p>
           </div>
-          <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
+          <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "closing" })}>{MAIN_ACTION}<Arrow /></a>
         </div>
         <p className="close__word" aria-hidden="true">Calcera</p>
       </div>

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { MAIN_ACTION } from "./links";
+import { trackEvent } from "@/lib/analytics";
 
 const TO = "hello@calcera.global";
 
@@ -24,6 +25,7 @@ const BookForm = () => {
     const href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\r?\n/g, "\r\n"))}`;
     setCopied(undefined);
     setMail(text);
+    trackEvent("contact_form_submitted"); // the email app opened; a real send cannot be observed
     window.location.href = href;
   };
 

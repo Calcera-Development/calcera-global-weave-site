@@ -4,6 +4,7 @@ import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
 import Arrow from "@/components/site/Arrow";
 import { MAIN_ACTION, home } from "@/components/site/links";
+import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { projects, shownImpact } from "@/data/projects";
 import NotFound from "./NotFound";
@@ -51,7 +52,7 @@ const ProjectDetail = () => {
                 <p className="hero__lead project-lead project-lead--full">{lead}</p>
                 <p className="hero__lead project-lead project-lead--short">{project.description}</p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "project_page" })}>{MAIN_ACTION}<Arrow /></a>
                   {project.liveUrl ? (
                     <a className="btn btn--secondary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">Visit the live site</a>
                   ) : (

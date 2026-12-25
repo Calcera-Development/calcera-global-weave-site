@@ -8,6 +8,7 @@ import PillarTiles from "@/components/site/PillarTiles";
 import Arrow from "@/components/site/Arrow";
 import BookForm from "@/components/site/BookForm";
 import { MAIN_ACTION } from "@/components/site/links";
+import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
@@ -90,7 +91,7 @@ const Index = () => {
                   Outcome as a Service: you agree the outcome; we build the websites, Go-To-Market, AI agents and engineering in your GitHub, on AWS, Azure or Google Cloud, and keep them running.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href="#book">{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--primary" href="#book" onClick={() => trackEvent("book_consultation_clicked", { location: "hero" })}>{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href="#work">See our portfolio</a>
                 </div>
               </div>
@@ -202,8 +203,8 @@ const Index = () => {
                 <p>Tell us what you want to build and where it stands today. We reply by email to set a time for a call.</p>
               </div>
               <ul className="rows">
-                <li><span className="rows__name">Email</span><span className="rows__value"><a className="link" href="mailto:hello@calcera.global">hello@calcera.global</a></span></li>
-                <li><span className="rows__name">Phone and WhatsApp</span><span className="rows__value"><a className="link" href="tel:+94778989982">+94 77 898 9982</a></span></li>
+                <li><span className="rows__name">Email</span><span className="rows__value"><a className="link" href="mailto:hello@calcera.global" onClick={() => trackEvent("contact_link_clicked", { method: "email" })}>hello@calcera.global</a></span></li>
+                <li><span className="rows__name">Phone and WhatsApp</span><span className="rows__value"><a className="link" href="tel:+94778989982" onClick={() => trackEvent("contact_link_clicked", { method: "phone" })}>+94 77 898 9982</a></span></li>
               </ul>
               <div className="stack-4">
                 <h3 className="t-card">What happens next</h3>

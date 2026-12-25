@@ -9,6 +9,7 @@ import Engagements from "@/components/site/Engagements";
 
 import { PILLAR_HUB } from "@/components/site/hub";
 import { MAIN_ACTION, home } from "@/components/site/links";
+import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { SERVICES_HUB as H, hubVisible } from "@/content/pages";
 import { headFor } from "@/seo/heads";
@@ -41,7 +42,7 @@ const ServicesHub = () => {
                 <h1 id="page-h">{H.hero.h1}</h1>
                 <p className="hero__lead">{H.hero.lead}</p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
+                  <a className="btn btn--primary" href={home("book")} onClick={() => trackEvent("book_consultation_clicked", { location: "services_hub" })}>{MAIN_ACTION}<Arrow /></a>
                   <a className="btn btn--secondary" href="#pillars">See the four services</a>
                 </div>
               </div>
