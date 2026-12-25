@@ -6,16 +6,8 @@ import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import PillarTiles from "@/components/site/PillarTiles";
 import Engagements from "@/components/site/Engagements";
-import { PILLARS } from "@/components/site/pillars";
 
-/* the four services around Calcera, one real icon each (icon tiles: the home page's HUB, with tool pills under each spoke,
-   reads as buttons beside the hero's) */
-const PILLAR_HUB = {
-  layout: "hub",
-  alt: "Calcera at the centre of its four services: " + PILLARS.map((p) => p.name).join(", ") + ".",
-  center: { label: "Calcera", icon: "/assets/brand/calcera-logo.png" },
-  spokes: PILLARS.map((p) => ({ label: p.name.replace(/ \(.*\)$/, ""), icon: p.icons[0] })),
-};
+import { PILLAR_HUB } from "@/components/site/hub";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { useKit } from "@/components/site/useKit";
 import { SERVICES_HUB as H, hubVisible } from "@/content/pages";

@@ -50,9 +50,9 @@ const home: PageHead = {
 
 const about: PageHead = {
   path: "/about",
-  title: "About Calcera Global: the studio and its founder",
+  title: "About Calcera: service as software for enterprise teams",
   description:
-    "Calcera Global sells the outcome, not the hours. Founder Aashiq Ahmed scopes every project, then brings in the engineers and designers to build and run it.",
+    "Calcera Global builds and runs websites, Go-To-Market, AI agents and engineering for enterprise teams on AWS, Azure or Google Cloud.",
   ogType: "profile",
   crumbs: [HOME, { name: "About", path: "/about" }],
   priority: 0.8,
