@@ -6,18 +6,41 @@ import { useKit } from "@/components/site/useKit";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
-import { HUB } from "@/components/site/hub";
+import { PILLAR_HUB } from "@/components/site/hub";
 import founder from "@/assets/aashiq-founder.jpg";
 
 /*
-  About: the studio and its founder (hero split with the founder's portrait), how the studio works
-  (the old site's three principles, in plain words, beside the hub of what it builds), then the shared close and footer.
+  About: the firm and its founder (hero split with the founder's portrait), the engagement model
+  (three steps beside the hub of what it builds), the platforms it builds and runs on (the page's one
+  moment), then the shared close and footer.
 */
 const PRINCIPLES = [
-  { name: "Clarity before code", line: "Every project starts with what you need to happen, written down, before a feature list." },
-  { name: "Systems before scale", line: "We build for the long run, so what we ship keeps working when you grow." },
-  { name: "Results over noise", line: "We agree the outcome first and report against it, stage by stage." },
+  { name: "A written scope for every service", line: "Every engagement starts with the outcome you need, written down and agreed, before a feature list." },
+  { name: "Architecture on AWS, Azure or Google Cloud", line: "We build in your GitHub and deploy to your AWS, Azure or Google Cloud account, so you own the code and the infrastructure." },
+  { name: "Service reports at every stage", line: "We report against the agreed outcome at every stage, then keep the system running once it is live." },
 ];
+
+const PLATFORMS = [
+  { name: "Cloud platforms", tools: "AWS, Microsoft Azure and Google Cloud" },
+  { name: "Software delivery and infrastructure", tools: "GitHub, Docker, Kubernetes and Terraform" },
+  { name: "Front-end software and commerce", tools: "React, Next.js, WordPress and Shopify" },
+  { name: "AI and automation software", tools: "Claude, OpenAI and n8n" },
+];
+
+/* #stack's diagram: the client's cloud at the hub, the platforms and delivery tools on its spokes */
+const STACK_HUB = {
+  layout: "hub",
+  alt: "The enterprise stack under every Calcera build: AWS, Azure and Google Cloud to run it; GitHub, Kubernetes and Terraform to ship it.",
+  center: { label: "Your cloud", icon: "/assets/brand/calcera-logo.png" },
+  spokes: [
+    { label: "AWS", icon: "aws" },
+    { label: "Azure", icon: "azure" },
+    { label: "Google Cloud", icon: "google-cloud" },
+    { label: "GitHub", icon: "github-icon" },
+    { label: "Kubernetes", icon: "kubernetes" },
+    { label: "Terraform", icon: "terraform" },
+  ],
+};
 
 
 const HEAD = headFor("/about");
@@ -36,10 +59,10 @@ const About = () => {
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-5">
                 <Breadcrumbs crumbs={HEAD.crumbs} />
-                <h1 id="about-hero-h">A studio that sells the outcome</h1>
+                <h1 id="about-hero-h">The team behind service as software</h1>
                 <p className="hero__lead">
-                  Aashiq Ahmed scopes every project himself, then brings in the engineers and designers it needs: the website, its launch and the agents
-                  that keep it running.
+                  Founder Aashiq Ahmed scopes every enterprise engagement, then brings in the engineers and designers it needs. We build in your
+                  GitHub and run it on AWS, Azure or Google Cloud.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>
@@ -60,26 +83,50 @@ const About = () => {
           </div>
         </section>
 
-        <section className="section" id="how" aria-labelledby="how-h">
+        <section className="section ground-surface" id="how" data-moment="line-carries-colour" data-moment-opts='{"from": "base"}' aria-labelledby="how-h">
           <div className="wrap grid grid--top">
             <div className="span-5 stack-6">
               <div className="section-head">
-                <h2 id="how-h">How the studio works</h2>
+                <h2 id="how-h">How an enterprise engagement runs</h2>
                 <p>You tell us the result you want. We scope it with you, build it in stages and keep it running once it is live.</p>
               </div>
               <ol className="steps-rows">
                 {PRINCIPLES.map((p, i) => (
                   <li key={p.name}>
                     <span className="svc__n">{String(i + 1).padStart(2, "0")}</span>
-                    <div><h3 className="t-card">{p.name}</h3><p className="muted">{p.line}</p></div>
+                    <div><h3 className="t-card">{p.name}</h3><p>{p.line}</p></div>
                   </li>
                 ))}
               </ol>
               <p><a className="link" href={home("services")}>See all four services</a></p>
             </div>
+            <div className="panel svc-hub about-hub span-6 start-7">
+              <div className="dg" data-diagram="">
+                <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(PILLAR_HUB) }} />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="stack" aria-labelledby="stack-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5 stack-6">
+              <div className="section-head">
+                <h2 id="stack-h">The enterprise platforms we build and run on</h2>
+                <p>One stack under every service: your cloud account, your repository and tools your engineers already know.</p>
+              </div>
+              <div className="faq">
+                {PLATFORMS.map((g) => (
+                  <div key={g.name} className="faq__item">
+                    <h3>{g.name}</h3>
+                    <p>{g.tools}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
             <div className="panel svc-hub span-6 start-7">
               <div className="dg" data-diagram="">
-                <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(HUB) }} />
+                <script type="application/json" dangerouslySetInnerHTML={{ __html: JSON.stringify(STACK_HUB) }} />
               </div>
             </div>
           </div>
