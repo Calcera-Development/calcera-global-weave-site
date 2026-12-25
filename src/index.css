@@ -600,3 +600,5 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   footer.footer.closing > .wrap { height: auto; }
   footer.footer.closing .close__word { margin-block: var(--s-6); }
 }
+/* the booking section grows with the line shown after a submit, which ran past one screen on a small laptop */
+@media (min-width: 1024px) { main > section#book { height: auto; min-height: 100svh; } }

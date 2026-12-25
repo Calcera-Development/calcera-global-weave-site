@@ -118,28 +118,40 @@ test("an article's contents list jumps to its section", async ({ page }) => {
   await expect(page.locator("#s3 h2")).toBeInViewport();
 });
 
-/* the mail service is never reached: every answer here is a stand-in */
+/* the form writes an email in the visitor's own app; the test reads the address it opens, and sends nothing */
 test.describe("booking form", () => {
-  const fill = async (page: Page) => {
-    await page.goto("/#book");
-    await page.fill("#f-name", "Test"); await page.fill("#f-email", "a@example.com");
-    await page.fill("#f-contact", "+15550100"); await page.fill("#f-message", "Hello");
+  const opened = async (page: Page) => {
+    const urls: string[] = [];
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.enable");
+    cdp.on("Page.frameRequestedNavigation", (e) => urls.push(e.url));
+    return urls;
   };
-  test("an empty form names each missing field and sends nothing", async ({ page }) => {
-    let sent = 0;
-    await page.route("**/api/contact", (r) => { sent++; return r.abort(); });
+  test("an empty form names each missing field and opens nothing", async ({ page }) => {
     await page.goto("/#book");
+    const urls = await opened(page);
     await page.click("#book button[type=submit]");
     await expect(page.locator("#f-name-err")).toBeVisible();
     await expect(page.locator("#f-email-err")).toBeVisible();
-    expect(sent).toBe(0);
+    expect(urls).toEqual([]);
   });
-  for (const [status, text] of [[200, "is in"], [429, "several requests"], [500, "on our side"]] as const) {
-    test(`answer ${status} is told to the visitor`, async ({ page }) => {
-      await page.route("**/api/contact", (r) => r.fulfill({ status, json: {} }));
-      await fill(page);
-      await page.click("#book button[type=submit]");
-      await expect(page.locator("[data-form-status]")).toContainText(text);
-    });
-  }
+  test("a filled form opens an email to us with the whole request, and can be copied", async ({ page, context, baseURL }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+    await page.goto("/#book");
+    await page.fill("#f-name", "Test & Co"); await page.fill("#f-email", "a@example.com");
+    await page.fill("#f-contact", "+15550100"); await page.fill("#f-message", "Hello?\nA shop, 100% ours & fast");
+    const urls = await opened(page);
+    await page.click("#book button[type=submit]");
+    await expect(page.locator("[data-form-status]")).toContainText("Press send there");
+    await expect.poll(() => urls.length).toBe(1);
+    const mail = new URL(urls[0]);
+    expect(mail.protocol + mail.pathname).toBe("mailto:hello@calcera.global");
+    expect(mail.searchParams.get("subject")).toBe("Consultation request from Test & Co");
+    const text = "Hello?\nA shop, 100% ours & fast\n\nName: Test & Co\nEmail: a@example.com\nPhone or WhatsApp: +15550100";
+    expect(mail.searchParams.get("body")!.replace(/\r\n/g, "\n")).toBe(text);
+    await expect(page.locator("#f-message")).toHaveValue(/A shop/);
+    await page.getByRole("button", { name: "Copy your request" }).click();
+    await expect(page.locator("[data-form-status]")).toContainText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  });
 });
