@@ -39,9 +39,9 @@ const breadcrumbLd = (crumbs: Crumb[]) => ({
 
 const home: PageHead = {
   path: "/",
-  title: "Calcera Global: Service as software for growing firms",
+  title: "Calcera Global: Service as software for enterprise teams",
   description:
-    "Service as software: websites that convert, Go-To-Market, AI agents and Forward Deployed Engineering. Calcera Global builds the outcome and keeps it running.",
+    "Service as software for enterprise teams: websites, Go-To-Market, AI agents and Forward Deployed Engineering, built and run on AWS, Azure or Google Cloud.",
   priority: 1,
   jsonLd: [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`, url: abs("/"), name: "Calcera Global", publisher: { "@id": ORG_ID } },

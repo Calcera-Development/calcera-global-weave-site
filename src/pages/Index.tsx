@@ -85,9 +85,9 @@ const Index = () => {
           <div className="wrap">
             <div className="hero-text grid hero__grid">
               <div className="hero__text span-6">
-                <h1 id="hero-h">Service as software for growing firms</h1>
+                <h1 id="hero-h">Service as software for enterprise teams</h1>
                 <p className="hero__lead">
-                  Websites that convert, Go-To-Market, AI agents and Forward Deployed Engineers in your team. Tell us the outcome you want; we build it and keep it running.
+                  Websites, Go-To-Market, AI agents and Forward Deployed Engineers, built in your GitHub and run on your cloud: AWS, Azure or Google Cloud. Tell us the outcome; we build it and keep it running.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#book">{MAIN_ACTION}<Arrow /></a>

@@ -259,14 +259,14 @@ export const CONTENT_PAGES: ContentPage[] = [
       ],
       diagram: {
         layout: "hub",
-        alt: "The tools a website project uses: Google Meet and Google Docs to scope it, Figma to design it, React and Vercel to build it, Search Console to be found.",
+        alt: "The tools a website project uses: Google Docs to scope it, Figma to design it, React to build it, AWS or Azure to run it, Search Console to be found.",
         center: { label: "Your website", icon: "/assets/brand/calcera-logo.png" },
         spokes: [
-          { label: "Google Meet", icon: "google-meet" },
           { label: "Google Docs", icon: "google-docs" },
           { label: "Figma", icon: "figma" },
           { label: "React", icon: "react" },
-          { label: "Vercel", icon: "vercel-icon" },
+          { label: "AWS", icon: "aws" },
+          { label: "Azure", icon: "azure" },
           { label: "Search Console", icon: "google-search-console" },
         ],
       },
@@ -646,15 +646,15 @@ export const CONTENT_PAGES: ContentPage[] = [
       ],
       diagram: {
         layout: "hub",
-        alt: "The tools a web app project uses: Google Meet and Google Docs to scope it, Figma to prototype it, React and GitHub to build it, Vercel to run it.",
+        alt: "The tools a web app project uses: Figma to prototype it, React and GitHub to build it, Docker and Kubernetes to package and run it, Terraform to set up its cloud on AWS.",
         center: { label: "Your web app", icon: "/assets/brand/calcera-logo.png" },
         spokes: [
-          { label: "Google Meet", icon: "google-meet" },
-          { label: "Google Docs", icon: "google-docs" },
           { label: "Figma", icon: "figma" },
           { label: "React", icon: "react" },
           { label: "GitHub", icon: "github-icon" },
-          { label: "Vercel", icon: "vercel-icon" },
+          { label: "Docker", icon: "docker" },
+          { label: "Kubernetes", icon: "kubernetes" },
+          { label: "AWS", icon: "aws" },
         ],
       },
     },
@@ -815,7 +815,7 @@ export const CONTENT_PAGES: ContentPage[] = [
       "Headless websites and shops: a fast React front end on its own, reading your CMS or commerce backend through its API, so each can change without the other.",
     hero: {
       h1: "Headless architecture for websites and shops",
-      lead: "We split the front end from your CMS or commerce backend: a fast React front end on Vercel, reading WordPress, Shopify or your own backend through its API.",
+      lead: "A React front end on AWS, Azure or Google Cloud, reading WordPress, Shopify or your own backend through its API.",
     },
     /* heroBoard and included.board: the e-commerce page's storefront and admin boards, set after CONTENT_PAGES (below svc) */
     included: {
@@ -828,7 +828,7 @@ export const CONTENT_PAGES: ContentPage[] = [
         { icon: "wordpress", title: "A headless CMS your team edits", line: "Pages and articles in WordPress or another CMS, served to the front end by its API." },
         { icon: "shopify", title: "A headless commerce backend", line: "Products, variants, stock and orders in Shopify or a backend of your own." },
         { icon: "n8n", title: "Headless API integrations", line: "Forms, your CRM and your other tools joined to the backend through their APIs." },
-        { icon: "vercel-icon", title: "Headless front end deploys on Vercel", line: "Each change previewed, then deployed, without touching the backend." },
+        { icon: "aws", title: "Headless front ends on your cloud", line: "Deployed to AWS, Azure or Google Cloud, each change previewed first, the backend untouched." },
       ],
     },
     how: {
@@ -841,14 +841,14 @@ export const CONTENT_PAGES: ContentPage[] = [
       ],
       diagram: {
         layout: "hub",
-        alt: "The tools a headless architecture project uses: Google Docs to model it, Figma to prototype it, React and GitHub to build the front end, Vercel to run it, and WordPress or Shopify as the backend it reads.",
+        alt: "The tools a headless architecture project uses: Google Docs to model it, Figma to prototype it, React and GitHub to build the front end, AWS to run it, and WordPress or Shopify as the backend it reads.",
         center: { label: "Your headless build", icon: "/assets/brand/calcera-logo.png" },
         spokes: [
           { label: "Google Docs", icon: "google-docs" },
           { label: "Figma", icon: "figma" },
           { label: "React", icon: "react" },
           { label: "GitHub", icon: "github-icon" },
-          { label: "Vercel", icon: "vercel-icon" },
+          { label: "AWS", icon: "aws" },
           { label: "WordPress", icon: "wordpress" },
           { label: "Shopify", icon: "shopify" },
         ],
@@ -1606,10 +1606,10 @@ export const TOOL_PAGES: ContentPage[] = [
     name: "React development",
     crumb: "React",
     title: "React development: web apps, dashboards and shops | Calcera Global",
-    description: "React web apps, dashboards and shop admins, prototyped in Figma first, then built in your GitHub and deployed on Vercel for your team to use.",
+    description: "React web apps, dashboards and shop admins, prototyped in Figma first, then built in your GitHub and deployed to AWS, Azure or Google Cloud.",
     hero: {
       h1: "React development for web apps and dashboards",
-      lead: "Web apps, dashboards and shop admins in React, prototyped in Figma first, built in your GitHub and deployed on Vercel.",
+      lead: "Web apps, dashboards and shop admins in React, prototyped in Figma first, built in your GitHub and deployed to AWS, Azure or Google Cloud.",
     },
     heroBoard: svc("web-app-development").included.board,
     included: {
@@ -1621,7 +1621,7 @@ export const TOOL_PAGES: ContentPage[] = [
         { icon: "react", title: "Headless React front ends", line: "A React front end reading your CMS or commerce backend through its API." },
         { icon: "figma", title: "A Figma prototype before the React build", line: "Every screen clicked through before a line of production code." },
         { icon: "github-icon", title: "React code in your GitHub", line: "The code lives in your repositories, so nothing has to move to us." },
-        { icon: "vercel-icon", title: "React apps deployed on Vercel", line: "Each change deployed and previewed before it goes live." },
+        { icon: "aws", title: "React apps on your cloud", line: "Deployed to AWS, Azure or Google Cloud, each change previewed before it goes live." },
         { icon: "google-docs", title: "React apps written down", line: "How each part works, kept where your team can read it." },
       ],
     },
@@ -1631,7 +1631,7 @@ export const TOOL_PAGES: ContentPage[] = [
       steps: [
         { name: "Scope the React app", line: "A call on who uses it and what they do, then the screens in writing." },
         { name: "A Figma prototype of the React app", line: "Every screen clicked through and changed before the React build." },
-        { name: "Build the React app in your GitHub", line: "Built and deployed on Vercel, each change previewed before it goes live." },
+        { name: "Build the React app in your GitHub", line: "Built, then deployed to AWS, Azure or Google Cloud, each change previewed first." },
       ],
     },
     engage: { h2: "Three ways to buy React work", lead: "A new app is usually a fixed project in stages; ongoing work fits engineers in your team.", first: "project" },
