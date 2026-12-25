@@ -207,3 +207,7 @@ test.describe("client review page", () => {
     expect(body).toEqual({ name: "Test Person", company: "Test & Co", title: "Director", rating: "4", review: "Good work.", fax: "" });
   });
 });
+
+test("no sample review reaches the built site", () => {
+  for (const p of paths) expect(readFileSync(p === "/" ? "dist/index.html" : `dist${p}.html`, "utf8"), p).not.toContain("Sample review");
+});

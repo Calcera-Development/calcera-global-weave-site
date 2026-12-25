@@ -6,6 +6,7 @@ import PipelineBoard, { type Board } from "@/components/site/PipelineBoard";
 import { HUB } from "@/components/site/hub";
 import PillarTiles from "@/components/site/PillarTiles";
 import Arrow from "@/components/site/Arrow";
+import ReviewQuote from "@/components/site/ReviewQuote";
 import BookForm from "@/components/site/BookForm";
 import { MAIN_ACTION } from "@/components/site/links";
 import { trackEvent } from "@/lib/analytics";
@@ -13,6 +14,7 @@ import { useKit } from "@/components/site/useKit";
 import { headFor } from "@/seo/heads";
 import { usePageHead } from "@/seo/usePageHead";
 import { projects } from "@/data/projects";
+import { reviews } from "@/content/reviews";
 import dbrHome from "@/assets/work/databreachrights-home.jpg";
 import founder from "@/assets/aashiq-founder.jpg";
 
@@ -170,6 +172,21 @@ const Index = () => {
             <PillarTiles />
           </div>
         </section>
+
+        {/* REVIEWS: approved client reviews, one large and up to two beside it; no section at all until there is one */}
+        {reviews.length > 0 && (
+          <section className="section reviews" id="reviews" aria-labelledby="reviews-h">
+            <div className="wrap">
+              <div className="section-head"><h2 id="reviews-h">What clients say about our work</h2></div>
+              <div className="grid grid--top">
+                <div className={reviews.length > 1 ? "span-7" : "span-10"}><ReviewQuote review={reviews[0]} size="lead" /></div>
+                {reviews.length > 1 && (
+                  <div className="span-4 start-9 reviews__side">{reviews.slice(1, 3).map((r) => <ReviewQuote key={r.id} review={r} size="side" />)}</div>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* ABOUT: the founder */}
         <section className="section" id="about" aria-labelledby="about-h">

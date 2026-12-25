@@ -2,11 +2,13 @@ import { useParams } from "react-router-dom";
 import Nav from "@/components/site/Nav";
 import Closing from "@/components/site/Closing";
 import Shot from "@/components/site/Shot";
+import ReviewQuote from "@/components/site/ReviewQuote";
 import Arrow from "@/components/site/Arrow";
 import { MAIN_ACTION, home } from "@/components/site/links";
 import { trackEvent } from "@/lib/analytics";
 import { useKit } from "@/components/site/useKit";
 import { projects, shownImpact } from "@/data/projects";
+import { reviewOf } from "@/content/reviews";
 import NotFound from "./NotFound";
 import Breadcrumbs from "@/components/site/Breadcrumbs";
 import { PILLARS } from "@/components/site/pillars";
@@ -28,6 +30,7 @@ const ProjectDetail = () => {
 
   if (!project) return <NotFound />;
   const ind = industryOf(project.id);
+  const review = reviewOf(project.id);
 
   const lead =
     project.liveUrl && project.liveUrlLabel && project.fullDescription.includes(project.liveUrlLabel)
@@ -142,6 +145,16 @@ const ProjectDetail = () => {
             </div>
           </div>
         </section>
+
+        {/* this client's own review, once the founder has approved one */}
+        {review && (
+          <section className="section reviews" id="review" aria-labelledby="review-h">
+            <div className="wrap">
+              <div className="section-head"><h2 id="review-h">{project.title}, in the client's words</h2></div>
+              <div className="grid"><div className="span-10"><ReviewQuote review={review} size="lead" link={false} /></div></div>
+            </div>
+          </section>
+        )}
       </main>
       <Closing />
     </>
