@@ -61,8 +61,8 @@ const About = () => {
                 <Breadcrumbs crumbs={HEAD.crumbs} />
                 <h1 id="about-hero-h">The team behind service as software</h1>
                 <p className="hero__lead">
-                  Founder Aashiq Ahmed scopes every enterprise engagement, then brings in the engineers and designers it needs. We build in your
-                  GitHub and run it on AWS, Azure or Google Cloud.
+                  Outcome as a Service: you agree the outcome, we build it in your GitHub, on AWS, Azure or Google Cloud, and keep it running.
+                  Founder Aashiq Ahmed scopes every enterprise engagement.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href={home("book")}>{MAIN_ACTION}<Arrow /></a>

@@ -87,7 +87,7 @@ const Index = () => {
               <div className="hero__text span-6">
                 <h1 id="hero-h">Service as software for enterprise teams</h1>
                 <p className="hero__lead">
-                  Websites, Go-To-Market, AI agents and Forward Deployed Engineers, built in your GitHub and run on your cloud: AWS, Azure or Google Cloud. Tell us the outcome; we build it and keep it running.
+                  Outcome as a Service: you agree the outcome; we build the websites, Go-To-Market, AI agents and engineering in your GitHub, on AWS, Azure or Google Cloud, and keep them running.
                 </p>
                 <div className="btn-row">
                   <a className="btn btn--primary" href="#book">{MAIN_ACTION}<Arrow /></a>

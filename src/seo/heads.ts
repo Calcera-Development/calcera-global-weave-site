@@ -41,7 +41,7 @@ const home: PageHead = {
   path: "/",
   title: "Calcera Global: Service as software for enterprise teams",
   description:
-    "Service as software for enterprise teams: websites, Go-To-Market, AI agents and Forward Deployed Engineering, built and run on AWS, Azure or Google Cloud.",
+    "Outcome as a Service for enterprise teams: you agree the outcome, we build the websites, Go-To-Market, AI agents and engineering on AWS, Azure or Google Cloud.",
   priority: 1,
   jsonLd: [
     { "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE}/#website`, url: abs("/"), name: "Calcera Global", publisher: { "@id": ORG_ID } },
@@ -52,7 +52,7 @@ const about: PageHead = {
   path: "/about",
   title: "About Calcera: service as software for enterprise teams",
   description:
-    "Calcera Global builds and runs websites, Go-To-Market, AI agents and engineering for enterprise teams on AWS, Azure or Google Cloud.",
+    "Outcome as a Service for enterprise teams: you agree the outcome, Calcera Global builds it on AWS, Azure or Google Cloud and keeps it running.",
   ogType: "profile",
   crumbs: [HOME, { name: "About", path: "/about" }],
   priority: 0.8,
