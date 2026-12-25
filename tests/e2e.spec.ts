@@ -14,6 +14,11 @@ const watch = (page: Page) => {
   return bad;
 };
 
+/* Vercel serves its analytics script on the live site only, so a local run gets an empty one; a live run loads the real one */
+test.beforeEach(async ({ page }) => {
+  if (!process.env.BASE_URL) await page.route("**/_vercel/insights/**", (r) => r.fulfill({ contentType: "text/javascript", body: "" }));
+});
+
 test("the sitemap lists the whole site", () => { expect(paths.length).toBeGreaterThanOrEqual(49); });
 
 for (const path of paths) {
