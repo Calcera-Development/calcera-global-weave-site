@@ -602,3 +602,23 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
 }
 /* the booking section grows with the line shown after a submit, which ran past one screen on a small laptop */
 @media (min-width: 1024px) { main > section#book { height: auto; min-height: 100svh; } }
+
+/* /client-review: clear of the fixed header; the stars are radio buttons laid under their drawings */
+main.flow > section.section.client-review { padding-top: calc(var(--nav) + var(--s-8)); }
+.client-review .book-panel textarea { min-height: 160px; }
+.rating { border: 0; padding: 0; margin: 0; min-width: 0; }
+.rating legend { padding: 0; margin-bottom: var(--s-2); }
+.rating__row { display: flex; flex-wrap: wrap; align-items: center; margin-left: -6px; }
+.rating__star { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--r-sm); cursor: pointer; }
+.field .rating__star input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.rating__star svg { width: 32px; height: 32px; fill: transparent; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; transition: transform .15s; }
+.rating__star.is-on svg { fill: #f5a524; stroke: #b26a00; }
+@media (hover: hover) { .rating__star:hover svg { transform: scale(1.1); } }
+.rating__star:active svg { transform: scale(.94); }
+.rating__star:has(input:focus-visible) { outline: 2px solid var(--ink); outline-offset: -2px; }
+.rating__star:has(input[aria-invalid="true"]) svg { stroke: var(--error); stroke-width: 2; }
+.rating__text { margin-left: var(--s-3); font-weight: 500; }
+.trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.client-review .form__status:empty { position: absolute; }
+.review-terms { text-decoration: underline; text-underline-offset: 2px; }
+@media (max-width: 1023px) { .client-review .book-panel { margin-top: var(--s-6); } }

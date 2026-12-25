@@ -12,6 +12,7 @@ import Portfolio from "./pages/Portfolio";
 import ContentPage from "./pages/ContentPage";
 import Insights from "./pages/Insights";
 import ArticlePage from "./pages/Article";
+import ClientReview from "./pages/ClientReview";
 
 /* the routes, shared by the browser (App) and the build's prerender (entry-server.tsx). A new page also needs its head in src/seo/heads.ts */
 export const AppRoutes = () => (
@@ -32,6 +33,8 @@ export const AppRoutes = () => (
       {/* Insights articles: one entry each in src/content/articles.ts */}
       <Route path="/insights" element={<Insights />} />
       <Route path="/insights/:slug" element={<ArticlePage />} />
+      {/* sent to clients by link only, never linked from the site */}
+      <Route path="/client-review" element={<ClientReview />} />
       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/terms-of-service" element={<TermsOfService />} />
       {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
