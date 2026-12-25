@@ -60,7 +60,7 @@ const ReviewForm = () => {
         <p className="field__error" id="r-company-err" hidden>Write your company's name.</p>
       </div>
       <div className="field field--full">
-        <label htmlFor="r-title">Job title (optional)</label>
+        <label htmlFor="r-title">Your role (optional)</label>
         <input id="r-title" name="title" type="text" autoComplete="organization-title" maxLength={100} />
       </div>
       <fieldset className="field field--full rating">
@@ -83,7 +83,7 @@ const ReviewForm = () => {
       </div>
       {/* the spam trap: off the screen, out of the tab order, and never named to a screen reader */}
       <div className="trap" aria-hidden="true"><label htmlFor="r-fax">Leave this empty</label><input id="r-fax" name="fax" type="text" tabIndex={-1} autoComplete="off" /></div>
-      <p className="t-small">By sending this, you agree that we may show your review, name, job title and company on calcera.global. See our <a className="review-terms" href="/privacy-policy">privacy policy</a>.</p>
+      <p className="t-small">By sending this, you agree that we may show your review, name, role and company on calcera.global. See our <a className="review-terms" href="/privacy-policy">privacy policy</a>.</p>
       <div className="btn-row">
         <button className="btn btn--primary" type="submit" disabled={state === "sending"} aria-busy={state === "sending"}>Send your review</button>
       </div>
