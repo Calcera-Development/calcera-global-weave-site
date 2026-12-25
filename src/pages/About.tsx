@@ -53,7 +53,7 @@ const About = () => {
   return (
     <>
       <Nav />
-      <main id="top">
+      <main id="top" className="flow">
         <section className="hero hero--split" data-enter aria-labelledby="about-hero-h">
           <div className="wrap">
             <div className="hero-text grid hero__grid">
