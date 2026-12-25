@@ -25,7 +25,7 @@ Whole-site redesign (PR #3, merged and live on calcera.global 2026-12-19; PM tas
 - `npm run build` = client build, then an SSR build of `src/entry-server.tsx`, then `scripts/prerender.mjs`, which writes each page to its own HTML (`dist/about.html`, `dist/projects/<id>.html`), `dist/404.html` and `dist/sitemap.xml`. The browser still renders with `createRoot` (not hydrate), so the kit boots exactly as before; the prerendered HTML is for crawlers, link previews and first paint. `npm run build:client` is the old browser-only build.
 - `vercel.json`: `cleanUrls: true`, `trailingSlash: false`, and no catch-all rewrite, so unknown URLs get the real 404 page with a 404 status (before, every URL returned the home page with 200).
 - Canonical host is `https://www.calcera.global` everywhere (canonicals, og:url, sitemap, robots.txt, JSON-LD `@id` `#organization`). The apex domain redirects to www at Vercel.
-- Gotchas: code that runs at import time must not touch browser globals (the Supabase client now guards `localStorage`); the SSR build skips `manualChunks` (vite.config.ts `isSsrBuild`); the og-image is 1080x1080 (the old tags said 1200x630).
+- Gotchas: code that runs at import time must not touch browser globals (such as `localStorage`); the SSR build skips `manualChunks` (vite.config.ts `isSsrBuild`); the og-image is 1080x1080 (the old tags said 1200x630).
 - The gate's hero-lines check (it fills the h1 to 45 characters) only runs now that the HTML has content: the home hero's text column went from span-5 to span-6 to pass it, the heading now on two lines at 1440.
 
 ## Content page template (2026-12-24, CAL-47, CAL-48)
@@ -46,7 +46,7 @@ Whole-site redesign (PR #3, merged and live on calcera.global 2026-12-19; PM tas
 - Live DataBreachRights bug spotted while capturing screenshots: its "Data Breaches in the U.S. in 2025" counter shows 0 in a headless capture.
 
 - Confirm what the "test automated push"/"test git push and vercel deployment" commits (`069675d`, `1e3294f`, `97a8753`) were verifying, and whether that setup is still in the state those commits left it in.
-- The `ai-diagnostic` and `send-diagnostic-report` Supabase edge functions (`supabase/functions/`) are still deployed and callable even though nothing in the frontend links to them anymore. Undeploying those needs separate Supabase dashboard/CLI access — not done as part of the frontend removal.
+- Supabase is out of the website (CAL-69, founder 2026-12-25: "lets get rid of it"). Its free project had paused itself, which broke the booking form. The form now posts to `/api/contact` (`api/contact.ts`, a Vercel function that mails through Resend and stores nothing). It needs `RESEND_API_KEY` in Vercel (Production and Preview), then a redeploy; until then the form shows its error line and hello@calcera.global. The WhatsApp (Twilio) alert was not carried over. Still open: delete the old Supabase project Celcera-Global-Public-Site and the three unused `VITE_SUPABASE_*` variables in Vercel. The Supabase tool page and CallQA copy stay: they describe client work.
 - `.env` is committed to the repo with live secret keys (`AI_API_KEY`, `RESEND_API_KEY`) — flagged previously, still unresolved. Rotate the keys and untrack the file before giving anyone else repo access.
 - Direct pushes to `main` currently deploy straight to production with no PR/review step. Worth branch-protecting `main` before handing work to anyone else.
 

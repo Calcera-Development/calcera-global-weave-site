@@ -1,12 +1,11 @@
 import { useRef, useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
 import { MAIN_ACTION } from "./links";
 
 /*
   The kit's form recipe (system.md, Forms). system.js checks every field on submit and puts each
   reason under its field; when it finds a fault it cancels the submit, and nothing is sent here.
   A form that passes is sent to the studio's mail function, and only an answer from it shows the
-  sent line. A failure keeps everything typed. The mail function (supabase/functions/send-contact-email)
+  sent line. A failure keeps everything typed. The mail function (api/contact.ts, on Vercel)
   checks the same limits again, drops a filled spam trap, and refuses more than a few sends an hour from one address.
 */
 const BookForm = () => {
@@ -22,16 +21,17 @@ const BookForm = () => {
     setBusy(true);
     const wait = window.setTimeout(() => say("Sending"), 300);
     try {
-      const { error } = await supabase.functions.invoke("send-contact-email", {
-        body: { name: data.name, email: data.email, contact: data.contact, message: data.message, website: data.website },
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: data.name, email: data.email, contact: data.contact, message: data.message, website: data.website }),
       });
-      if (error) throw error;
+      if (res.status === 429) { say("Not sent: this connection has sent several requests in the last hour. Email hello@calcera.global and we will reply."); return; }
+      if (!res.ok) throw new Error(`contact ${res.status}`);
       form.reset();
       say("Your consultation request is in. We reply by email.");
-    } catch (err) {
-      const code = (err as { context?: { status?: number } })?.context?.status;
-      if (code === 429) { say("Not sent: this connection has sent several requests in the last hour. Email hello@calcera.global and we will reply."); return; }
-      say("Not sent: the connection failed. Your words are still here, so try again, or email hello@calcera.global.");
+    } catch {
+      say("Not sent: something went wrong on our side. Your words are still here, so try again, or email hello@calcera.global.");
     } finally {
       window.clearTimeout(wait);
       setBusy(false);
