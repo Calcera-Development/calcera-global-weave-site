@@ -41,6 +41,9 @@ export async function POST(req: Request): Promise<Response> {
     if (!field(k)) return json(400, { error: `The ${k} is missing.` });
     if (field(k).length > LIMITS[k]) return json(400, { error: `The ${k} is too long.` });
   }
+  // the one optional field: absent or empty is fine, anything else must be short text
+  const title = body.title ?? "";
+  if (typeof title !== "string" || title.trim().length > 100) return json(400, { error: "The job title is not valid." });
   const rating = Number(body.rating);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return json(400, { error: "The rating must be 1 to 5." });
 
@@ -55,6 +58,7 @@ export async function POST(req: Request): Promise<Response> {
     submittedAt,
     name: field("name").replace(/\s+/g, " "),
     company: field("company").replace(/\s+/g, " "),
+    title: title.trim().replace(/\s+/g, " "),
     rating,
     review: field("review"),
   };

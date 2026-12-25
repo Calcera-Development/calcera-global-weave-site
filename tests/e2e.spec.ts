@@ -184,6 +184,7 @@ test.describe("client review page", () => {
     await page.goto("/client-review", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "Send your review" }).click();
     for (const f of ["name", "company", "rating", "review"]) await expect(page.locator(`#r-${f}-err`)).toBeVisible();
+    await expect(page.locator("#r-title")).not.toHaveAttribute("aria-invalid", "true");
     await page.locator(".rating__star").nth(3).click();
     await expect(page.locator("#r-rating-err")).toBeHidden();
     await expect(page.locator('.rating [aria-invalid="true"]')).toHaveCount(0);
@@ -193,7 +194,7 @@ test.describe("client review page", () => {
     let ok = false, body: Record<string, string> = {};
     await page.route("**/api/review", (r) => { body = r.request().postDataJSON(); return r.fulfill(ok ? { json: { success: true } } : { status: 502, json: {} }); });
     await page.goto("/client-review", { waitUntil: "networkidle" });
-    await page.fill("#r-name", "Test Person"); await page.fill("#r-company", "Test & Co"); await page.fill("#r-review", "Good work.");
+    await page.fill("#r-name", "Test Person"); await page.fill("#r-company", "Test & Co"); await page.fill("#r-title", "Director"); await page.fill("#r-review", "Good work.");
     await page.locator(".rating__star").nth(2).click();
     await page.keyboard.press("ArrowRight");
     await expect(page.locator(".rating__text")).toHaveText("4 out of 5");
@@ -203,6 +204,6 @@ test.describe("client review page", () => {
     ok = true;
     await page.getByRole("button", { name: "Send your review" }).click();
     await expect(page.getByRole("heading", { name: "Thank you, your review is saved" })).toBeFocused();
-    expect(body).toEqual({ name: "Test Person", company: "Test & Co", rating: "4", review: "Good work.", fax: "" });
+    expect(body).toEqual({ name: "Test Person", company: "Test & Co", title: "Director", rating: "4", review: "Good work.", fax: "" });
   });
 });
