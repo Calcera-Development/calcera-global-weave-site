@@ -1,44 +1,37 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { MAIN_ACTION } from "./links";
 import { trackEvent } from "@/lib/analytics";
 
+const TO = "hello@calcera.global";
+
 /*
   The kit's form recipe (system.md, Forms). system.js checks every field on submit and puts each
-  reason under its field; when it finds a fault it cancels the submit, and nothing is sent here.
-  A form that passes is sent to the studio's mail function, and only an answer from it shows the
-  sent line. A failure keeps everything typed. The mail function (api/contact.ts, on Vercel)
-  checks the same limits again, drops a filled spam trap, and refuses more than a few sends an hour from one address.
+  reason under its field; when it finds a fault it cancels the submit, and nothing opens.
+  A form that passes opens the visitor's own email app with the request written out, and they press send
+  there (founder, 2026-12-25: no mail service). The page cannot see whether it was sent, so it never
+  says so, and it offers the same words to copy for a visitor with no email app.
 */
 const BookForm = () => {
-  const status = useRef<HTMLParagraphElement>(null);
-  const [busy, setBusy] = useState(false);
-  const say = (text: string) => { if (status.current) status.current.textContent = text; };
+  const [mail, setMail] = useState<string>();
+  const [copied, setCopied] = useState<"yes" | "no">();
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     if (e.defaultPrevented) return;   // system.js found a field to fix
     e.preventDefault();
-    const form = e.currentTarget;
-    const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    setBusy(true);
-    const wait = window.setTimeout(() => say("Sending"), 300);
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: data.name, email: data.email, contact: data.contact, message: data.message, website: data.website }),
-      });
-      if (res.status === 429) { trackEvent("contact_form_failed", { reason: "send_error" }); say("Not sent: this connection has sent several requests in the last hour. Email hello@calcera.global and we will reply."); return; }
-      if (!res.ok) throw new Error(`contact ${res.status}`);
-      trackEvent("contact_form_submitted");
-      form.reset();
-      say("Your consultation request is in. We reply by email.");
-    } catch {
-      trackEvent("contact_form_failed", { reason: "send_error" });
-      say("Not sent: something went wrong on our side. Your words are still here, so try again, or email hello@calcera.global.");
-    } finally {
-      window.clearTimeout(wait);
-      setBusy(false);
-    }
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
+    const subject = `Consultation request from ${data.name.trim()}`;
+    const text = `${data.message.trim()}\n\nName: ${data.name.trim()}\nEmail: ${data.email.trim()}\nPhone or WhatsApp: ${data.contact.trim()}`;
+    /* line breaks in a mailto link are CRLF (RFC 6068) */
+    const href = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text.replace(/\r?\n/g, "\r\n"))}`;
+    setCopied(undefined);
+    setMail(text);
+    trackEvent("contact_form_submitted"); // the email app opened; a real send cannot be observed
+    window.location.href = href;
+  };
+
+  const copy = () => {
+    if (!mail) return;
+    navigator.clipboard.writeText(mail).then(() => setCopied("yes"), () => setCopied("no"));
   };
 
   return (
@@ -60,18 +53,18 @@ const BookForm = () => {
       </div>
       <div className="field field--full">
         <label htmlFor="f-message">What you want to build</label>
-        <textarea id="f-message" name="message" rows={4} maxLength={4000} required aria-describedby="f-message-err" />
+        <textarea id="f-message" name="message" rows={4} maxLength={1200} required aria-describedby="f-message-err" />
         <p className="field__error" id="f-message-err" hidden>Write a line or two about the project.</p>
       </div>
-      {/* a trap for spam bots: people never see or fill it, and the mail function drops any request that does */}
-      <div hidden aria-hidden="true">
-        <label htmlFor="f-website">Website</label>
-        <input id="f-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
-      </div>
       <div className="btn-row">
-        <button className="btn btn--primary" type="submit" disabled={busy} aria-busy={busy || undefined}>{MAIN_ACTION}</button>
+        <button className="btn btn--primary" type="submit">{MAIN_ACTION}</button>
+        {mail && <button className="btn btn--secondary" type="button" onClick={copy}>Copy your request</button>}
       </div>
-      <p className="form__status" role="status" data-form-status ref={status} />
+      <p className="form__status" role="status" data-form-status>
+        {mail && !copied && <>Your email app should open with your request written out. Press send there. Nothing opened? Copy your request and email it to {TO}.</>}
+        {copied === "yes" && <>Copied. Paste it into an email to {TO}.</>}
+        {copied === "no" && <>Your browser blocked the copy. Email {TO} with a line about your project.</>}
+      </p>
     </form>
   );
 };

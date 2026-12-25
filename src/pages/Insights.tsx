@@ -59,7 +59,7 @@ const Insights = () => {
   return (
     <>
       <Nav />
-      <main id="top">
+      <main id="top" className="flow">
         <section className="hero hero--split" data-enter aria-labelledby="page-h">
           <div className="wrap">
             <div className="hero-text grid hero__grid">

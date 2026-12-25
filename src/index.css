@@ -563,3 +563,42 @@ a.card:hover .panel .shot.at-low { transform: translateY(-4px); }
   #more.g2 .article-cards--shots .article-card__shot { --p-h: 128px; }
   #more.g2 .article-card__icons { --p-h: 120px; }
 }
+
+/* Inner pages from a tablet up (founder, 2026-12-25: "many whitespaces in the newly added pages in desktop"): the kit makes
+   every section exactly one or two screens tall, which left short sections half empty, more so on a tall monitor. On
+   main.flow a section is as tall as its content with one even gap, and the hero stops growing past a laptop screen.
+   Phones keep the kit's own rules, and so does the home page. */
+@media (min-width: 640px) {
+  main.flow > section.section:not(.hero) { height: auto; min-height: 0; padding-block: clamp(64px, 6vw, 96px); }
+  main.flow > section.section:not(.hero, .ground-surface):has(+ section.section:not(.ground-surface)) { padding-bottom: 0; }
+  main.flow > section.section:not(.hero) > .wrap { height: auto; }
+  main.flow > section.section.g2 > .wrap { grid-template-rows: auto auto; row-gap: var(--s-8, 64px); }
+  main.flow #included :is(.group, .group > .grid, .included__board) { height: auto; }
+}
+@media (min-width: 1024px) {
+  main.flow > section.hero { height: min(100svh, 800px); }
+  main.flow > section.hero.hero--split .hero__text { align-self: center; }
+  /* words beside a panel sit level with its middle, so a short text has no blank under it */
+  main.flow #included .group > .grid,
+  main.flow.flow > section[id^="s"] > .wrap.grid { align-items: center; }
+  main.flow .included__board, main.flow .article-visual { min-height: 440px; }
+  main.flow > #compare > .wrap.grid { align-items: center; }
+  main.flow > #compare .section-head { align-content: start; }
+  /* one more project under the lead one: a whole row, its picture beside its words, not half a row */
+  main.flow .proof-cards > .card:only-child { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gutter); align-content: center; }
+  main.flow .proof-cards > .card:only-child { grid-template-rows: 1fr auto auto 1fr; }
+  main.flow .proof-cards > .card:only-child > .panel { grid-row: 1 / span 4; }
+  main.flow .proof-cards > .card:only-child > .muted { align-self: end; }
+  /* a heading's own gap is enough above a card row; the row's margin doubled it */
+  main.flow .section-head + :is(.article-cards, .engage), main.flow .proof-cards { margin-top: 0; }
+}
+/* a tablet's article picture is a low, wide box: a brand mark padded by its width shrank to a stamp */
+@media (min-width: 640px) and (max-width: 1023px) { .article-card__shot .cover-mark { padding: var(--s-5); } }
+/* the closing screen grew past one screen with the Compare and Tools links, and "Calcera" was drawn over them */
+@media (min-width: 1024px) {
+  footer.footer.closing { height: auto; min-height: 0; }
+  footer.footer.closing > .wrap { height: auto; }
+  footer.footer.closing .close__word { margin-block: var(--s-6); }
+}
+/* the booking section grows with the line shown after a submit, which ran past one screen on a small laptop */
+@media (min-width: 1024px) { main > section#book { height: auto; min-height: 100svh; } }

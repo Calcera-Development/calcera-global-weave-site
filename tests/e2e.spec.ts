@@ -1,83 +1,157 @@
-import { test, expect } from '@playwright/test';
+import { readFileSync } from "node:fs";
+import { test, expect, type Page } from "@playwright/test";
 
-test.describe('Calcera Global Weave Site E2E Tests', () => {
-    test.beforeEach(async ({ page }) => {
-        // Go to the local development server
-        await page.goto('http://localhost:8080/');
-        // Disable smooth scrolling and animations to make tests faster and more reliable
-        await page.addStyleTag({
-            content: `
-            html { scroll-behavior: auto !important; }
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-                scroll-behavior: auto !important;
-            }
-        ` });
-    });
+/* the pages are the sitemap's own, so a new page is tested without touching this file */
+const paths = [...readFileSync("dist/sitemap.xml", "utf8").matchAll(/<loc>https:\/\/www\.calcera\.global([^<]*)<\/loc>/g)].map((m) => m[1] || "/");
+const sizes = [{ width: 1920, height: 1080 }, { width: 1440, height: 900 }, { width: 820, height: 1180 }, { width: 390, height: 844 }];
 
-    test('should load the home page and show the correct title', async ({ page }) => {
-        await expect(page).toHaveTitle(/Calcera Global/);
-        const heading = page.getByRole('heading', { level: 1 });
-        await expect(heading).toBeVisible();
-        await expect(heading).toContainText(/Design/i);
-        await expect(heading).toContainText(/Build/i);
-        await expect(heading).toContainText(/Elevate/i);
-    });
+/** errors the page logs or throws, and files it fails to load */
+const watch = (page: Page) => {
+  const bad: string[] = [];
+  page.on("pageerror", (e) => bad.push(`error: ${e.message}`));
+  page.on("console", (m) => m.type() === "error" && bad.push(`console: ${m.text()}`));
+  page.on("response", (r) => r.status() >= 400 && bad.push(`${r.status()} ${r.url()}`));
+  return bad;
+};
 
-    test('should navigate to sections via header navigation', async ({ page }) => {
-        const headerNav = page.locator('header nav').first();
+test("the sitemap lists the whole site", () => { expect(paths.length).toBeGreaterThanOrEqual(49); });
 
-        // Test Services navigation
-        const servicesLink = headerNav.getByRole('link', { name: 'Services', exact: true });
-        await servicesLink.click();
+for (const path of paths) {
+  test(`page ${path}`, async ({ page }) => {
+    const bad = watch(page);
+    const res = await page.goto(path, { waitUntil: "load" });
+    expect(res!.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    await expect(page.locator("h1")).not.toHaveText("This page is not on the site");
+    expect((await page.title()).length).toBeGreaterThan(10);
+    for (const size of sizes) {
+      await page.setViewportSize(size);
+      await page.waitForTimeout(150);
+      const found = await page.evaluate(() => {
+        const out: string[] = [];
+        const wide = document.documentElement.scrollWidth - innerWidth;
+        if (wide > 1) out.push(`scrolls sideways by ${wide}px`);
+        /* nothing drawn over the footer's links */
+        const word = document.querySelector(".close__word")?.getBoundingClientRect();
+        const links = document.querySelector(".closing__links")?.getBoundingClientRect();
+        if (word?.height && links && word.bottom > links.top + 1) out.push(`the footer's big name covers its links by ${Math.round(word.bottom - links.top)}px`);
+        /* a section's content stays inside it, and on inner pages no section ends on a big blank */
+        for (const s of document.querySelectorAll("main > section")) {
+          const r = s.getBoundingClientRect();
+          const low = Math.max(...[...s.querySelectorAll("h1,h2,h3,p,a,li,img,.panel,input,textarea,button")]
+            .filter((e) => (e as HTMLElement).checkVisibility() && !e.closest(".panel, .ui") || e.matches(".panel")).map((e) => e.getBoundingClientRect()).filter((b) => b.width > 1 && b.height > 1).map((b) => b.bottom));
+          if (low > r.bottom + 2) out.push(`#${s.id || "hero"} runs ${Math.round(low - r.bottom)}px past its end`);
+          if (document.querySelector("main.flow") && innerWidth >= 1024 && r.bottom - low > 180) out.push(`#${s.id || "hero"} ends on ${Math.round(r.bottom - low)}px of blank`);
+        }
+        return out;
+      });
+      expect(found, `${path} at ${size.width}`).toEqual([]);
+    }
+    /* every picture loads once it is scrolled to */
+    await page.evaluate(async () => { for (const i of document.images) i.loading = "eager"; await Promise.all([...document.images].map((i) => i.decode().catch(() => {}))); });
+    expect(await page.evaluate(() => [...document.images].filter((i) => i.getAttribute("src") && !i.naturalWidth).map((i) => i.src))).toEqual([]);
+    expect(bad).toEqual([]);
+  });
+}
 
-        const servicesSection = page.getByLabel('Our services');
-        await expect(servicesSection.getByText(/Core Services/i)).toBeVisible({ timeout: 15000 });
+test("every internal link and #anchor lands", async ({ request }) => {
+  const html = new Map<string, string>();
+  const get = async (p: string) => { if (!html.has(p)) { const r = await request.get(p); html.set(p, r.status() === 200 ? await r.text() : ""); } return html.get(p)!; };
+  const broken = new Set<string>();
+  for (const from of paths) {
+    for (const [, href] of (await get(from)).matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
+      if (/^(https?:|mailto:|tel:)/.test(href)) continue;
+      const [p, hash] = href.split("#");
+      const to = p || from;
+      if (!paths.includes(to)) broken.add(`${from} -> ${href} (no such page)`);
+      else if (hash && !(await get(to)).includes(`id="${hash}"`)) broken.add(`${from} -> ${href} (no such section)`);
+    }
+  }
+  expect([...broken]).toEqual([]);
+});
 
-        // Test Work navigation
-        const workLink = headerNav.getByRole('link', { name: 'Work', exact: true });
-        await workLink.click();
-        const workSection = page.getByLabel('Our portfolio');
-        await expect(workSection.getByText(/Work We're Proud Of/i)).toBeVisible({ timeout: 15000 });
+test("an unknown address shows the not-found page", async ({ page }) => {
+  await page.goto("/no-such-page");
+  await expect(page.locator("h1")).toHaveText("This page is not on the site");
+});
 
-        // Test Contact navigation
-        const contactButton = headerNav.getByRole('button', { name: /Let's Talk/i });
-        await contactButton.click();
-        const contactSection = page.locator('#contact');
-        await expect(contactSection.getByText(/Make Something Great/i)).toBeVisible({ timeout: 15000 });
-    });
+test("desktop: a menu opens and leads to a service page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.locator(".nav").getByText("Services", { exact: true }).first().hover();
+  const link = page.locator(".nav .menu-offers a").first();
+  await expect(link).toBeVisible();
+  const href = await link.getAttribute("href");
+  await link.click();
+  await expect(page).toHaveURL(new RegExp(`${href}$`));
+});
 
-    test('hero buttons should function correctly', async ({ page }) => {
-        const heroSection = page.getByLabel('Hero section');
+test("phone: the menu opens, closes with Escape and leads to About", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const button = page.locator(".nav__toggle");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(button).toHaveAttribute("aria-expanded", "false");
+  await button.click();
+  await page.locator(".nav").getByRole("link", { name: "About", exact: true }).click();
+  await expect(page).toHaveURL(/\/about$/);
+});
 
-        // Test "Book Free Consultation" - using exact ARIA label
-        await page.getByLabel('Book a free consultation with Calcera Global').click({ force: true });
-        const contactSection = page.locator('#contact');
-        await expect(contactSection.getByText(/Make Something Great/i)).toBeVisible({ timeout: 20000 });
+test("the portfolio filter narrows the projects and shows them all again", async ({ page }) => {
+  await page.goto("/projects");
+  const cards = page.locator("#work .pf-cards .card:visible");
+  const all = await cards.count();
+  const tabs = page.locator(".pf-filter .tab");
+  await tabs.nth(1).click();
+  await expect(tabs.nth(1)).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(() => cards.count()).toBeLessThan(all);
+  await tabs.first().click();
+  await expect(cards).toHaveCount(all);
+});
 
-        // Scroll back up
-        await page.evaluate(() => window.scrollTo(0, 0));
-        await expect(heroSection).toBeVisible();
+test("an article's contents list jumps to its section", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/insights/ai-call-quality-checks-for-customer-service");
+  await page.locator(".article-toc a").nth(2).click();
+  await expect(page.locator("#s3 h2")).toBeInViewport();
+});
 
-        // Test "View Our Work" - using exact ARIA label
-        await page.getByLabel('View Calcera Global\'s portfolio and previous work').click({ force: true });
-        const workSection = page.getByLabel('Our portfolio');
-        await expect(workSection.getByText(/Work We're Proud Of/i)).toBeVisible({ timeout: 20000 });
-    });
-
-    test('contact form elements should be present', async ({ page }) => {
-        const contactSection = page.locator('#contact');
-        // Ensure the form is loaded
-        const formTitle = contactSection.getByText(/Tell Us About Your Project/i);
-        await expect(formTitle).toBeVisible({ timeout: 20000 });
-
-        // Check for common form fields
-        await expect(contactSection.getByPlaceholder(/full name/i)).toBeVisible();
-        await expect(contactSection.getByPlaceholder(/your@email\.com/i)).toBeVisible();
-        await expect(contactSection.getByPlaceholder(/describe your project/i)).toBeVisible();
-        // Target the button inside the form specifically
-        await expect(contactSection.getByRole('button', { name: /Book Free Consultation/i })).toBeVisible();
-    });
+/* the form writes an email in the visitor's own app; the test reads the address it opens, and sends nothing */
+test.describe("booking form", () => {
+  const opened = async (page: Page) => {
+    const urls: string[] = [];
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send("Page.enable");
+    cdp.on("Page.frameRequestedNavigation", (e) => urls.push(e.url));
+    return urls;
+  };
+  test("an empty form names each missing field and opens nothing", async ({ page }) => {
+    await page.goto("/#book");
+    const urls = await opened(page);
+    await page.click("#book button[type=submit]");
+    await expect(page.locator("#f-name-err")).toBeVisible();
+    await expect(page.locator("#f-email-err")).toBeVisible();
+    expect(urls).toEqual([]);
+  });
+  test("a filled form opens an email to us with the whole request, and can be copied", async ({ page, context, baseURL }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+    await page.goto("/#book");
+    await page.fill("#f-name", "Test & Co"); await page.fill("#f-email", "a@example.com");
+    await page.fill("#f-contact", "+15550100"); await page.fill("#f-message", "Hello?\nA shop, 100% ours & fast");
+    const urls = await opened(page);
+    await page.click("#book button[type=submit]");
+    await expect(page.locator("[data-form-status]")).toContainText("Press send there");
+    await expect.poll(() => urls.length).toBe(1);
+    const mail = new URL(urls[0]);
+    expect(mail.protocol + mail.pathname).toBe("mailto:hello@calcera.global");
+    expect(mail.searchParams.get("subject")).toBe("Consultation request from Test & Co");
+    const text = "Hello?\nA shop, 100% ours & fast\n\nName: Test & Co\nEmail: a@example.com\nPhone or WhatsApp: +15550100";
+    expect(mail.searchParams.get("body")!.replace(/\r\n/g, "\n")).toBe(text);
+    await expect(page.locator("#f-message")).toHaveValue(/A shop/);
+    await page.getByRole("button", { name: "Copy your request" }).click();
+    await expect(page.locator("[data-form-status]")).toContainText("Copied");
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+  });
 });
