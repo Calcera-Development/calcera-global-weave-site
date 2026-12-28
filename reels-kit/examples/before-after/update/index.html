@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Calcera before/after reel: update</title>
+<style>
+@font-face{font-family:"Bricolage";src:url(assets/fonts/bricolage.woff2) format("woff2");font-weight:200 800}
+@font-face{font-family:"Figtree";src:url(assets/fonts/figtree.woff2) format("woff2");font-weight:300 900}
+:root{--blue:#1560BD;--deep:#0B2F68;--ink:#1A2640;--slate:#5A6782;--tint:#EEF4FC;--amber:#FFB648;--red:#D93A40;--green:#1E7A4C}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--blue)}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:"Figtree",sans-serif;color:#fff}
+#ground{position:absolute;inset:0;background:var(--blue)}
+#navy{position:absolute;inset:0;background:var(--deep);opacity:0}
+#grid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.16) 1.6px,transparent 2.2px);background-size:34px 34px}
+.scene{position:absolute;inset:0;visibility:hidden;z-index:0}
+.h1{position:absolute;left:120px;top:410px;width:768px;font-family:"Bricolage";font-weight:800;font-size:104px;line-height:.98;letter-spacing:-.03em}
+.hl{color:var(--amber)}
+#logo{position:absolute;left:120px;top:300px;width:230px;z-index:2}
+#label{position:absolute;right:192px;top:306px;font-size:30px;font-weight:600;color:rgba(255,255,255,.88);z-index:2}
+.ghost{position:absolute;left:60px;top:1310px;font-family:"Bricolage";font-weight:800;font-size:420px;line-height:.8;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:4px rgba(255,255,255,.2);white-space:nowrap;opacity:0}
+.card{position:absolute;left:120px;top:690px;width:660px;background:#fff;border-radius:36px;color:var(--deep);box-shadow:0 30px 80px rgba(5,20,60,.35);opacity:0}
+.row{display:flex;align-items:center;gap:18px}
+.sub{font-size:28px;font-weight:600;color:var(--slate);line-height:1.2}
+.strong{font-size:30px;font-weight:800;color:var(--ink);line-height:1.2}
+.ic{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}
+.pillr{background:var(--red);color:#fff;font-size:28px;font-weight:800;border-radius:999px;padding:8px 20px}
+.big{font-family:"Bricolage";font-weight:800;font-size:200px;line-height:.85;letter-spacing:-.04em;color:var(--red)}
+.lt{font-family:"Bricolage";font-weight:800;font-size:46px;line-height:1.05;letter-spacing:-.02em;margin-top:18px}
+.ls{font-size:30px;font-weight:600;color:var(--slate);margin-top:14px;line-height:1.25}
+.ctitle{font-family:"Bricolage";font-weight:800;font-size:44px;letter-spacing:-.02em}
+.tick{width:48px;height:48px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;flex:none}
+#tap{position:absolute;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;background:rgba(21,96,189,.35);border:4px solid #fff;opacity:0;z-index:5}
+.fground{position:absolute;inset:0;background:var(--deep)}
+.fgrid{position:absolute;inset:-34px;background-image:radial-gradient(rgba(255,255,255,.14) 1.6px,transparent 2.2px);background-size:34px 34px}
+#endLogo{position:absolute;left:120px;top:420px;width:330px}
+#pill{position:absolute;left:120px;top:900px;display:flex;align-items:center;gap:16px;background:#fff;color:var(--blue);font-size:42px;font-weight:800;border-radius:999px;padding:24px 40px}
+#url{position:absolute;left:124px;top:1050px;font-size:36px;font-weight:700;color:rgba(255,255,255,.9)}
+#sendln{position:absolute;left:120px;top:1130px;width:640px;font-size:32px;font-weight:700;line-height:1.25;color:#fff;display:flex;gap:14px;align-items:flex-start;opacity:0}
+#sendln svg{flex:none;margin-top:4px}
+#sendln span{text-wrap:balance;max-width:560px}
+
+
+.card{top:712px}
+.chipz{position:absolute;left:120px;top:634px;font-size:30px;font-weight:800;border-radius:999px;padding:8px 22px;opacity:0}
+#cb{background:rgba(255,255,255,.18);color:#fff}
+#ca{background:var(--amber);color:var(--deep)}
+.pad{padding:28px 32px;display:flex;flex-direction:column}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:10px}
+.badge{font-size:28px;font-weight:800;border-radius:999px;padding:8px 18px;white-space:nowrap}
+.bad{background:#FDECEC;color:var(--red)} .good{background:#E3F4EA;color:var(--green)}
+.r{display:flex;align-items:center;gap:18px;padding:15px 0;border-top:2px solid #E3EAF5}
+.r .v{margin-left:auto;font-size:28px;font-weight:800;white-space:nowrap}
+.r .two{display:flex;flex-direction:column;gap:2px}
+.red{color:var(--red)} .grn{color:var(--green)} .slt{color:var(--slate)}
+.ft{padding-top:14px;font-size:28px;font-weight:800}
+.bar{height:16px;border-radius:8px;background:#E8EEF7;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:8px;background:var(--green)}
+#scan{position:absolute;top:700px;width:8px;border-radius:4px;background:var(--amber);opacity:0;z-index:4}
+#cost{padding:40px 44px;top:690px}
+.sum{position:absolute;left:120px;width:660px;border-radius:36px;padding:26px 36px;opacity:0;display:flex;flex-direction:column;gap:4px}
+#sb{top:690px;background:rgba(255,255,255,.14);color:#fff} #sa{top:916px;background:#fff;color:var(--deep);box-shadow:0 30px 80px rgba(5,20,60,.35)}
+.sum .k{font-size:28px;font-weight:800;opacity:.85}.sum .n{font-family:"Bricolage";font-weight:800;font-size:80px;line-height:1;letter-spacing:-.03em}.sum .d{font-size:30px;font-weight:700}
+#sa .n{color:var(--green)}
+#ex{position:absolute;left:124px;top:1146px;font-size:28px;font-weight:600;color:rgba(255,255,255,.8);opacity:0}
+.cols{display:flex;align-items:flex-end;gap:14px;height:290px}.cols div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:6px;font-size:28px;font-weight:800;color:var(--ink);height:100%}.cols i{display:block;width:100%;border-radius:10px;background:var(--blue)}
+.bub{max-width:500px;font-size:30px;font-weight:600;line-height:1.3;border-radius:24px;padding:18px 24px}
+.out{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px}.in{align-self:flex-start;background:var(--tint);color:var(--ink);font-weight:800;border-bottom-left-radius:6px}
+</style></head>
+<body><div id="stage">
+  <div id="ground"></div><div id="navy" data-deco="1"></div><div id="grid" data-deco="1"></div>
+  <img id="logo" src="assets/logo-white.svg" alt="Calcera"><div id="label">AI agents</div>
+  <div class="scene" id="M">
+    <div class="ghost" id="g1" data-deco="1">ASK</div><div class="ghost" id="g2" data-deco="1">5 H</div><div class="ghost" id="g3" data-deco="1">LIVE</div>
+    <h1 class="h1" id="h0">“Any update?”<br>All day <span class="hl">long.</span></h1><h1 class="h1" id="h1">Same answer.<br>All <span class="hl">week.</span></h1><h1 class="h1" id="h2">Now they can<br><span class="hl">see it.</span></h1><h1 class="h1" id="h3">Same clients.<br>Fewer <span class="hl">calls.</span></h1>
+    <div class="chipz" id="cb">Before</div><div class="chipz" id="ca">After</div>
+    <div class="card pad" id="old"><div class="hd"><span class="ctitle" style="font-size:38px">Inbox</span><span class="badge bad" id="ob">1 new</span></div><div class="r" id="o1"><span class="two"><span class="strong">Daniel M.</span><span class="sub">Any update on my file?</span></span><span class="v slt">10:02</span></div><div class="r" id="o2"><span class="two"><span class="strong">Priya R.</span><span class="sub">Just checking in on my case</span></span><span class="v slt">10:40</span></div><div class="r" id="o3"><span class="two"><span class="strong">Omar A.</span><span class="sub">Any news?</span></span><span class="v slt">11:15</span></div><div class="r" id="o4"><span class="two"><span class="strong">Amara N.</span><span class="sub">Sorry to chase, any update?</span></span><span class="v slt">12:30</span></div></div>
+    <div class="card" id="cost"><div class="big" id="nn">0</div><div class="lt">hours a week, gone</div><div class="ls">15 questions a day × 4 minutes each.</div></div>
+    <div class="card pad" id="new"><div class="hd"><span class="ctitle" style="font-size:38px">Your tax return</span><span class="badge good">Live</span></div><div class="r" id="a1"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">Documents received</span><span class="v slt">Mon</span></div><div class="r" id="a2"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">Review finished</span><span class="v slt">Wed</span></div><div class="r" id="a3"><span class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="strong">Filed</span><span class="v slt">Thu</span></div><div class="ft grn" id="a5">Daniel got a message at every step</div></div>
+    <div id="scan" data-deco="1"></div>
+    <div class="sum" id="sb"><span class="k">Before</span><span class="n">15 a day</span><span class="d">the same question, by hand</span></div>
+    <div class="sum" id="sa"><span class="k">After</span><span class="n">1 page</span><span class="d">they check it any time</span></div>
+    <div id="ex">Example figures</div><div class="ghost" id="g4" data-deco="1">LIVE</div>
+  </div>
+  <div class="scene" id="F"><div class="fground" data-deco="1"></div><div class="fgrid" data-deco="1"></div>
+    <img id="endLogo" src="assets/logo-white.svg" alt="Calcera"><h1 class="h1" id="hF" style="top:600px">Fewer calls.<br>Happier <span class="hl">clients.</span></h1>
+    <div id="pill"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#1560BD" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>Send us a DM</div><div id="url">calcera.global</div><div id="sendln"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FFB648" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg><span>Send this to someone who hears “any update?” all day.</span></div></div>
+</div>
+<script src="engine.js"></script><script>
+const { p, set, spring, lerp } = E;
+const $ = id => document.getElementById(id);
+function headline(id, t, tin, tout) {
+  if (t < tin - 0.01 || t >= tout + 0.2) { set('#' + id, { o: 0 }); return; }
+  set('#' + id, { o: 1, blur: 0 });
+  if (tin <= 0) E.wordsIn('#' + id, 1, 0); else E.wordsIn('#' + id, t, tin, { gap: 0.09, dur: 0.16 });
+  if (t >= tout) E.blurOut('#' + id, t, tout, 0.16);
+}
+function cardIO(id, t, tin, tout, from) {
+  if (t < tin || t >= tout + 0.2) { set('#' + id, { o: 0 }); return 0; }
+  const k = tin <= 0 ? 1 : p(t, tin, 0.35, 'outExpo');
+  const out = p(t, tout, 0.18, 'in3');
+  set('#' + id, { o: k * (1 - out), y: lerp(from, 0, k) - 30 * out, blur: out * 10 + (1 - k) * 6 });
+  return k;
+}
+function ghost(id, t, tin, tout) {
+  const k = tin <= 0 ? 1 : p(t, tin, 0.4, 'out3'), out = p(t, tout, 0.2, 'in3');
+  set('#' + id, { o: (t >= tin && t < tout + 0.2) ? k * (1 - out) : 0, x: -20 * (t - tin) });
+}
+function land(id, t, t0, from, disp) {
+  // rows that are not there yet take no space (they arrive like notifications)
+  if (disp) $(id).style.display = t >= t0 ? disp : 'none';
+  const k = spring(t - t0, 0.8, 15);
+  set('#' + id, { o: t >= t0 ? Math.min(1, (t - t0) / 0.08) : 0, y: lerp(from, 0, k) });
+}
+function tapAt(id, t, t0) {
+  const k = t - t0;
+  if (k > -0.12 && k < 0.32) {
+    const r = $(id).getBoundingClientRect();
+    $('tap').style.left = (r.left + r.width / 2) + 'px'; $('tap').style.top = (r.top + r.height / 2) + 'px';
+    set('#tap', { o: k < 0 ? 1 + k / 0.12 : 1 - p(k, 0.08, 0.24, 'in3'), s: k < 0 ? 1.2 : lerp(1.2, 0.85, p(k, 0, 0.1, 'out3')) });
+  }
+}
+
+
+// Call Me Maybe (Carly Rae Jepsen) from 0:28
+const BPM = 120, OFF = 0.38, B = i => E.beat(i, BPM, OFF), near = s => B(Math.round((s - OFF) * BPM / 60));
+const T1 = near(3.3), T2 = near(5.6), T3 = near(10.0), END_IN = near(12.2), END = 15;
+const OT = [0, 0.45, 0.95, 1.45].map((s, i) => i ? near(s + 0.05) : -1);
+const C = i => T2 + 0.55 + (T3 - T2 - 0.55 - 0.9) * (i / 5.5);   // steps inside the After scene
+window.REEL = { duration: END, fps: 30 };
+['#h0', '#h1', '#h2', '#h3', '#hF'].forEach(s => E.splitWords(s));
+window.render = function (t) {
+  E.scenes(t, [['M', 0, END_IN + 0.45], ['F', END_IN, END + 0.1]]);
+  const hdr = 1 - p(t, END_IN + 0.1, 0.15, 'in3'); set('#logo', { o: hdr }); set('#label', { o: hdr });
+  set('#navy', { o: t < T1 ? 0 : t < T2 - 0.2 ? p(t, T1, 0.3, 'inOut2') : 1 - p(t, T2 - 0.2, 0.25, 'inOut2') });
+  if (t < END_IN + 0.45) {
+    headline('h0', t, 0, T1 - 0.2); headline('h1', t, T1, T2 - 0.2); headline('h2', t, T2 + 0.1, T3 - 0.2); headline('h3', t, T3, END_IN + 0.4);
+    ghost('g1', t, 0, T1 - 0.2); ghost('g2', t, T1, T2 - 0.2); ghost('g3', t, T2, T3 - 0.2); ghost('g4', t, T3, END_IN + 0.4); set('#ex', { o: p(t, T3 + 0.8, 0.3, 'out3') * (t < END_IN + 0.45 ? 1 : 0) });
+    // BEFORE: rows land from the first half second
+    cardIO('old', t, 0, T1 - 0.2, 60);
+    [1, 2, 3, 4].forEach(i => { if (!$('o' + i)) return; const on = t >= OT[i - 1]; $('o' + i).style.display = on ? '' : 'none'; const k = spring(t - OT[i - 1], 0.75, 17); set('#o' + i, { o: on ? Math.min(1, (t - OT[i - 1]) / 0.08) : 0, y: on ? lerp(18, 0, k) : 0 }); });
+    $('ob').textContent = [1,2,3,4].filter(i => t >= OT[i - 1]).length + ' new';
+    set('#cb', { o: t < T1 - 0.2 ? 1 : t < T1 ? 1 - p(t, T1 - 0.2, 0.15) : t >= T2 && t < T2 + 0.45 ? 1 - p(t, T2 + 0.3, 0.12) : 0 });
+    // COST
+    cardIO('cost', t, T1, T2 - 0.2, 60);
+    const kc = p(t, T1 + 0.2, 0.5, 'out3'); $('nn').textContent = Math.round(5 * kc);
+    set('#nn', { s: t < T1 + 0.7 ? 1 : lerp(1.12, 1, spring(t - T1 - 0.7, 0.6, 22)) });
+    // AFTER: the old card comes back for a moment and a line wipes it into the new one
+    const w = p(t, T2 + 0.12, 0.45, 'inOut3'), H = Math.max($('old').offsetHeight, $('new').offsetHeight);
+    if (t >= T2 && t < T2 + 0.6) set('#old', { o: 1, y: 0, blur: 0 });
+    $('old').style.clipPath = t >= T2 && t < T2 + 0.6 ? `inset(-60px -60px -90px ${(w * 100).toFixed(2)}%)` : 'none';
+    if (t >= T2 + 0.1) cardIO('new', t, -1, T3 - 0.2, 0); else set('#new', { o: 0 });
+    $('new').style.clipPath = t < T2 + 0.6 ? `inset(-60px ${((1 - w) * 100).toFixed(2)}% -90px -60px)` : 'none';
+    $('scan').style.left = (116 + 660 * w) + 'px'; $('scan').style.height = (H + 24) + 'px'; set('#scan', { o: w > 0 && w < 1 ? 1 : 0 });
+    const ka = spring(t - (T2 + 0.5), 0.7, 16);
+    set('#ca', { o: t >= T2 + 0.5 ? Math.min(1, (t - T2 - 0.5) / 0.08) * (1 - p(t, T3 - 0.2, 0.15)) : 0, s: lerp(0.8, 1, ka) });
+    [1,2,3].forEach(i => land('a' + i, t, i === 1 ? -1 : C(i * 1.1), 20, 'flex')); land('a5', t, C(4.5), 16);
+    // SIDE BY SIDE
+    const k1 = spring(t - T3 - 0.1, 0.8, 15), k2 = spring(t - T3 - 0.5, 0.75, 15);
+    set('#sb', { o: t >= T3 + 0.1 ? Math.min(1, (t - T3 - 0.1) / 0.08) : 0, y: lerp(40, 0, k1) });
+    set('#sa', { o: t >= T3 + 0.5 ? Math.min(1, (t - T3 - 0.5) / 0.08) : 0, y: lerp(40, 0, k2) });
+  }
+  if (t >= END_IN) {
+    set('#F', { clip: `circle(${(2400 * p(t, END_IN, 0.45, 'in3')).toFixed(1)}px at 450px 1010px)` });
+    const k2 = p(t, END_IN + 0.3, 0.3, 'outExpo'); set('#endLogo', { o: k2, blur: (1 - k2) * 8 });
+    E.wordsIn('#hF', t, END_IN + 0.4, { gap: 0.08, dur: 0.16 });
+    const kp = spring(t - (END_IN + 0.8), 0.8, 14); set('#pill', { o: Math.min(1, Math.max(0, (t - (END_IN + 0.8)) / 0.1)), s: lerp(0.9, 1, kp) });
+    set('#url', { o: p(t, END_IN + 0.95, 0.3, 'out3') });
+    const ks = p(t, END_IN + 0.9, 0.3, 'out3'); set('#sendln', { o: ks, blur: (1 - ks) * 6 });
+  }
+};
+window.render(0);
+</script></body></html>
