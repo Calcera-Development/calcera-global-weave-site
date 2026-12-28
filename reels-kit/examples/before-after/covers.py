@@ -1,8 +1,8 @@
 import re,sys,os,subprocess
 sys.argv=['x']; from ba_build import R,COVER
-FOOT={'docs':'Every file in.<br>No chasing.','report':'You agree the<br>result. We run it.','update':'Fewer calls.<br>Happier clients.','quiet':'Full chairs.<br>Even Tuesdays.'}
+FOOT={'docs':'Every file in.<br>No chasing.','report':'You agree the<br>result. We run it.','update':'Fewer calls.<br>Happier clients.','quiet':'Full chairs.<br>Even Tuesdays.','salcatel':'Quotes in<br>seconds.'}
 for n,c in R.items():
-    s=COVER
+    s=COVER.replace('Watch the fix in 15 seconds','Built for Salcatel Printers' if n=='salcatel' else 'Example figures. See the fix in 15 seconds')
     s=re.sub(r'<title>.*?</title>',f'<title>Calcera reel cover, before and after: {n}</title>',s,1,re.S)
     s=re.sub(r'(rgba\(255,255,255,0\.88\)">)Automation(</span>)',lambda m:m[1]+c['label']+m[2],s,1)
     hook=c['hook'].replace('<span class="hl">','<span style="color: #FFB648">')

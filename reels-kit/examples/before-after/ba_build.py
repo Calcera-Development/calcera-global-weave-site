@@ -76,6 +76,15 @@ R={
  newjs="land('a1', t, -1, 20); land('a2', t, C(3), 20); land('a3', t, C(4.5), 20, 'flex');",
  h3='Same Tuesday.<br>Full <span class="hl">chairs.</span>',b=('4 of 11','slots booked'),a=('10 of 11','slots booked, on their own'),
  end='Full chairs.<br>Even <span class="hl">Tuesdays.</span>',send='Send this to a salon owner with quiet Tuesdays.'),
+'salcatel':dict(label='Salcatel Printers',bpm=123.45,off=.48,song='Harder, Better, Faster, Stronger (Daft Punk) from 0:51',ex='Sample job on screen',
+ hook='Every quote.<br>By <span class="hl">calculator.</span>',ghosts=['÷ ×','10 M','2 S','2 S'],
+ old='<div class="hd"><span class="ctitle" style="font-size:38px">Quote: 5,000 boxes</span><span class="badge bad">By hand</span></div>'+row('o1','Boxes per sheet','<b style="font-size:52px;line-height:34px">÷</b>','red')+row('o2','Sheets needed','<b style="font-size:52px;line-height:34px">×</b>','red')+row('o3','Paper, plates and ink','<b style="font-size:52px;line-height:34px">+</b>','red')+row('o4','Cutting and finishing','<b style="font-size:52px;line-height:34px">=</b>','red'),
+ h1='The customer<br>is <span class="hl">waiting.</span>',n=10,nt='minutes for one quote',ns='Every size and rate, by hand.',
+ h2='Now it prices<br><span class="hl">itself.</span>',
+ new='<div class="hd"><span class="ctitle" style="font-size:38px">Quote: 5,000 boxes</span><span class="badge good" id="st">Working</span></div><div id="sheet" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:#EEF4FC;border:3px solid #D3DFF1;border-radius:18px;padding:14px;margin-bottom:12px">'+''.join(f'<i id="q{i}" style="display:block;height:44px;border-radius:8px;background:var(--blue)"></i>' for i in range(8))+'</div>'+row('a1','Fits 8 per sheet',t=True)+row('a2','625 sheets',t=True)+row('a3','Paper, ink and finishing priced',t=True)+'<div class="ft grn" id="a5">Quote ready to send</div>',
+ newjs="for (let i = 0; i < 8; i++) { const t0 = T2 + 0.5 + i * 0.07, k = spring(t - t0, 0.7, 20); set('#q' + i, { o: t >= t0 ? 1 : 0.12, s: t >= t0 ? lerp(0.6, 1, k) : 0.9 }); } [1,2,3].forEach(i => land('a' + i, t, C(i * 1.1 + 0.4), 20, 'flex')); land('a5', t, C(4.7), 16); $('st').textContent = t >= C(4.7) ? 'Ready' : 'Working';",
+ h3='Same job.<br>Faster <span class="hl">quote.</span>',b=('10 minutes','on a calculator'),a=('2 seconds','once the job is typed in'),
+ end='Quotes in<br><span class="hl">seconds.</span>',send='Send this to someone who still quotes by calculator.'),
 }
 def build(n,c):
     subprocess.run(['bash','/home/claude/cgw/reels-kit/init.sh',n],check=True,stdout=subprocess.DEVNULL)
@@ -96,7 +105,7 @@ def build(n,c):
     <div id="scan" data-deco="1"></div>
     <div class="sum" id="sb"><span class="k">Before</span><span class="n">{c['b'][0]}</span><span class="d">{c['b'][1]}</span></div>
     <div class="sum" id="sa"><span class="k">After</span><span class="n">{c['a'][0]}</span><span class="d">{c['a'][1]}</span></div>
-    <div id="ex">Example figures</div><div class="ghost" id="g4" data-deco="1">{g[3]}</div>
+    <div id="ex">{c.get("ex","Example figures")}</div><div class="ghost" id="g4" data-deco="1">{g[3]}</div>
   </div>
   <div class="scene" id="F"><div class="fground" data-deco="1"></div><div class="fgrid" data-deco="1"></div>
     <img id="endLogo" src="assets/logo-white.svg" alt="Calcera"><h1 class="h1" id="hF" style="top:600px">{c['end']}</h1>
@@ -156,4 +165,5 @@ window.render(0);
     open(f'{n}/index.html','w').write(html)
 os.chdir('/home/claude/ba')
 if __name__=='__main__':
-    for n,c in R.items(): build(n,c)
+    for n,c in R.items():
+        if n in (__import__('sys').argv[1:] or R): build(n,c)
